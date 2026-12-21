@@ -1,0 +1,17 @@
+# Podklady a data mimo Git (leží na Disku, propojení data\)
+/data/
+
+# Pojistka: datové soubory v kořeni (exporty z akcí mohou obsahovat reálná data)
+/*.csv
+/*.xlsx
+/*.xls
+/*.json.bak
+
+# Tajné údaje
+.env*
+
+# Nástroje
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
