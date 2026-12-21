@@ -21,6 +21,7 @@
 2. **Zapisuje se změna chování, ne vzhledu.** Barva, velikost, pořadí a texty se ladí rovnou na běžící aplikaci.
 3. **Před commitem `git status`, nikdy `git add -A` naslepo.** Exporty z akcí (`*.xlsx`, `*.csv`) do repozitáře nepatří.
 4. **Commit a push jen na Danovo slovo**, zprávy česky a popisně. Danův styl práce (jazyk, otázky, štítky) má sezení z jeho nastavení v claude.ai; tady je jen to, co v něm není.
+5. **Pracuje se ve větvi `main`.** Po větší změně agent nabídne commit; po dokončeném kousku nabídne commit a push. Když se zkoušejí alternativy, nabídne práci ve zvláštní větvi, ať `main` zůstane čistý.
 
 ## Slovník
 
