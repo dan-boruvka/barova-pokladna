@@ -1,4 +1,4 @@
-# Pokladna: pokyny pro agenta
+# Barová pokladna: pokyny pro agenta
 
 ## Rozcestník
 
@@ -10,7 +10,7 @@
 
 ## O projektu
 
-- **Co to je:** pokladna pro obsluhu u baru na akcích. Jeden tablet = jedna pokladna. Autor a zadavatel je Dan (BB).
+- **Co to je:** barová pokladna (název ať se neplete s projektem *pokladní deník*) pro obsluhu u baru na akcích. Jeden tablet = jedna pokladna. Autor a zadavatel je Dan (BB).
 - **Kde běží:** statická webová stránka jako PWA (instalace na plochu, celá obrazovka, offline). Hostování nejspíš GitHub Pages (HTTPS, které PWA potřebuje). Tablety iPad i Android, na výšku i na šířku.
 - **Kde se vyvíjí:** repozitář na GitHubu; Dan pracuje z počítače (Claude Code ve VS Code) i z tabletu (Claude Code na webu). Vytvoření vzdáleného repozitáře a push dělá Dan.
 - **Stav:** návrh. Technologie (framework, nebo čisté HTML a JavaScript) zatím není rozhodnutá; nic se nescaffolduje, dokud není domluvená podoba.
