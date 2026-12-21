@@ -80,7 +80,7 @@ Zóny obrazovky (rozhodnuto, rozmístění k návrhu):
 
 ### E. Editor sortimentu
 
-**Rozhodnuto:** skupiny a položky. Skupina má název a **barvu z nabídky barev** (paleta musí být rozlišitelná i pro barvoslepé). Položka má název, cenu a skupinu. Jde přidat, změnit, ubrat, a to **i během akce**. Nový sortiment vzniká zkopírováním loňského.
+**Rozhodnuto:** skupiny a položky. Skupina má název a **barvu z palety** (rozlišitelné i pro barvoslepé). Položka má název, cenu, skupinu a případně **varianty** (topinka celá / poloviční, panák velký / malý). Editor je součástí administrace (J). Jde přidat, změnit, ubrat, a to **i během akce**. Nový sortiment vzniká zkopírováním loňského.
 
 **K návrhu:** výběr barvy skupiny, pořadí dlaždic (přetažením?), rychlá úprava ceny jedné položky během akce.
 
