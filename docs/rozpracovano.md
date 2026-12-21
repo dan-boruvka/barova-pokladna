@@ -4,6 +4,8 @@ Co se probírá, co se rozhodlo a co čeká na koho. Každý bod (nadpis `###`) 
 
 **Odkud to je:** nápad z předvánoční akce, kde Dan pomáhal za barem. Probráno 21. 12. 2026 (v sezení intranetu GJŠ), převedeno sem z `napady.md` při založení repozitáře. Co je níž označené „rozhodl Dan“, je jeho rozhodnutí; „návrh agenta“ čeká na potvrzení.
 
+**Přehled pro čtení:** výtah tohoto souboru je v [docs/prehled/funkce.md](prehled/funkce.md) (funkce) a [docs/prehled/design.md](prehled/design.md) (zadání podoby). Při změně bodu tady je potřeba upravit i je.
+
 **Proč a čí čas šetří:** obsluha nesčítá z hlavy ve frontě a méně se splete při vracení; organizátor má po akci přehled prodeje místo odhadu a ví, kolik čeho nakoupit příště.
 
 ## K ověření
@@ -12,15 +14,15 @@ Co se probírá, co se rozhodlo a co čeká na koho. Každý bod (nadpis `###`) 
 
 ---
 
-### 🔵 v diskusi — Průběh akce: od nabídky po export
+### 🔵 v diskusi — Průběh akce: od sortimentu po export
 
 **Rozhodl Dan:**
-1. Dan u projektu rozjede akci a dodá položky s cenami; nabídka se připraví předem.
-2. Obsluha si pokladnu otevře v tabletu. Od té chvíle nabídku upravuje sama a má aktuální data.
+1. Dan u projektu rozjede akci a dodá položky s cenami; sortiment se připraví předem.
+2. Obsluha si pokladnu otevře v tabletu. Od té chvíle sortiment upravuje sama a má aktuální data.
 3. Na konci akce obsluha udělá **export**: tabulka Excel se statistikou, uloží se v zařízení; až je na internetu, pošle ji.
 4. **Jedna pokladna = jeden tablet**, víc pokladen naráz zatím ne.
 
-**Otevřené:** jak se nabídka dostane do tabletu. Dan původně uvažoval o staženém HTML souboru; podle bodu *Technika* to bude spíš odkaz na stránku, kterou si tablet nainstaluje, a nabídka v ní (vložená, nebo načtená ze souboru?).
+**Otevřené:** jak se sortiment dostane do tabletu. Dan původně uvažoval o staženém HTML souboru; podle bodu *Technika* to bude spíš odkaz na stránku, kterou si tablet nainstaluje, a sortiment v ní (vložený, nebo načtený ze souboru?).
 
 ### 🔵 v diskusi — Technika: PWA, offline, iPad i Android
 
@@ -32,15 +34,29 @@ Co se probírá, co se rozhodlo a co čeká na koho. Každý bod (nadpis `###`) 
 **Riziko:** iPad smí po delší nečinnosti smazat data webových aplikací, které nejsou nainstalované na ploše. Ověřit při zkoušce (*K ověření* výš); pojistkou je průběžný export.
 **Otevřené:** technologie (čisté HTML a JavaScript, nebo framework); rozhodne se až po domluvě podoby.
 
-### 🔵 v diskusi — Nabídka: skupiny, položky, ceny
+### 🔵 v diskusi — Sortiment: skupiny, položky, ceny
 
 **Rozhodl Dan:**
 - **Editor skupin a položek.** Položka dostane skupinu a cenu. Skupina má barvu, kterou jde vybrat (kvůli barvoslepým). Ikony ne, zabíraly by místo.
-- Nabídka jde snadno upravit **i během akce** (přidat, změnit, ubrat).
-- Z nabídky jde **vytisknout ceník**.
+- Sortiment jde snadno upravit **i během akce** (přidat, změnit, ubrat).
+- Ze sortimentu jde **vytisknout ceník**.
 - **Akční ceny:** těsně před koncem akce se ceny přepnou, aby se doprodalo.
-- Nová nabídka vzniká **z loňské** (stejné názvy), aby šly roky porovnat.
-**Otevřené:** akční ceny přepnout naráz pro celou nabídku (např. sleva o X), nebo po položkách? Vrátit se po akci na původní ceny?
+- Nový sortiment vzniká **z loňského** (stejné názvy), aby šly roky porovnat.
+**Ovládání na dlaždici (rozhodl Dan 21. 12. 2026):** **krátký stisk** dlaždice položku jen namarkuje. **Dlouhý stisk** vyvolá kontextovou nabídku s volbami **Akční cena**, **Zrušit akční cenu**, **Přidat variantu**, **Položka zdarma**, **Vyprodáno**. Akční cena se tedy nastavuje **po položkách**.
+**Varianta** *(nový pojem, návrh)*: odrůda položky, např. *Topinka celá / poloviční*.
+**Kontextová nabídka a PIN (rozhodl Dan 21. 12. 2026):**
+1. **První volba je „Přidat k objednávce“.** Kontextová nabídka má **časovou prodlevu**: když obsluha nic nevybere, položka se po chvíli sama přidá k objednávce. Omylem podržená dlaždice tedy funguje jako obyčejné namarkování.
+2. Editační volby (akční cena, varianta, položka zdarma) chtějí PIN. PIN se zadá u první editované položky, **další položky už PIN nechtějí**. **Zamyká až tlačítko Celkem** nebo 10 s nečinnosti (jednotné pravidlo, rozhodl Dan 21. 12. 2026; nahrazuje dřívější „zamkne se prvním namarkováním“). Scénáře viz bod *Položka zdarma*.
+3. Kontextová nabídka **pracuje vždy jen s tou jednou položkou**, do celkové konfigurace (administrace) neleze.
+*Proč:* obsluha může před koncem akce rychle projít několik položek a dát jim akční cenu bez opakovaného PINu, a pokladna se zamkne s nejbližším Celkem.
+**Varianta na dlaždici (rozhodl Dan 21. 12. 2026):** dlaždice s variantami je **dělené tlačítko se šipkou na konci**. Ťuknutí na dlaždici namarkuje **výchozí variantu** (např. celá topinka), ťuknutí na šipku nabídne všechny (celá, poloviční).
+*Riziko (agent):* šipka je menší cíl; ve spěchu hrozí ťuknutí vedle a namarkování výchozí varianty místo poloviční. Oprava jde přes hada, velikost šipky ověřit na tabletu.
+**Varianta ve statistice (rozhodl Dan):** **zvlášť** (*Topinka celá 40, Topinka ½ 30*). *Návrh agenta:* v listu *Souhrn* k tomu mezisoučet za položku (*Topinka 70*), ať jde odhadnout nákup.
+**Otevřené:**
+- Délka prodlevy kontextové nabídky (doladí se na tabletu).
+- Má každá varianta vlastní cenu i vlastní akční cenu?
+- Hromadné přepnutí všech na akční ceny naráz ještě potřeba je, nebo stačí po položkách?
+- Vrátit se po akci na původní ceny?
 
 ### 🔵 v diskusi — Obsluha: dlaždice, součet, kolik vrátit
 
@@ -69,3 +85,56 @@ Co se probírá, co se rozhodlo a co čeká na koho. Každý bod (nadpis `###`) 
 **Rozhodl Dan:** evidence **po položkách**, ne po nákupech. **Každý záznam = položka + cena, za kterou se prodala + způsob platby.** Z toho jde spočítat kusy i tržbu, i když se ceny během akce mění (akční ceny, opravy). Statistika po akci **podle skupin i položek**; **export do tabulky Excel**, ať jde porovnat s dalším rokem. Formát srozumitelný člověku i AI (další zpracování, třeba grafy přes AI).
 *Návrh agenta:* list *Prodeje* s plochou tabulkou, řádek = jeden prodej (čas, skupina, položka, cena, platba, zrušeno/upraveno), bez sloučených buněk; list *Souhrn* podle skupin a položek (kusy, tržba, z toho hotovost / QR, z toho za akční cenu).
 **Otevřené:** jde export udělat i průběžně (pojistka proti ztrátě dat), nebo jen na konci?
+
+### 🔵 v diskusi — Kdo smí upravit sortiment během akce
+
+*Otázka agenta (21. 12. 2026):* ve frontě se dá omylem ťuknout do editoru a změnit cenu nebo smazat položku. Smí sortiment upravit každý, kdo drží tablet, nebo je editor za zámkem (PIN, dlouhé podržení)?
+**Rozhodl Dan (21. 12. 2026):** úprava sortimentu je chráněná **PINem**. PIN se nastaví **před prvním záznamem** (prodejem) akce a pak už **nejde změnit až do uzavření akce**.
+*Proč (výklad agenta):* PIN pevný po celou akci = nikdo ho během akce nepřenastaví a nezamkne ostatní.
+**Zapomenutý PIN (rozhodl Dan):** nouzová cesta **není**, PIN se musí předat. Při nastavení PINu pokladna obsluhu **upozorní, ať ho sdělí někomu, kdo zůstane do konce akce** (většinou někdo z další obsluhy).
+**Co PIN zamyká (rozhodl Dan):** editor sortimentu a přepnutí na akční ceny. **Bez PINu** (pro každého) zůstává oprava chybného markování v hadovi a export.
+
+### 🔵 v diskusi — Konec akce: co s daty po exportu
+
+*Otázka agenta:* po exportu data zůstanou, smažou se, nebo se akce archivuje? Kdy a jak se na stejném tabletu začne další akce?
+**Rozhodl Dan (21. 12. 2026):** **uzavření akce** je samostatný krok (export ho sám neprovede). Dělá se z **administrace** (tam, kde se přidávají položky), chráněného PINem.
+**Data po uzavření (rozhodl Dan 21. 12. 2026):** data uzavřené akce v tabletu **zůstanou**. V administraci je volba **„Smazat loňská data“**:
+1. Po potvrzení se smažou **jen objednávky a statistiky** (prodeje).
+2. Následuje dotaz **„Smazat i sortiment?“** Ano → vyčistí se i položky a **zůstanou jen skupiny** (Dan řekl „oddíly“, platí *skupina*), do kterých jde přidávat položky. Ne → sortiment zůstane pro další akci (navazuje na „nový sortiment vzniká z loňské“).
+3. Každá položka má v možnostech i **přidat varianty** (panák velký / malý, topinka celá / poloviční).
+**Pojistka proti ztrátě (rozhodl Dan):** před mazáním pokladna **vždy nabídne export loňských dat; bez exportu smazat nepůjde.** *(Kandidát na blokující kontrolu: ztráta prodejů.)*
+**Pojmy (rozhodl Dan 21. 12. 2026):** platí **administrace** (dříve *Editace akce*), **sortiment** (dříve *nabídka*), **skupina** (ne *oddíl*). Slovo *nabídka* zůstává jen pro kontextovou nabídku na dlaždici.
+**Otevřené:**
+- Jde uzavřenou akci ještě znovu exportovat? (Výklad agenta: ano, data zůstávají.)
+- Jak se začne další akce (nový PIN, název, datum)?
+
+### 🔵 v diskusi — Pokladní hotovost: počáteční stav kasy
+
+*Otázka agenta:* zadává se na začátku, kolik je v kase drobných, aby šlo na konci porovnat hotovostní tržbu se skutečným obsahem kasy?
+**Rozhodl Dan (21. 12. 2026):** ano, pokladna zná **počáteční stav kasy**. *(Výklad agenta, k potvrzení: na konci ukáže, kolik má v kase být = počáteční stav + tržba v hotovosti, a obojí jde do exportu.)*
+**Výběr a vklad během akce (rozhodl Dan 21. 12. 2026):** **dlouhý stisk tlačítka, kterým se jde do administrace**, nabídne **Beru z kasy** / **Přidávám do kasy** (zadá se částka). Očekávaný stav kasy na konci s nimi počítá.
+Výběr i vklad **chtějí PIN** (rozhodl Dan).
+**Otevřené:** kdo a kdy zadává počáteční stav (při založení akce v administraci?).
+
+### 🔵 v diskusi — Položka zdarma
+
+*Otázka agenta:* jak zapsat svařák pro pomocníka nebo ochutnávku: položka za 0 Kč (počítá se do kusů), nebo se neeviduje vůbec?
+**Rozhodl Dan (21. 12. 2026):** v kontextové nabídce (dlouhý stisk dlaždice) je volba **Položka zdarma**, chce **PIN**. Odemčení platí pro rozpracovanou objednávku; **po stisku Součet (*Celkem*) se znovu zamkne**.
+*Návrh agenta:* zdarma vydaný kus se eviduje jako prodej za 0 Kč s příznakem *zdarma*; ve statistice se počítá do kusů (kvůli nákupu), v souhrnu zvlášť sloupec *z toho zdarma*.
+**Zamykání PINem (rozhodl Dan 21. 12. 2026), scénáře:**
+1. Svařák → dlouhý stisk → *Položka zdarma* → PIN. K tomu topinka → *Položka zdarma* → **PIN už nechce** (odemčeno).
+2. Objednávka jen ze zdarma položek → **Celkem** → na displeji **blikne „Zamknuto“** (objednávka zdarma se uzavře, pokladna se zamkne).
+3. Nic nenamarkováno → **Celkem** → **blikne „Zamknuto“** (ruční zamknutí).
+4. Namarkováno cokoli za peníze → **Celkem** ukončuje objednávku jako obvykle (a zamyká).
+Tlačítko se jmenuje **Celkem**.
+Pravidlo *Celkem zamyká* platí stejně pro akční ceny i varianty (rozhodl Dan).
+**Malý administrační režim (rozhodl Dan 21. 12. 2026):** stav po odemčení PINem pro volby kontextové nabídky (zdarma, akční cena, varianta). Kromě *Celkem* se ukončí i **po 10 s nečinnosti** (číslo orientační, doladí se na tabletu): na displeji blikne „Zamknuto“. Co už bylo změněné, zůstává; nic se nevrací.
+*Scénář:* změním akční cenu, 10 s nic nedělám → blikne „Zamknuto“, akční cena platí.
+*Důsledek (agent):* kdo dá svařák zdarma a pak 10 s hledá topinku, zadá PIN znovu.
+**Administrace a zamykání (rozhodl Dan):** v (velké) administraci se nad věcmi přemýšlí, proto **žádný časový limit**; zamkne se až potvrzením **Uložit**.
+
+### 🔵 v diskusi — Vyprodáno
+
+*Otázka agenta:* když dojde zboží, jde dlaždici dočasně zašednout nebo skrýt, aby se omylem neprodávala?
+**Rozhodl Dan (21. 12. 2026):** volba **Vyprodáno** v kontextové nabídce (tedy pod PINem). *Návrh agenta:* dlaždice zašedne a ťuknutí na ni nic nenamarkuje.
+**Zrušení a export (rozhodl Dan):** volba je **přepínač Vyprodáno / Na skladě** v kontextové nabídce. **Do exportu se vyprodání nezapisuje.**

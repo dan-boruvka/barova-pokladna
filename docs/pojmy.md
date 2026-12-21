@@ -4,14 +4,19 @@ Slovník projektu: co které slovo znamená a jak se bude jmenovat v kódu. Výz
 
 | Pojem | Co znamená | V kódu |
 |---|---|---|
-| **akce** *(návrh)* | Jedna akce s barem (např. předvánoční akce). Má vlastní nabídku a vlastní prodeje. | — |
-| **nabídka** *(návrh)* | Skupiny a položky s cenami pro jednu akci. Nová vzniká z loňské. Dá se upravit i během akce. | — |
-| **skupina** *(návrh)* | Druh položek s vlastní barvou dlaždic, např. *jídlo*, *alko*, *nealko*. Barva jde vybrat (kvůli barvoslepým). | — |
-| **položka** *(návrh)* | Jedna věc v nabídce (svařák, topinka) s cenou a skupinou. Na obrazovce dlaždice. | — |
+| **akce** *(návrh)* | Jedna akce s barem (např. předvánoční akce). Má vlastní sortiment a vlastní prodeje. | — |
+| **sortiment** *(potvrdil Dan)* | Skupiny a položky s cenami pro jednu akci. Slovo *nabídka* pro to nepoužívat (zůstává jen *kontextová nabídka* na dlaždici). Nový vzniká z loňského. Dá se upravit i během akce. | — |
+| **skupina** *(potvrdil Dan)* | Druh položek s vlastní barvou dlaždic, např. *jídlo*, *alko*, *nealko*. Barva jde vybrat (kvůli barvoslepým). Synonymum *oddíl* nepoužívat. | — |
+| **položka** *(návrh)* | Jedna věc v sortimentu (svařák, topinka) s cenou a skupinou. Na obrazovce dlaždice. | — |
 | **prodej** *(návrh)* | Záznam o jedné prodané položce: položka + cena, za kterou se prodala + způsob platby (hotovost / QR). Z prodejů se počítá statistika. Evidence je po položkách, ne po nákupech. | — |
 | **objednávka** *(návrh)* | Co si objedná jeden zákazník najednou (např. 2 svařáky a topinka); po zaplacení se rozpadne na prodeje. | — |
 | **had** *(návrh)* | Řádek dole na obrazovce s posledními namarkovanými položkami a oddělovačem mezi zákazníky. Ťuknutím na položku se dá upravit cena nebo zrušit. | — |
 | **zrcadlový displej** *(návrh)* | Malý pruh obrazovky otočený o 180° k zákazníkovi, ukazuje cenu. Zapíná se volbou, jen na tabletu. | — |
+| **varianta** *(návrh)* | Odrůda položky s vlastní cenou, např. topinka celá / poloviční. Přidává se dlouhým stiskem dlaždice. | — |
+| **administrace** *(potvrdil Dan)* | Dříve *Editace akce*. Menu chráněné PINem: přidávání a úprava položek, uzavření akce. Zamkne se až potvrzením *Uložit* (bez časového limitu). Dan jí říká i „velká administrace“ / „plný admin režim“; v textu a kódu jen *administrace*. | — |
+| **PIN** *(návrh)* | Kód akce, nastaví se před prvním prodejem, do uzavření akce nejde změnit. Chrání administraci, kontextovou nabídku (kromě Přidat k objednávce) a výběr / vklad do kasy. Po zadání platí do nejbližšího Celkem nebo 10 s nečinnosti; v administraci do Uložit. | — |
+| **malý administrační režim** *(návrh)* | Odemčení PINem pro volby kontextové nabídky. Končí tlačítkem Celkem nebo po 10 s nečinnosti („Zamknuto“). Liší se od *administrace* (celé menu). | — |
+| **kontextová nabídka** *(návrh)* | Volby po dlouhém stisku dlaždice: Přidat k objednávce (i sama po prodlevě), Akční cena, Zrušit akční cenu, Přidat variantu, Položka zdarma, Vyprodáno / Na skladě (přepínač). | — |
 | **akční cena** *(návrh)* | Snížená cena vyhlášená těsně před koncem akce, aby se doprodalo. | — |
 | **obsluha** *(návrh)* | Kdo stojí za pultem a ťuká objednávky. | — |
 | **export** *(návrh)* | Tabulka Excel se statistikou na konci akce, uložená v tabletu, poslat se dá později. | — |

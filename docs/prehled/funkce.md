@@ -1,0 +1,178 @@
+# Barová pokladna: přehled vlastností (funkční část)
+
+Stav k 21. 12. 2026 odpoledne (po probrání pěti děr). Výtah z [docs/rozpracovano.md](../rozpracovano.md), nic nového se tu nerozhoduje. Všechny body jsou zatím 🔵 v diskusi, nic se nestaví. Vzhled a podoba obrazovek jsou zvlášť v [design.md](design.md).
+
+**Značky ve sloupci „Stav“:** ✅ rozhodl Dan · 💡 návrh agenta (čeká na potvrzení) · ❓ otevřená otázka
+
+**Proč to celé:** obsluha nesčítá z hlavy ve frontě a méně se splete při vracení; organizátor má po akci přehled prodeje místo odhadu a ví, kolik čeho nakoupit příště.
+
+## Rychlý přehled
+
+| # | Oblast | Co umí | Hlavní otevřená otázka |
+|---|---|---|---|
+| 1 | Průběh akce | sortiment předem → prodej v tabletu → export na konci | jak se sortiment dostane do tabletu |
+| 2 | Technika | PWA, offline, iPad i Android, otočení | technologie (čisté HTML/JS, nebo framework) |
+| 3 | Sortiment | skupiny s barvou, položky s cenou a variantami, úprava za běhu, ceník, akční ceny po položkách | vlastní cena varianty |
+| 4 | Markování | dlaždice, součet, kolik vrátit | oprava položky v nezaplacené objednávce |
+| 5 | Had | oprava a zrušení už zaplacené položky | jak dlouhá historie |
+| 6 | Zrcadlový displej | cena otočená k zákazníkovi | — (podoba se doladí) |
+| 7 | Platba | hotovost a QR, bez karty | co když QR platba nedoběhne |
+| 8 | Evidence a export | prodej po položkách, statistika, Excel | export i průběžně? |
+| 9 | PIN a zamykání | administrace, malý administrační režim, zamyká Celkem / 10 s / Uložit | — |
+| 10 | Kasa | počáteční stav, výběr a vklad, očekávaný stav na konci | kdo zadává počáteční stav |
+| 11 | Konec akce | uzavření v administraci, data zůstávají, mazání jen po exportu | jak se začne další akce |
+
+---
+
+## 1. Průběh akce
+
+| Vlastnost | Stav |
+|---|---|
+| Dan rozjede akci a dodá položky s cenami; sortiment se připraví předem | ✅ |
+| Obsluha si pokladnu otevře v tabletu a od té chvíle sortiment upravuje sama | ✅ |
+| Na konci akce obsluha udělá export (Excel), uloží se v tabletu, pošle se, až je internet | ✅ |
+| Jedna pokladna = jeden tablet, víc pokladen naráz zatím ne | ✅ |
+| Jak se sortiment dostane do tabletu: vložený ve stránce, nebo načtený ze souboru | ❓ |
+
+**Souvislost:** volba v posledním řádku závisí na technice (bod 2). Stažený HTML soubor na iPadu nejspíš nepoběží, takže varianta „pošlu soubor s celou pokladnou“ téměř odpadá.
+
+## 2. Technika
+
+| Vlastnost | Stav |
+|---|---|
+| Funguje offline | ✅ |
+| Tablet iPad i Android; telefon možná později | ✅ |
+| Instalace na plochu jako PWA (celá obrazovka bez lišty prohlížeče) | ✅ |
+| Na výšku i na šířku | ✅ |
+| Data v prohlížeči (IndexedDB / localStorage), do souboru se jen exportuje | 💡 |
+| Stránka na webu, jednou otevřená online a nainstalovaná; pak běží offline | 💡 |
+| Hostování GitHub Pages (HTTPS zdarma, nová verze po každém pushi) | 💡 |
+| Technologie: čisté HTML a JavaScript, nebo framework | ❓ až po domluvě podoby |
+
+**Riziko:** iPad smí po delší nečinnosti smazat data webové aplikace, která není nainstalovaná na ploše. Pojistkou je průběžný export (bod 8). Ověřit na skutečném iPadu i Androidu (seznam *K ověření*).
+
+## 3. Sortiment: skupiny, položky, ceny
+
+| Vlastnost | Stav |
+|---|---|
+| Editor skupin a položek; položka má skupinu a cenu | ✅ |
+| Skupina má barvu, kterou jde vybrat (kvůli barvoslepým); ikony ne | ✅ |
+| Úprava i během akce (přidat, změnit, ubrat) | ✅ |
+| Tisk ceníku ze sortimentu | ✅ |
+| Akční ceny těsně před koncem, aby se doprodalo | ✅ |
+| Nový sortiment vzniká z loňského (stejné názvy, ať jdou roky porovnat) | ✅ |
+| Dlouhý stisk dlaždice → kontextová nabídka: Přidat k objednávce (sama po prodlevě), Akční cena, Zrušit akční cenu, Přidat variantu, Položka zdarma, Vyprodáno | ✅ |
+| Akční cena se nastavuje po položkách | ✅ |
+| Varianty (topinka celá / poloviční, panák velký / malý): dělená dlaždice, ťuknutí = výchozí varianta, šipka = výběr | ✅ |
+| Varianty ve statistice zvlášť | ✅ |
+| Mezisoučet za položku v souhrnu (topinek celkem) | 💡 |
+| Položka zdarma: eviduje se jako prodej za 0 Kč s příznakem, ve statistice zvlášť | ✅ volba / 💡 evidence |
+| Vyprodáno: dlaždice zašedne a nejde namarkovat | ✅ volba / 💡 vzhled |
+| Má varianta vlastní akční cenu? Hromadné akční ceny naráz ještě potřeba? | ❓ |
+| Vyprodáno / Na skladě je přepínač; do exportu se nezapisuje | ✅ |
+| Vrátit se po akci na původní ceny | ❓ |
+
+## 4. Markování: dlaždice, součet, kolik vrátit
+
+| Vlastnost | Stav |
+|---|---|
+| Velmi operativní, názorné a rychlé | ✅ |
+| Položky jako barevné dlaždice podle skupiny, obsluha jen ťuká, položky se sčítají | ✅ |
+| Na klávesnici se naťuká, kolik zákazník dal, a ukáže se, kolik vrátit | ✅ |
+| Zbytek obrazovky (mimo zrcadlový displej) patří velkým čitelným tlačítkům obsluhy | ✅ |
+| Tisk účtenky zatím ne | ✅ |
+| Telefon: na vyžádání položky podle četnosti (5 nejčastějších, zbytek rozbalit) | ✅ (až s telefonem) |
+| Oprava špatně ťuknuté položky před zaplacením: ťuknutí na ni v součtu, nebo „zpět“ | ❓ |
+
+## 5. Had posledních položek: oprava po zaplacení
+
+| Vlastnost | Stav |
+|---|---|
+| Řádek dole s posledními položkami a oddělovačem mezi zákazníky | ✅ |
+| Ťuknutí na položku nabídne *úprava ceny* nebo *zrušení*; upravená položka z hada zmizí | ✅ |
+| Pokladna ukáže, kolik zákazníkovi vrátit | ✅ |
+| Oprava se promítne do evidence, ať přehled sedí s kasou | ✅ |
+| Kolik položek nebo zákazníků had drží | ❓ |
+| Jde opravit i starší objednávka, která už z hada vypadla | ❓ |
+
+**Scénář:** obsluha namarkuje 3 svařáky a 1 slivovici, zákazník zaplatí, pak se ukáže, že chtěl jen 2 svařáky. Obsluha ťukne v hadovi na jeden svařák → *zrušení* → pokladna ukáže, kolik vrátit, a prodej toho svařáku zmizí ze statistiky.
+
+## 6. Zrcadlový displej pro zákazníka
+
+| Vlastnost | Stav |
+|---|---|
+| Zapíná se volbou, jen na tabletu | ✅ |
+| Malý pruh obrazovky otočený o 180° k zákazníkovi přes pult | ✅ |
+| Po ťuknutí na položku ukáže její cenu (šedě) | ✅ |
+| Po *Celkem* celková částka zezelená, i pro obsluhu | ✅ |
+| Ťuknutím na něj se nabídne QR platba (bod 7) | ✅ |
+| Přesná podoba | ❓ doladí se |
+
+## 7. Platba: hotovost a QR
+
+| Vlastnost | Stav |
+|---|---|
+| Karta ne | ✅ |
+| QR: ťuknutí na zákaznický displej ukáže QR kód s částkou | ✅ |
+| Zaplacení QR potvrdí obsluha (podívá se na telefon zákazníka); teprve pak se prodej zapíše | ✅ |
+| Hotovost a QR se ve statistice evidují zvlášť | ✅ |
+| Česká QR platba (SPD) se vygeneruje i bez internetu; číslo účtu v nastavení akce | 💡 |
+| Zákazník QR platbu nedokončí: přepnout na hotovost, nebo objednávku zrušit | ❓ |
+
+## 8. Evidence, statistika, export
+
+| Vlastnost | Stav |
+|---|---|
+| Evidence po položkách: záznam = položka + cena, za kterou se prodala + způsob platby | ✅ |
+| Statistika podle skupin i položek | ✅ |
+| Export do Excelu, srozumitelný člověku i AI, ať jde porovnat s dalším rokem | ✅ |
+| List *Prodeje*: řádek = jeden prodej (čas, skupina, položka, cena, platba, zrušeno/upraveno), bez sloučených buněk | 💡 |
+| List *Souhrn*: podle skupin a položek (kusy, tržba, z toho hotovost / QR, z toho za akční cenu) | 💡 |
+| Export i průběžně jako pojistka proti ztrátě dat, nebo jen na konci | ❓ |
+
+**Souvislost:** evidence po položkách s cenou v okamžiku prodeje je to, co umožní akční ceny (bod 3) i opravy v hadovi (bod 5), aniž by se rozbila statistika.
+
+## 9. PIN a zamykání
+
+| Vlastnost | Stav |
+|---|---|
+| PIN se nastaví před prvním prodejem, do uzavření akce nejde změnit | ✅ |
+| Při nastavení pokladna upozorní: předat PIN někomu, kdo zůstane do konce; nouzová cesta není | ✅ |
+| Pod PINem: administrace, volby kontextové nabídky (kromě Přidat k objednávce), výběr / vklad do kasy | ✅ |
+| Bez PINu: markování, oprava v hadovi, export | ✅ |
+| **Malý administrační režim:** PIN jednou, další položky ho nechtějí; zamyká **Celkem** nebo **10 s nečinnosti** (blikne „Zamknuto“), změny zůstávají | ✅ (10 s orientačně) |
+| Celkem bez placené položky (prázdná nebo jen zdarma) → blikne „Zamknuto“ | ✅ |
+| **Administrace:** bez časového limitu, zamkne se až **Uložit** | ✅ |
+
+## 10. Kasa
+
+| Vlastnost | Stav |
+|---|---|
+| Pokladna zná počáteční stav kasy | ✅ |
+| Na konci ukáže, kolik má v kase být (počátek + hotovost + vklady − výběry) | 💡 |
+| Dlouhý stisk tlačítka administrace → *Beru z kasy* / *Přidávám do kasy*, pod PINem | ✅ |
+| Kdo a kdy zadává počáteční stav | ❓ |
+
+## 11. Konec akce a mazání
+
+| Vlastnost | Stav |
+|---|---|
+| Uzavření akce je samostatný krok v administraci (pod PINem); export ho neprovede | ✅ |
+| Data uzavřené akce v tabletu zůstávají | ✅ |
+| *Smazat loňská data* smaže prodeje; pak dotaz *Smazat i sortiment?* (ano → zůstanou jen skupiny) | ✅ |
+| **Bez exportu smazat nejde**, pokladna export vždy nabídne | ✅ (kandidát na blokující kontrolu) |
+| Jak se začne další akce (nový PIN, název, datum) | ❓ |
+
+---
+
+## Co čeká na Dana (otevřené otázky)
+
+1. Jak se sortiment dostane do tabletu (bod 1).
+2. Vlastní akční cena varianty; hromadné akční ceny; návrat na původní ceny (bod 3).
+3. Oprava položky před zaplacením: ťuknutí v součtu, nebo „zpět“ (bod 4).
+4. Délka hada a oprava starší objednávky (bod 5).
+5. Nedokončená QR platba (bod 7).
+6. Průběžný export (bod 8).
+7. Kdo zadává počáteční stav kasy (bod 10).
+8. Jak se začne další akce (bod 11).
+9. Technologie, až po domluvě podoby (bod 2).
