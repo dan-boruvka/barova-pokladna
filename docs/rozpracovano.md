@@ -22,7 +22,7 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 
 - 📍 Zkušební QR kód na 1 Kč naskenovat ve skutečné bankovní aplikaci: sedí účet a příjemce (bod *Platba*)?
 - 📍 Zkouška PWA offline na skutečném **iPadu** i tabletu s **Androidem**: instalace na plochu, spuštění bez internetu, data přežijí zavření a restart (bod *Technika*).
-  - **Prošlo 22. 12. 2026** na Danově tabletu: instalace, spuštění bez internetu, prodej zůstal v hadovi. Typ tabletu zatím není zapsaný; zkoušku na tom druhém typu je potřeba ještě udělat.
+  - **Prošlo 22. 12. 2026** na Danově tabletu s **Androidem**: instalace, spuštění bez internetu, prodej zůstal v hadovi. **Zbývá iPad.**
 
 ---
 
@@ -107,6 +107,25 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 *Telefon (možná):* 5 položek vidět hned, další po rozbalení; pořadí viz bod *Oblíbené položky*.
 **K potvrzení (z návrhu):** oprava před zaplacením jde oběma cestami: ťuknutí na řádek objednávky ubere 1 kus, *Zpět* ubere naposledy přidaný.
 
+### 🟠 ke kontrole — Výchozí sortiment na prázdném tabletu
+
+**Hotovo, když:** nově nainstalovaná pokladna má v administraci Kofolu 30 Kč (Nealko), Rum 30 Kč a Slivovici 30 Kč (Alko) a Palačinku 50 Kč (Jídlo); po nastavení PINu jde rovnou prodávat.
+**Rozhodl Dan (22. 12. 2026):** aplikace nemá být na začátku prázdná.
+*Důsledky (agent):* položky jdou upravit i smazat jako každé jiné a import je nahradí. V tabletu, kde už pokladna běží, se samy neobjeví. *Smazat i sortiment* dál nechá jen skupiny.
+
+### 🟠 ke kontrole — Rychlé ťukání
+
+**Hotovo, když:** tři rychlá ťuknutí na *Rum* (jedním prstem i střídavě dvěma palci) → v objednávce jsou 3 rumy; rychle zadaný PIN se zapíše celý.
+**Rozhodl Dan (22. 12. 2026):** animace nesmí zdržovat, žádné ťuknutí se nesmí ztratit.
+*Příčina (agent, zopakováno v Chromiu s dotykem):* prohlížeč zahodí ťuknutí, když druhý prst dopadne dřív, než se první zvedne, nebo když prst po skle kousek ujede. Animace sama ťuknutí neblokovala. Pokladna proto dotyk vyhodnocuje sama pro každý prst (`src/obrazovky/tuknuti.ts`) a animace jsou zkrácené na desetinu sekundy a míň.
+*Důsledky (agent):* prst smí tlačítko při zvednutí přesáhnout o 20 px; v seznamech, které se posouvají (had, objednávka), je pohyb nad 10 px posunutí. Zvětšování obrazovky dvěma prsty na pokladně nefunguje. Administrace se chová po staru.
+
+### 🟠 ke kontrole — Zrušení celé objednávky z hada
+
+**Hotovo, když:** zaplacené 2 svařáky a topinka, v hadovi ťuknutí na *140 Kč* → *Zrušit celou objednávku* → *Vrátit 140 Kč*; objednávka z hada zmizí, ve statistice ani v kase po ní nic nezůstane, v exportu jsou tři kusy na listu *Zrušené*.
+**Rozhodl Dan (22. 12. 2026):** ťuknutí na cenu v hadovi zruší příslušnou objednávku celou.
+**Zvolil agent (Dan opraví):** mezi ťuknutím a zrušením je jedno potvrzení, stejně jako u položky. *Proč:* zrušení nejde vrátit a had je hned vedle dlaždic. Zruší se i kusy s upravenou cenou, které v hadovi vidět nejsou, a vrátí se to, co za ně zákazník opravdu zaplatil. U QR jde vratka z kasy, po uzavření akce zrušit nejde.
+
 ### 🟠 ke kontrole — Had posledních položek: oprava po zaplacení
 
 **Hotovo, když:** Zaplacené 3 svařáky, v hadovi *Zrušit položku* → *Vrátit 50 Kč*, ve statistice jsou 2. *Upravit cenu* na 30 → *Vrátit 20 Kč*, prodej zůstane s cenou 30 a příznakem, z hada zmizí.
@@ -126,10 +145,11 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 
 ### 🟠 ke kontrole — Platba: hotovost a QR
 
-**Hotovo, když:** Po *Celkem* ťuknutí na zákaznický displej ukáže QR; bankovní aplikace z něj přečte správný účet i částku. Prodej se zapíše jako QR až po *Zaplaceno QR*. Bez platného účtu QR nejde.
+**Hotovo, když:** Po *Celkem* ťuknutí na zákaznický displej ukáže QR; bankovní aplikace z něj přečte správný účet i částku. Prodej se zapíše jako QR až po *Zaplaceno QR*. Bez platného účtu se QR nikde nenabízí.
 
 **Rozhodl Dan:** platba kartou nebude. **Platba QR kódem** se nabídne ťuknutím na zákaznický displej: ukáže se QR kód s částkou. Zaplacení **potvrdí obsluha** (podívá se na displej zákazníkova telefonu); teprve pak se prodej zapíše jako QR. Hotovost a QR se ve statistice evidují zvlášť.
 *Návrh agenta:* česká QR platba (formát SPD: číslo účtu, částka, zpráva) se vygeneruje i bez internetu.
+**Bez účtu se QR nenabízí (rozhodl Dan 22. 12. 2026):** když v administraci není platný účet, tlačítko *Platba QR* není vidět a ťuknutí na zrcadlový displej nic neudělá. *Důsledek (agent):* totéž platí pro účet s překlepem; na ten upozorní administrace červeně u čísla účtu.
 **K potvrzení (z návrhu):**
 - Nedokončená QR platba: tlačítko *Hotovost* vrátí na placení hotově.
 - QR jde vyvolat i tlačítkem *Platba QR* na obrazovce placení, nejen přes zrcadlový displej (na telefonu žádný není).

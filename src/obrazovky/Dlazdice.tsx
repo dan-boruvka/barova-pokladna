@@ -130,7 +130,7 @@ export function PlochaDlazdic({ p, r, mezera }: { p: Pokladna; r: Rozlozeni; mez
     );
   };
   return (
-    <div style={{ flex: '1 1 0', minHeight: 0, margin: -8, padding: 8, overflowX: r.posouvat ? 'hidden' : 'visible', overflowY: r.posouvat ? 'auto' : 'visible', display: 'flex', flexDirection: 'column', gap: mezera }}>
+    <div data-posuv={r.posouvat ? '' : undefined} style={{ flex: '1 1 0', minHeight: 0, margin: -8, padding: 8, overflowX: r.posouvat ? 'hidden' : 'visible', overflowY: r.posouvat ? 'auto' : 'visible', display: 'flex', flexDirection: 'column', gap: mezera }}>
       {r.rady.map((rada, i) => (
         <div key={i} style={{ flex: r.posouvat ? `0 0 ${r.vyska}px` : '1 1 0', minHeight: 0, display: 'flex', gap: mezera }}>
           {rada.map(dlazdice)}

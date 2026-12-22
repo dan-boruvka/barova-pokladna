@@ -22,6 +22,12 @@ export function naProdeje(radky: Radek[], s: Sortiment, akce: string, platba: Pl
   );
 }
 
+export interface OpravaObjednavky {
+  prodeje: Prodej[];
+  vratit: number;
+  pohyb?: Pohyb;
+}
+
 export interface Oprava {
   prodej: Prodej;
   /** Kladné = vrátit zákazníkovi, záporné = zákazník doplatí. */
@@ -42,6 +48,17 @@ export function zrusProdej(p: Prodej, cas: number): Oprava {
 
 export function upravCenu(p: Prodej, cena: number, cas: number): Oprava {
   return oprava(p, { ...p, cena, upraveno: { puvodniCena: p.cena, cas } }, p.cena - cena, cas);
+}
+
+/** Zruší všechny ještě platné kusy jedné objednávky, i ty s upravenou cenou. */
+export function zrusObjednavku(kusy: Prodej[], cas: number): OpravaObjednavky {
+  const opravy = platne(kusy).map((p) => zrusProdej(p, cas));
+  const zKasy = opravy.reduce((a, o) => a + (o.pohyb?.castka ?? 0), 0);
+  return {
+    prodeje: opravy.map((o) => o.prodej),
+    vratit: opravy.reduce((a, o) => a + o.vratit, 0),
+    pohyb: zKasy ? { cas, druh: 'oprava-qr', castka: zKasy } : undefined,
+  };
 }
 
 export const platne = (prodeje: Prodej[]): Prodej[] => prodeje.filter((p) => p.zruseno === undefined);

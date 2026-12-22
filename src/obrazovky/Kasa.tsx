@@ -73,8 +73,8 @@ function ZakaznickyDisplej({ p }: { p: Pokladna }) {
     <button
       class="plochy"
       onClick={() => p.zaplatQr()}
-      aria-label="Displej pro zákazníka, ťuknutím platba QR"
-      style={{ gridArea: '1 / 1 / 2 / -1', transform: 'rotate(180deg)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24, padding: '0 32px', background: plati ? '#0B7A3E' : '#fff', color: plati ? '#fff' : '#5A6672', borderTop: '2px solid #C5CDD5', textAlign: 'left' }}
+      aria-label={'Displej pro zákazníka' + (p.qrJde ? ', ťuknutím platba QR' : '')}
+      style={{ gridArea: '1 / 1 / 2 / -1', pointerEvents: p.qrJde ? undefined : 'none', transform: 'rotate(180deg)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24, padding: '0 32px', background: plati ? '#0B7A3E' : '#fff', color: plati ? '#fff' : '#5A6672', borderTop: '2px solid #C5CDD5', textAlign: 'left' }}
     >
       <span style={{ fontSize: 34, fontWeight: 600 }}>{plati ? 'K zaplacení' : posledni ? `${posledni.popis} ${kc(posledni.cena)}` : 'Dobrý den'}</span>
       <span style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
@@ -100,9 +100,11 @@ function Placeni({ p, m }: { p: Pokladna; m: Miry }) {
             <div style={{ fontSize: 22, fontWeight: 600 }}>K zaplacení</div>
             <div style={{ fontSize: m.nizky ? 36 : T || m.tesne || p.soucet >= 1000 ? 48 : 68, fontWeight: 700, lineHeight: 1 }}>{kc(p.soucet)}</div>
           </div>
-          <button class="tl bily" onClick={() => p.zaplatQr()} style={{ flex: 'none', padding: '0 20px' }}>
-            Platba QR
-          </button>
+          {p.qrJde && (
+            <button class="tl bily" onClick={() => p.zaplatQr()} style={{ flex: 'none', padding: '0 20px' }}>
+              Platba QR
+            </button>
+          )}
         </div>
         <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: T ? 'row' : 'column', gap: m.mezera }}>
           <div style={{ ...bily, flex: T ? 1 : 'none' }}>
@@ -180,7 +182,7 @@ function Panel({ p, m }: { p: Pokladna; m: Miry }) {
               </button>
             )}
           </div>
-          <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', scrollbarWidth: 'none', display: 'flex', flexDirection: 'column' }}>
+          <div data-posuv style={{ flex: 1, minHeight: 0, overflowY: 'auto', scrollbarWidth: 'none', display: 'flex', flexDirection: 'column' }}>
             {objednavka.map((r) => (
               <button key={r.klic} class="radek plochy" onClick={() => p.uber(r.klic)} aria-label={'Ubrat 1× ' + r.popis}>
                 <b style={{ flex: 'none', width: 40 }}>{r.kusu}×</b>
@@ -247,7 +249,7 @@ function Had({ p, m }: { p: Pokladna; m: Miry }) {
   const zakaznici = had(p.prodejeAkce);
   const barva = (id: string) => PALETA[p.stav.sortiment.skupiny.find((g) => g.id === id)?.barva ?? 0].podklad;
   return (
-    <div class="had" style={{ gridArea: m.tvar === 'sirka' ? '3 / 1 / 4 / 2' : '4 / 1 / 5 / 2', padding: `0 ${m.okraj}px` }}>
+    <div class="had" data-posuv style={{ gridArea: m.tvar === 'sirka' ? '3 / 1 / 4 / 2' : '4 / 1 / 5 / 2', padding: `0 ${m.okraj}px` }}>
       {zakaznici.length === 0 && <span style={{ marginRight: 'auto', fontSize: 20, fontWeight: 500, color: '#3D4854' }}>Zaplacené položky se objeví tady, ťuknutím je opravíš.</span>}
       {zakaznici.map((z) => (
         <div key={z.zakaznik} class="zakaznik" style={{ height: m.had - (m.tvar === 'telefon' ? 12 : 20) }}>
@@ -256,7 +258,9 @@ function Had({ p, m }: { p: Pokladna; m: Miry }) {
               {(x.prodeje.length > 1 ? x.prodeje.length + '× ' : '') + x.popis}
             </button>
           ))}
-          <span class="soucet">{kc(z.soucet)}</span>
+          <button class="plochy soucet" onClick={() => p.otevriObjednavkuHada(z.zakaznik)} aria-label={`Objednávka za ${kc(z.soucet)}: zrušit celou`}>
+            {kc(z.soucet)}
+          </button>
         </div>
       ))}
     </div>
@@ -269,7 +273,7 @@ function Zacatek({ p }: { p: Pokladna }) {
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 20, textAlign: 'center' }}>
       <div style={{ fontSize: 36, fontWeight: 700 }}>Připrav akci</div>
       <div class="text" style={{ maxWidth: 480 }}>
-        V administraci načti loňský sortiment nebo přidej položky a nastav PIN.
+        V administraci nastav PIN a uprav sortiment, nebo načti loňský ze souboru.
       </div>
       <button class="tl tmavy" onClick={() => p.otevriAdministraci()} style={{ minHeight: 72, fontSize: 26 }}>
         Otevřít administraci
@@ -303,6 +307,7 @@ export function Kasa({ p, W, H }: { p: Pokladna; W: number; H: number }) {
   const S = m.tvar === 'sirka';
   return (
     <div
+      class="rychle"
       style={{
         height: '100%',
         overflow: 'hidden',

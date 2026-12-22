@@ -32,6 +32,7 @@ export type Karta =
   | { typ: 'kasa' }
   | { typ: 'uzavrena' }
   | { typ: 'had'; prodej: string }
+  | { typ: 'hadObjednavka'; zakaznik: number }
   | { typ: 'vysledek'; vratit: number };
 
 export interface Obraz {
@@ -158,6 +159,7 @@ export class Pokladna {
   get prodava(): boolean {
     return A.maProdeje(this.stav.akce, this.prodeje);
   }
+  /** Bez platného účtu se platba QR nikde nenabízí. */
   get qrJde(): boolean {
     return naIban(this.stav.ucet.cislo) !== null;
   }
@@ -282,8 +284,7 @@ export class Pokladna {
   }
 
   zaplatQr(): void {
-    if (!this.obraz.objednavka.length || this.soucet === 0) return;
-    if (!this.qrJde) return this.blikni('Nejdřív doplň účet v administraci', 2000);
+    if (!this.obraz.objednavka.length || this.soucet === 0 || !this.qrJde) return;
     if (this.obraz.odemceno) this.zamkni();
     this.zmen({ rezim: 'qr', karta: null });
   }
@@ -324,9 +325,15 @@ export class Pokladna {
 
   // --- Had ---
 
-  otevriHada(prodej: string): void {
+  private otevriOpravu(karta: Karta): void {
     if (this.stav.akce.uzavrena) return this.blikni('Akce je uzavřená. Oprava jde až po Připsat k akci.', 2500);
-    this.zmen({ karta: { typ: 'had', prodej } });
+    this.zmen({ karta });
+  }
+  otevriHada(prodej: string): void {
+    this.otevriOpravu({ typ: 'had', prodej });
+  }
+  otevriObjednavkuHada(zakaznik: number): void {
+    this.otevriOpravu({ typ: 'hadObjednavka', zakaznik });
   }
   zrusProdej(id: string): void {
     this.oprav(id, (p) => E.zrusProdej(p, Date.now()));
@@ -334,10 +341,18 @@ export class Pokladna {
   private oprav(id: string, jak: (p: Prodej) => E.Oprava): void {
     const p = this.prodeje.find((x) => x.id === id);
     if (!p || p.zruseno !== undefined || this.stav.akce.uzavrena) return this.zavriKartu();
-    const o = jak(p);
+    const { prodej, vratit, pohyb } = jak(p);
+    this.zapisOpravu({ prodeje: [prodej], vratit, pohyb });
+  }
+  zrusObjednavku(zakaznik: number): void {
+    const o = E.zrusObjednavku(this.prodejeAkce.filter((p) => p.zakaznik === zakaznik), Date.now());
+    if (!o.prodeje.length || this.stav.akce.uzavrena) return this.zavriKartu();
+    this.zapisOpravu(o);
+  }
+  private zapisOpravu({ prodeje, vratit, pohyb }: E.OpravaObjednavky): void {
     const akce = this.stav.akce;
-    this.zmen({ karta: { typ: 'vysledek', vratit: o.vratit }, zadani: '' });
-    this.zapis({ ...this.stav, akce: { ...akce, zmena: akce.zmena + 1, pohyby: o.pohyb ? [...akce.pohyby, o.pohyb] : akce.pohyby } }, [o.prodej]);
+    this.zmen({ karta: { typ: 'vysledek', vratit }, zadani: '' });
+    this.zapis({ ...this.stav, akce: { ...akce, zmena: akce.zmena + 1, pohyby: pohyb ? [...akce.pohyby, pohyb] : akce.pohyby } }, prodeje);
   }
 
   // --- Karty, PIN a kontextová nabídka ---

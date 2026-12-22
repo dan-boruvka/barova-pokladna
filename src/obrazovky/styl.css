@@ -18,9 +18,12 @@ h1, h2, h3, p { margin: 0; }
 
 /* Klávesa: světlejší nahoře, tmavší spodní hrana. Stisk ji zamáčkne. */
 button { font-family: inherit; color: var(--tma); border: 0; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; font-variant-numeric: inherit; line-height: inherit; }
-button:not(.plochy) { background-image: linear-gradient(rgba(255,255,255,.17), rgba(255,255,255,0) 48%, rgba(12,22,34,.07)); box-shadow: inset 0 -4px 0 rgba(12,22,34,.17), 0 2px 4px rgba(12,22,34,.16); transition: transform .16s cubic-bezier(.2,.9,.3,1.3), box-shadow .16s, filter .16s; }
-button:not(.plochy):not(:disabled):active { transform: translateY(3px) scale(.985); box-shadow: inset 0 2px 5px rgba(12,22,34,.3); filter: brightness(.93); transition-duration: .04s; }
-button.plochy:active { filter: brightness(.92); }
+button:not(.plochy) { background-image: linear-gradient(rgba(255,255,255,.17), rgba(255,255,255,0) 48%, rgba(12,22,34,.07)); box-shadow: inset 0 -4px 0 rgba(12,22,34,.17), 0 2px 4px rgba(12,22,34,.16); transition: transform .07s ease-out, box-shadow .07s, filter .07s; }
+button:not(.plochy):not(:disabled):is(:active, [data-stisk]) { transform: translateY(3px) scale(.985); box-shadow: inset 0 2px 5px rgba(12,22,34,.3); filter: brightness(.93); transition: none; }
+button.plochy:is(:active, [data-stisk]) { filter: brightness(.92); }
+/* Na pokladně: prohlížeč nesmí rychlé ťukání dvěma prsty vzít jako zvětšování ani posun (viz tuknuti.ts). */
+.rychle, .rychle [data-posuv], .rychle [data-posuv] button { touch-action: pan-x pan-y; }
+.rychle button, .rychle .klavesnice button { touch-action: none; }
 button:disabled { opacity: .35; cursor: default; }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 4px solid var(--tma); outline-offset: 2px; }
 
@@ -33,17 +36,17 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 4px solid 
 .ikona.plochy { background-color: #fff; }
 
 /* Dlaždice */
-.dlazdice { flex: 1 1 0; min-width: 0; position: relative; display: flex; border-radius: 12px; transition: transform .16s cubic-bezier(.2,.9,.3,1.3); }
-.dlazdice:has(> .hlavni:active) { transform: translateY(3px) scale(.975); transition-duration: .04s; }
-.dlazdice > .hlavni:active { transform: none !important; }
+.dlazdice { flex: 1 1 0; min-width: 0; position: relative; display: flex; border-radius: 12px; transition: transform .07s ease-out; }
+.dlazdice:has(> .hlavni:is(:active, [data-stisk])) { transform: translateY(3px) scale(.975); transition: none; }
+.dlazdice > .hlavni:is(:active, [data-stisk]) { transform: none !important; }
 .hlavni { flex: 1 1 0; min-width: 0; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left; }
 .hlavni .nazev { font-weight: 700; line-height: 1.05; overflow-wrap: anywhere; }
 .hlavni .cena { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-weight: 600; }
 .hlavni .akcni { background: #fff; color: var(--tma); border-radius: 8px; padding: 1px 10px; font-weight: 700; }
 .sipkaVariant { position: absolute; right: 0; bottom: 0; border-radius: 12px 0 12px 0; background-color: #fff; display: flex; align-items: center; justify-content: center; padding: 0; }
 .pocet { position: absolute; top: -8px; right: -8px; pointer-events: none; min-width: 42px; height: 36px; padding: 0 8px; border-radius: 18px; border: 3px solid #fff; background: var(--tma); color: #fff; font-size: 22px; font-weight: 700; line-height: 30px; text-align: center; white-space: nowrap; }
-.pocet.a { animation: pukA .22s ease-out; }
-.pocet.b { animation: pukB .22s ease-out; }
+.pocet.a { animation: pukA .1s ease-out; }
+.pocet.b { animation: pukB .1s ease-out; }
 @keyframes pukA { from { transform: scale(1.45); } }
 @keyframes pukB { from { transform: scale(1.45); } }
 .sipkaSkupiny { border-radius: 12px; padding: 0; box-shadow: inset 0 0 0 3px var(--tma), inset 0 -6px 0 var(--tma), 0 2px 4px rgba(12,22,34,.16) !important; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; line-height: 1; }
@@ -68,9 +71,9 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 4px solid 
 .radek { flex: none; width: 100%; min-height: 60px; padding: 0; background: #fff; border-bottom: 1px solid var(--cara); display: flex; align-items: center; gap: 10px; text-align: left; font-size: 24px; font-weight: 600; }
 .radek i { flex: none; width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(#eaeff4, #dae1e8); box-shadow: inset 0 -3px 0 rgba(12,22,34,.13), 0 1px 3px rgba(12,22,34,.14); display: flex; align-items: center; justify-content: center; }
 .had { display: flex; flex-direction: row-reverse; align-items: center; gap: 10px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; background: var(--cara); min-width: 0; }
-.had .zakaznik { flex: none; display: flex; align-items: center; gap: 2px; background: #fff; border-radius: 10px; padding-right: 12px; }
+.had .zakaznik { flex: none; display: flex; align-items: center; gap: 2px; background: #fff; border-radius: 10px; padding-right: 4px; }
 .had button { height: 100%; padding: 0 12px; border-radius: 10px; background: #fff; font-size: 20px; font-weight: 600; white-space: nowrap; }
-.had .soucet { padding-left: 10px; font-size: 20px; font-weight: 700; white-space: nowrap; color: var(--seda); }
+.had .soucet { height: calc(100% - 8px); min-width: 72px; margin-left: 4px; border-radius: 8px; background: var(--klavesa); font-weight: 700; }
 
 /* Administrace */
 .pole { display: flex; flex-direction: column; gap: 6px; font-size: 20px; font-weight: 600; min-width: 0; }

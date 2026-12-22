@@ -2,11 +2,20 @@ import { volnaBarva } from './barvy';
 import { noveId } from './format';
 import type { Polozka, Skupina, Sortiment } from './typy';
 
-export function prazdnySortiment(): Sortiment {
-  return {
-    skupiny: ['Nealko', 'Alko', 'Jídlo'].map((nazev, barva) => ({ id: noveId(), nazev, barva })),
-    polozky: [],
-  };
+/** S čím začíná prázdný tablet, ať je hned vidět, jak pokladna vypadá. Import ho celý nahradí. */
+export function vychoziSortiment(): Sortiment {
+  const zbozi: [skupina: string, polozky: [nazev: string, cena: number][]][] = [
+    ['Nealko', [['Kofola', 30]]],
+    ['Alko', [['Rum', 30], ['Slivovice', 30]]],
+    ['Jídlo', [['Palačinka', 50]]],
+  ];
+  const s: Sortiment = { skupiny: [], polozky: [] };
+  zbozi.forEach(([nazevSkupiny, polozky], barva) => {
+    const skupina = noveId();
+    s.skupiny.push({ id: skupina, nazev: nazevSkupiny, barva });
+    for (const [nazev, cena] of polozky) s.polozky.push({ id: noveId(), skupina, nazev, cena, varianty: [], oblibena: false, vyprodano: false });
+  });
+  return s;
 }
 
 export function platnaCena(p: Polozka): number {

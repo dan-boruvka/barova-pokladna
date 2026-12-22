@@ -1,5 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import { PALETA } from '../logika/barvy';
+import { platne } from '../logika/evidence';
 import { kc } from '../logika/format';
 import { novyRadek } from '../logika/objednavka';
 import { platnaCena } from '../logika/sortiment';
@@ -65,8 +66,15 @@ function obsah(p: Pokladna): { titul: string; barva?: number; volby: Volba[] } {
       volby.push({ nazev: 'Upravit cenu', vyska: 104, tuk: () => p.otevriCenu(x.id) });
       break;
     }
+    case 'hadObjednavka': {
+      const kusy = platne(p.prodejeAkce).filter((x) => x.zakaznik === k.zakaznik);
+      const castka = kc(kusy.reduce((a, x) => a + x.cena, 0));
+      titul = 'Objednávka, zaplaceno ' + castka;
+      volby.push({ nazev: 'Zrušit celou objednávku', poznamka: 'vrátit ' + castka, hlavni: true, vyska: 104, tuk: () => p.zrusObjednavku(k.zakaznik) });
+      break;
+    }
     case 'vysledek':
-      titul = 'Oprava zaplacené položky';
+      titul = 'Oprava po zaplacení';
   }
   return { titul, barva, volby };
 }
@@ -103,7 +111,7 @@ export function KartaPrekryv({ p, sirka, celkem, vyska, okraj, oblast, telefon }
   const { zadani } = p.obraz;
   return (
     <div class="zavoj" style={{ gridArea: telefon || zvetsit ? '1 / 1 / -1 / -1' : oblast, padding: okraj }}>
-      <div class="karta" role="dialog" aria-modal="true" aria-label={titul} style={{ maxWidth: vedle ? 760 : ciselnik ? 440 : 560 }}>
+      <div class="karta" data-posuv role="dialog" aria-modal="true" aria-label={titul} style={{ maxWidth: vedle ? 760 : ciselnik ? 440 : 560 }}>
         <div class="hlava" style={{ background: podklad, color: text, padding: `${hlava}px 10px ${hlava}px 24px` }}>
           <span>{titul}</span>
           <button class="ikona" onClick={() => p.zavriKartu()} aria-label="Zavřít">

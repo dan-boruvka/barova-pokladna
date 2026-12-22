@@ -1,5 +1,5 @@
 import { noveId } from './format';
-import { prazdnySortiment } from './sortiment';
+import { vychoziSortiment } from './sortiment';
 import type { Akce, Prodej, Stav } from './typy';
 
 export function novaAkce(): Akce {
@@ -9,7 +9,7 @@ export function novaAkce(): Akce {
 export function vychoziStav(): Stav {
   return {
     verze: 1,
-    sortiment: prazdnySortiment(),
+    sortiment: vychoziSortiment(),
     akce: novaAkce(),
     lonske: [],
     ucet: { cislo: '', prijemce: '', vs: '', zprava: '' },

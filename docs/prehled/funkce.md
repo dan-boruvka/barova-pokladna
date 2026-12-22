@@ -59,6 +59,7 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 
 | Vlastnost | Stav |
 |---|---|
+| Prázdný tablet začíná s výchozími položkami: Kofola 30, Rum 30, Slivovice 30, Palačinka 50 | ✅ |
 | Editor skupin a položek; položka má skupinu a cenu | ✅ |
 | Skupina má barvu, kterou jde vybrat (kvůli barvoslepým); ikony ne | ✅ |
 | Úprava i během akce (přidat, změnit, ubrat) | ✅ |
@@ -91,6 +92,7 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 | Tisk účtenky zatím ne | ✅ |
 | Telefon: na vyžádání položky podle četnosti (5 nejčastějších, zbytek rozbalit) | ✅ (až s telefonem), upřesněno v bodu 12 |
 | Oprava před zaplacením: **obojí**, ťuknutí na řádek objednávky ubere 1 kus, *Zpět* ubere naposledy přidaný | 🎨 (řeší dřívější ❓) |
+| Rychlé ťukání: každý prst se počítá zvlášť, i když se dotyky překryjí nebo prst ujede; animace nezdržují | ✅ |
 | Dlaždice ukazuje počet kusů v rozpracované objednávce (*2×*) | 🎨 |
 | Placení: rychlá tlačítka 100 / 200 / 500 / 1000 / 2000 a *Přesně*; při nedoplatku *Chybí* a *Zaplaceno* nejde | 🎨 |
 | Po zaplacení zůstane na obrazovce *Poslední zákazník: vrátit X Kč* | 🎨 |
@@ -101,6 +103,7 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 |---|---|
 | Řádek dole s posledními položkami a oddělovačem mezi zákazníky | ✅ |
 | Ťuknutí na položku nabídne *úprava ceny* nebo *zrušení*; upravená položka z hada zmizí | ✅ |
+| Ťuknutí na cenu objednávky v hadovi nabídne *Zrušit celou objednávku* | ✅ |
 | Pokladna ukáže, kolik zákazníkovi vrátit | ✅ |
 | Oprava se promítne do evidence, ať přehled sedí s kasou | ✅ |
 | Po zvýšení ceny ukáže *Doplatit* místo *Vrátit* | 🎨 |
@@ -134,7 +137,7 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 | Hotovost a QR se ve statistice evidují zvlášť | ✅ |
 | Česká QR platba (SPD) se vygeneruje i bez internetu; číslo účtu v nastavení akce | 💡 |
 | QR jde vyvolat i tlačítkem *Platba QR* na obrazovce placení | 🎨 |
-| V administraci číslo účtu nebo IBAN (s kontrolou), příjemce, variabilní symbol, zpráva a zkušební QR kód na 1 Kč; bez platného účtu QR nejde | 🎨 |
+| V administraci číslo účtu nebo IBAN (s kontrolou), příjemce, variabilní symbol, zpráva a zkušební QR kód na 1 Kč; bez platného účtu se QR nikde nenabízí | ✅ |
 | Zákazník QR nedokončí: tlačítko *Hotovost* vrátí na placení hotově | 🎨 (řeší dřívější ❓) |
 
 ## 8. Evidence, statistika, export

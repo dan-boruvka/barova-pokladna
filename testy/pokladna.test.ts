@@ -1,5 +1,5 @@
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
-import { exportJeAktualni } from '../src/logika/akce';
+import { exportJeAktualni, vychoziStav } from '../src/logika/akce';
 import { had } from '../src/logika/evidence';
 import { Pokladna } from '../src/stav/pokladna';
 import type { Zmena } from '../src/stav/uloziste';
@@ -120,6 +120,27 @@ describe('had', () => {
     p.celkem(); p.zaplatQr(); p.zaplaceno(); p.zrusProdej(posledni());
     expect(p.prehled).toMatchObject({ qr: 100, pohyby: -50, vKase: 1950 });
   });
+  it('ťuknutí na cenu zruší celou objednávku a jen ji', () => {
+    zaplat(); p.markuj('svarak'); p.markuj('svarak'); p.markuj('top'); zaplat();
+    p.otevriObjednavkuHada(had(p.prodejeAkce)[0].zakaznik);
+    expect(p.prehled.trzba).toBe(290);
+    p.zrusObjednavku(had(p.prodejeAkce)[0].zakaznik);
+    expect(p.obraz.karta).toEqual({ typ: 'vysledek', vratit: 140 });
+    expect(p.prehled).toMatchObject({ trzba: 150, vKase: 2150 });
+    expect(had(p.prodejeAkce)).toHaveLength(1);
+    expect(p.prodeje.filter((x) => x.zruseno !== undefined)).toHaveLength(3);
+  });
+  it('zrušená QR objednávka s upravenou cenou: z kasy jde jen to, co zákazníkovi zbývá', () => {
+    p.celkem(); p.zaplatQr(); p.zaplaceno();
+    p.otevriCenu(posledni()); p.stiskni('3'); p.stiskni('0'); p.potvrdCastku(); // 20 Kč už vráceno
+    p.zrusObjednavku(p.prodeje[0].zakaznik);
+    expect(p.obraz.karta).toEqual({ typ: 'vysledek', vratit: 130 });
+    expect(p.prehled).toMatchObject({ qr: 0, trzba: 0, vKase: 2000 - 150 });
+  });
+  it('po uzavření akce objednávku zrušit nejde', () => {
+    zaplat(); p.uzavri(); p.zrusObjednavku(p.prodeje[0].zakaznik);
+    expect(kusy('svarak')).toBe(3);
+  });
   it('drží posledních 20 zákazníků', () => {
     zaplat();
     for (let i = 0; i < 25; i++) { p.markuj('grog'); zaplat(); }
@@ -191,6 +212,16 @@ describe('ukládání', () => {
     rozbite = false; await p.zkusUlozit();
     expect(p.obraz.chybaUlozeni).toBe(false);
     expect(zapsano).toEqual(p.prodeje.map((x) => x.id));
+  });
+});
+
+describe('prázdný tablet', () => {
+  it('má výchozí položky a po nastavení PINu jde prodávat', () => {
+    p = new Pokladna(vychoziStav(), [], async () => {});
+    expect(p.stav.sortiment.polozky.map((x) => [x.nazev, x.cena])).toEqual([['Kofola', 30], ['Rum', 30], ['Slivovice', 30], ['Palačinka', 50]]);
+    expect(p.pripravena).toBe(false);
+    p.zmenPin('1234');
+    expect(p.pripravena).toBe(true);
   });
 });
 

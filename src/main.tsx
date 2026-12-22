@@ -7,9 +7,10 @@ import '@fontsource/barlow-semi-condensed/latin-ext-700.css';
 import { render } from 'preact';
 import './obrazovky/pixely';
 import { App } from './App';
+import { zapniRychleTukani } from './obrazovky/tuknuti';
 import './obrazovky/styl.css';
 
-// Bez toho iPad neukáže stisk tlačítka (:active).
-document.addEventListener('touchstart', () => {}, { passive: true });
+// Posluchač dotyku zároveň zařídí, že iPad ukáže stisk tlačítka (:active).
+zapniRychleTukani();
 
 render(<App />, document.getElementById('app')!);

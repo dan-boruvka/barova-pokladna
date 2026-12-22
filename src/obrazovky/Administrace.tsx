@@ -213,7 +213,7 @@ function ImportSortimentu({ p }: { p: Pokladna }) {
         <div class="varovani" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <span>
             V souboru: {nacteny.skupiny.map((g) => `${g.nazev} (${nacteny.polozky.filter((x) => x.skupina === g.id).length})`).join(', ')}.
-            {ma > 0 && ` Současný sortiment (${ma} položek) se nahradí.`}
+            {ma > 0 && ` Současný sortiment se celý nahradí (položek: ${ma}).`}
           </span>
           <div class="vedle">
             <button class="tl tmavy" onClick={() => { p.importuj(nacteny); setNacteny(null); }}>Načíst</button>
