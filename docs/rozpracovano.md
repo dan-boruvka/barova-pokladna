@@ -140,3 +140,32 @@ Pravidlo *Celkem zamyká* platí stejně pro akční ceny i varianty (rozhodl Da
 *Otázka agenta:* když dojde zboží, jde dlaždici dočasně zašednout nebo skrýt, aby se omylem neprodávala?
 **Rozhodl Dan (21. 12. 2026):** volba **Vyprodáno** v kontextové nabídce (tedy pod PINem). *Návrh agenta:* dlaždice zašedne a ťuknutí na ni nic nenamarkuje.
 **Zrušení a export (rozhodl Dan):** volba je **přepínač Vyprodáno / Na skladě** v kontextové nabídce. **Do exportu se vyprodání nezapisuje.**
+
+### 🔵 v diskusi — Oblíbené položky (hvězdička)
+
+*Přišlo z návrhu vzhledu (22. 12. 2026), Dan chce zapsat.* Položka může být **oblíbená**: označí se hvězdičkou v administraci nebo volbou *Oblíbená / Zrušit oblíbenou* v kontextové nabídce (pod PINem).
+- Oblíbené stojí **na začátku své skupiny** a nikdy se neschovají pod šipku, když se dlaždice nevejdou.
+- Když se oblíbenost změní během rozpracované objednávky, dlaždice se **přeskládají až po zaplacení** (blikne „Přeskládá se po zaplacení“), ať obsluze neuskočí pod prstem.
+- Administrace ukazuje, kolik oblíbených se na displej vejde; při přebytku varuje.
+- Na telefonu je vidět prvních pět oblíbených a dlaždice *Další položky*.
+**Otevřené:** telefon měl řadit **podle četnosti** prodeje (rozhodl Dan 21. 12.), návrh používá **ruční oblíbené**. Které platí, nebo obojí (oblíbené ručně, ostatní podle četnosti)?
+
+### 🔵 v diskusi — Počet prodaných kusů v administraci
+
+*Přišlo z návrhu vzhledu (22. 12. 2026), Dan chce zapsat.* U každé položky v administraci je **„Prodáno N×“** (z prodejů aktuální akce). Souhrn v administraci ukazuje i tržbu celkem, z toho hotově / QR, vydáno zdarma (ks), výběry a vklady, **V kase má být** a tři nejprodávanější.
+**Otevřené:** počítají se varianty u položky dohromady, nebo zvlášť (ve statistice jsou zvlášť)? Odečtou se zrušené kusy z hada (návrh je odečítá)?
+
+### 🔵 v diskusi — Další chování, které přinesl návrh vzhledu
+
+*Agent vytáhl z návrhu (docs/design/Main.dc.html) 22. 12. 2026. Nic z toho není rozhodnuté; Dan potvrdí, nebo škrtne.*
+1. **Přetékání dlaždic:** co se nevejde, schová se na konec skupiny pod úzkou dlaždici se šipkou *+N*; rozvinutá skupina zůstane otevřená do zaplacení.
+2. **Počet kusů na dlaždici:** dlaždice ukazuje, kolikrát je v rozpracované objednávce (*2×*).
+3. **Oprava před zaplacením:** obojí, ťuknutí na řádek objednávky ubere 1 kus a tlačítko *Zpět* ubere naposledy přidaný. (Řeší otevřenou otázku v bodu *Obsluha*.)
+4. **Placení hotově:** rychlá tlačítka 100 / 200 / 500 / 1000 / 2000 a *Přesně*; když zákazník dal méně, ukáže se *Chybí* a *Zaplaceno* nejde. Po zaplacení zůstane *Poslední zákazník: vrátit X Kč*.
+5. **QR:** kromě ťuknutí na zrcadlový displej i tlačítko *Platba QR* na obrazovce placení; z QR jde tlačítkem *Hotovost* zpět. (Odpověď na „zákazník QR nedokončí“.)
+6. **Oprava v hadovi:** po zvýšení ceny ukáže *Doplatit*. Vratka u QR objednávky se bere **z kasy** (zapíše se jako výběr).
+7. **Odemčeno:** nad dlaždicemi lišta *Odemčeno, zamkne se za X s* a tlačítko **Zamknout**. Odpočet se obnoví po každé akci (i po namarkování), během otevřené karty stojí. Prodleva kontextové nabídky je 5 s.
+8. **Administrace jde otevřít jen při prázdné objednávce** (tlačítko je jinak skryté); totéž platí pro *Beru z kasy / Přidávám do kasy*.
+9. **V administraci:** název akce, PIN, počáteční stav kasy, zapnutí zrcadlového displeje, pořadí položek šipkami, mazání položky s *Vrátit zpět*, *Vyprodáno / Na skladě* i tady.
+10. **Uzavření akce jde vrátit** (*Znovu otevřít akci*).
+**Rozpory s domluveným** (podrobně v odpovědi Danovi 22. 12.): PIN jde v administraci měnit kdykoli; Celkem u prázdné objednávky nic neudělá; objednávka jen zdarma vede na placení 0 Kč; telefon řadí podle oblíbených, ne četnosti; *Upravit cenu* v hadovi nový prodej nezapíše.

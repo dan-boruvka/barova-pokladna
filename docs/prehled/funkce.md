@@ -1,8 +1,8 @@
 # Barová pokladna: přehled vlastností (funkční část)
 
-Stav k 21. 12. 2026 odpoledne (po probrání pěti děr). Výtah z [docs/rozpracovano.md](../rozpracovano.md), nic nového se tu nerozhoduje. Všechny body jsou zatím 🔵 v diskusi, nic se nestaví. Vzhled a podoba obrazovek jsou zvlášť v [design.md](design.md).
+Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](../design/README.md)). Výtah z [docs/rozpracovano.md](../rozpracovano.md), nic nového se tu nerozhoduje. Všechny body jsou zatím 🔵 v diskusi, nic se nestaví. Vzhled a podoba obrazovek jsou zvlášť v [design.md](design.md).
 
-**Značky ve sloupci „Stav“:** ✅ rozhodl Dan · 💡 návrh agenta (čeká na potvrzení) · ❓ otevřená otázka
+**Značky ve sloupci „Stav“:** ✅ rozhodl Dan · 💡 návrh agenta (čeká na potvrzení) · 🎨 přišlo z návrhu vzhledu (čeká na potvrzení) · ❓ otevřená otázka · ⚠️ návrh si odporuje s domluveným
 
 **Proč to celé:** obsluha nesčítá z hlavy ve frontě a méně se splete při vracení; organizátor má po akci přehled prodeje místo odhadu a ví, kolik čeho nakoupit příště.
 
@@ -12,15 +12,16 @@ Stav k 21. 12. 2026 odpoledne (po probrání pěti děr). Výtah z [docs/rozprac
 |---|---|---|---|
 | 1 | Průběh akce | sortiment předem → prodej v tabletu → export na konci | jak se sortiment dostane do tabletu |
 | 2 | Technika | PWA, offline, iPad i Android, otočení | technologie (čisté HTML/JS, nebo framework) |
-| 3 | Sortiment | skupiny s barvou, položky s cenou a variantami, úprava za běhu, ceník, akční ceny po položkách | vlastní cena varianty |
-| 4 | Markování | dlaždice, součet, kolik vrátit | oprava položky v nezaplacené objednávce |
+| 3 | Sortiment | skupiny s barvou, položky s cenou a variantami, úprava za běhu, ceník, akční ceny po položkách, přetékání pod šipku | hromadné akční ceny |
+| 4 | Markování | dlaždice, součet, kolik vrátit | — (návrh: Zpět i ťuknutí na řádek) |
 | 5 | Had | oprava a zrušení už zaplacené položky | jak dlouhá historie |
 | 6 | Zrcadlový displej | cena otočená k zákazníkovi | — (podoba se doladí) |
-| 7 | Platba | hotovost a QR, bez karty | co když QR platba nedoběhne |
+| 7 | Platba | hotovost a QR, bez karty | — (návrh: tlačítko Hotovost) |
 | 8 | Evidence a export | prodej po položkách, statistika, Excel | export i průběžně? |
-| 9 | PIN a zamykání | administrace, malý administrační režim, zamyká Celkem / 10 s / Uložit | — |
-| 10 | Kasa | počáteční stav, výběr a vklad, očekávaný stav na konci | kdo zadává počáteční stav |
+| 9 | PIN a zamykání | administrace, malý administrační režim, zamyká Celkem / 10 s / Uložit | ⚠️ tři rozpory s návrhem |
+| 10 | Kasa | počáteční stav, výběr a vklad, očekávaný stav na konci | — |
 | 11 | Konec akce | uzavření v administraci, data zůstávají, mazání jen po exportu | jak se začne další akce |
+| 12 | Oblíbené položky | hvězdička, oblíbené na začátku skupiny a nikdy pod šipkou | telefon: oblíbené, nebo četnost |
 
 ---
 
@@ -70,6 +71,10 @@ Stav k 21. 12. 2026 odpoledne (po probrání pěti děr). Výtah z [docs/rozprac
 | Vyprodáno: dlaždice zašedne a nejde namarkovat | ✅ volba / 💡 vzhled |
 | Má varianta vlastní akční cenu? Hromadné akční ceny naráz ještě potřeba? | ❓ |
 | Vyprodáno / Na skladě je přepínač; do exportu se nezapisuje | ✅ |
+| Vyprodanou dlaždici jde ťuknout, ale jen blikne „Vyprodáno“ a nic se nenamarkuje; šipka variant zmizí | 🎨 |
+| Akční cena platí jen pro výchozí variantu, ostatní varianty mají svou cenu | 🎨 (řeší ❓ výš) |
+| Co se na displej nevejde, schová se na konec skupiny pod dlaždici se šipkou *+N*; rozvinutá skupina zůstane otevřená do zaplacení | 🎨 |
+| V administraci: pořadí položek šipkami nahoru / dolů, mazání položky s *Vrátit zpět*, přepínač *Vyprodáno / Na skladě* i tady | 🎨 |
 | Vrátit se po akci na původní ceny | ❓ |
 
 ## 4. Markování: dlaždice, součet, kolik vrátit
@@ -81,8 +86,11 @@ Stav k 21. 12. 2026 odpoledne (po probrání pěti děr). Výtah z [docs/rozprac
 | Na klávesnici se naťuká, kolik zákazník dal, a ukáže se, kolik vrátit | ✅ |
 | Zbytek obrazovky (mimo zrcadlový displej) patří velkým čitelným tlačítkům obsluhy | ✅ |
 | Tisk účtenky zatím ne | ✅ |
-| Telefon: na vyžádání položky podle četnosti (5 nejčastějších, zbytek rozbalit) | ✅ (až s telefonem) |
-| Oprava špatně ťuknuté položky před zaplacením: ťuknutí na ni v součtu, nebo „zpět“ | ❓ |
+| Telefon: na vyžádání položky podle četnosti (5 nejčastějších, zbytek rozbalit) | ✅ (až s telefonem) · ⚠️ návrh bere 5 **oblíbených**, viz bod 12 |
+| Oprava před zaplacením: **obojí**, ťuknutí na řádek objednávky ubere 1 kus, *Zpět* ubere naposledy přidaný | 🎨 (řeší dřívější ❓) |
+| Dlaždice ukazuje počet kusů v rozpracované objednávce (*2×*) | 🎨 |
+| Placení: rychlá tlačítka 100 / 200 / 500 / 1000 / 2000 a *Přesně*; při nedoplatku *Chybí* a *Zaplaceno* nejde | 🎨 |
+| Po zaplacení zůstane na obrazovce *Poslední zákazník: vrátit X Kč* | 🎨 |
 
 ## 5. Had posledních položek: oprava po zaplacení
 
@@ -92,6 +100,9 @@ Stav k 21. 12. 2026 odpoledne (po probrání pěti děr). Výtah z [docs/rozprac
 | Ťuknutí na položku nabídne *úprava ceny* nebo *zrušení*; upravená položka z hada zmizí | ✅ |
 | Pokladna ukáže, kolik zákazníkovi vrátit | ✅ |
 | Oprava se promítne do evidence, ať přehled sedí s kasou | ✅ |
+| Po zvýšení ceny ukáže *Doplatit* místo *Vrátit* | 🎨 |
+| Vratka u QR objednávky se vyplatí z kasy (zapíše se jako výběr) | 🎨 |
+| *Upravit cenu*: návrh položku z evidence odebere a novou cenu nezapíše, tržba pak nesedí s kasou | ⚠️ |
 | Kolik položek nebo zákazníků had drží | ❓ |
 | Jde opravit i starší objednávka, která už z hada vypadla | ❓ |
 
@@ -106,6 +117,8 @@ Stav k 21. 12. 2026 odpoledne (po probrání pěti děr). Výtah z [docs/rozprac
 | Po ťuknutí na položku ukáže její cenu (šedě) | ✅ |
 | Po *Celkem* celková částka zezelená, i pro obsluhu | ✅ |
 | Ťuknutím na něj se nabídne QR platba (bod 7) | ✅ |
+| V klidu ukazuje „Dobrý den“, při markování poslední položku a součet | 🎨 |
+| Zapíná se v administraci; na telefonu a nízkém displeji se neukáže | 🎨 |
 | Přesná podoba | ❓ doladí se |
 
 ## 7. Platba: hotovost a QR
@@ -117,7 +130,8 @@ Stav k 21. 12. 2026 odpoledne (po probrání pěti děr). Výtah z [docs/rozprac
 | Zaplacení QR potvrdí obsluha (podívá se na telefon zákazníka); teprve pak se prodej zapíše | ✅ |
 | Hotovost a QR se ve statistice evidují zvlášť | ✅ |
 | Česká QR platba (SPD) se vygeneruje i bez internetu; číslo účtu v nastavení akce | 💡 |
-| Zákazník QR platbu nedokončí: přepnout na hotovost, nebo objednávku zrušit | ❓ |
+| QR jde vyvolat i tlačítkem *Platba QR* na obrazovce placení | 🎨 |
+| Zákazník QR nedokončí: tlačítko *Hotovost* vrátí na placení hotově | 🎨 (řeší dřívější ❓) |
 
 ## 8. Evidence, statistika, export
 
@@ -128,6 +142,9 @@ Stav k 21. 12. 2026 odpoledne (po probrání pěti děr). Výtah z [docs/rozprac
 | Export do Excelu, srozumitelný člověku i AI, ať jde porovnat s dalším rokem | ✅ |
 | List *Prodeje*: řádek = jeden prodej (čas, skupina, položka, cena, platba, zrušeno/upraveno), bez sloučených buněk | 💡 |
 | List *Souhrn*: podle skupin a položek (kusy, tržba, z toho hotovost / QR, z toho za akční cenu) | 💡 |
+| **Počet prodaných kusů v administraci:** u každé položky *Prodáno N×* | 🎨 Dan chce zapsat |
+| Souhrn v administraci: tržba, z toho hotově / QR, vydáno zdarma (ks), výběry a vklady, *V kase má být*, 3 nejprodávanější | 🎨 |
+| Prodáno N×: varianty dohromady, nebo zvlášť? | ❓ |
 | Export i průběžně jako pojistka proti ztrátě dat, nebo jen na konci | ❓ |
 
 **Souvislost:** evidence po položkách s cenou v okamžiku prodeje je to, co umožní akční ceny (bod 3) i opravy v hadovi (bod 5), aniž by se rozbila statistika.
@@ -143,6 +160,13 @@ Stav k 21. 12. 2026 odpoledne (po probrání pěti děr). Výtah z [docs/rozprac
 | **Malý administrační režim:** PIN jednou, další položky ho nechtějí; zamyká **Celkem** nebo **10 s nečinnosti** (blikne „Zamknuto“), změny zůstávají | ✅ (10 s orientačně) |
 | Celkem bez placené položky (prázdná nebo jen zdarma) → blikne „Zamknuto“ | ✅ |
 | **Administrace:** bez časového limitu, zamkne se až **Uložit** | ✅ |
+| Lišta *Odemčeno, zamkne se za X s* a tlačítko **Zamknout** | 🎨 |
+| Odpočet 10 s se obnoví po každé akci, i po namarkování; během otevřené karty stojí | 🎨 |
+| Prodleva kontextové nabídky 5 s (proužek odpočtu na *Přidat k objednávce*) | 🎨 |
+| Administrace (i výběr / vklad do kasy) jde otevřít jen při prázdné objednávce | 🎨 |
+| PIN jde v administraci kdykoli přepsat | ⚠️ odporuje „PIN nejde změnit do uzavření akce“ |
+| Celkem u prázdné objednávky je šedé a nic neudělá | ⚠️ odporuje „nic nenamarkováno → Celkem → Zamknuto“ |
+| Objednávka jen ze zdarma položek: Celkem vede na placení 0 Kč, pak *Zaplaceno* | ⚠️ odporuje „Celkem ukončí a blikne Zamknuto“ |
 
 ## 10. Kasa
 
@@ -151,7 +175,7 @@ Stav k 21. 12. 2026 odpoledne (po probrání pěti děr). Výtah z [docs/rozprac
 | Pokladna zná počáteční stav kasy | ✅ |
 | Na konci ukáže, kolik má v kase být (počátek + hotovost + vklady − výběry) | 💡 |
 | Dlouhý stisk tlačítka administrace → *Beru z kasy* / *Přidávám do kasy*, pod PINem | ✅ |
-| Kdo a kdy zadává počáteční stav | ❓ |
+| Počáteční stav kasy se zadává v administraci (jde přepsat kdykoli) | 🎨 (částečně řeší ❓) |
 
 ## 11. Konec akce a mazání
 
@@ -161,18 +185,31 @@ Stav k 21. 12. 2026 odpoledne (po probrání pěti děr). Výtah z [docs/rozprac
 | Data uzavřené akce v tabletu zůstávají | ✅ |
 | *Smazat loňská data* smaže prodeje; pak dotaz *Smazat i sortiment?* (ano → zůstanou jen skupiny) | ✅ |
 | **Bez exportu smazat nejde**, pokladna export vždy nabídne | ✅ (kandidát na blokující kontrolu) |
+| Uzavření akce jde vrátit (*Znovu otevřít akci*); po uzavření jde dál markovat | 🎨 · ❓ co má uzavření zablokovat |
+| Název akce se zadává v administraci | 🎨 |
 | Jak se začne další akce (nový PIN, název, datum) | ❓ |
 
 ---
+
+## 12. Oblíbené položky (hvězdička)
+
+| Vlastnost | Stav |
+|---|---|
+| Položku jde označit jako oblíbenou: hvězdička v administraci, nebo *Oblíbená / Zrušit oblíbenou* v kontextové nabídce (PIN) | 🎨 Dan chce zapsat |
+| Oblíbené stojí na začátku své skupiny a nikdy se neschovají pod šipku | 🎨 |
+| Změna během rozpracované objednávky se projeví až po zaplacení („Přeskládá se po zaplacení“) | 🎨 |
+| Administrace ukáže, kolik oblíbených se vejde, a při přebytku varuje | 🎨 |
+| Telefon: prvních 5 oblíbených + *Další položky* | ⚠️ dřív domluveno podle četnosti (bod 4) |
 
 ## Co čeká na Dana (otevřené otázky)
 
 1. Jak se sortiment dostane do tabletu (bod 1).
 2. Vlastní akční cena varianty; hromadné akční ceny; návrat na původní ceny (bod 3).
-3. Oprava položky před zaplacením: ťuknutí v součtu, nebo „zpět“ (bod 4).
-4. Délka hada a oprava starší objednávky (bod 5).
-5. Nedokončená QR platba (bod 7).
-6. Průběžný export (bod 8).
-7. Kdo zadává počáteční stav kasy (bod 10).
-8. Jak se začne další akce (bod 11).
-9. Technologie, až po domluvě podoby (bod 2).
+3. Délka hada a oprava starší objednávky (bod 5).
+4. Průběžný export (bod 8).
+5. Jak se začne další akce (bod 11).
+6. Technologie, až po domluvě podoby (bod 2).
+7. Telefon: oblíbené, nebo četnost (body 4 a 12).
+8. Prodáno N×: varianty dohromady, nebo zvlášť (bod 8).
+9. Co má uzavření akce zablokovat a jestli jde vrátit (bod 11).
+10. Rozpory ⚠️ z návrhu vzhledu (body 4, 5, 9 a 12).
