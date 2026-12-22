@@ -18,10 +18,10 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 | 6 | Zrcadlový displej | cena otočená k zákazníkovi | — (podoba se doladí) |
 | 7 | Platba | hotovost a QR, bez karty | — (návrh: tlačítko Hotovost) |
 | 8 | Evidence a export | prodej po položkách, statistika, Excel | export i průběžně? |
-| 9 | PIN a zamykání | administrace, malý administrační režim, zamyká Celkem / 10 s / Uložit | ⚠️ tři rozpory s návrhem |
+| 9 | PIN a zamykání | administrace, malý administrační režim, zamyká Celkem / 10 s / Uložit | — |
 | 10 | Kasa | počáteční stav, výběr a vklad, očekávaný stav na konci | — |
 | 11 | Konec akce | uzavření v administraci, data zůstávají, mazání jen po exportu | jak se začne další akce |
-| 12 | Oblíbené položky | hvězdička, oblíbené na začátku skupiny a nikdy pod šipkou | telefon: oblíbené, nebo četnost |
+| 12 | Oblíbené položky | hvězdička, oblíbené na začátku skupiny a nikdy pod šipkou | — |
 
 ---
 
@@ -86,7 +86,7 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 | Na klávesnici se naťuká, kolik zákazník dal, a ukáže se, kolik vrátit | ✅ |
 | Zbytek obrazovky (mimo zrcadlový displej) patří velkým čitelným tlačítkům obsluhy | ✅ |
 | Tisk účtenky zatím ne | ✅ |
-| Telefon: na vyžádání položky podle četnosti (5 nejčastějších, zbytek rozbalit) | ✅ (až s telefonem) · ⚠️ návrh bere 5 **oblíbených**, viz bod 12 |
+| Telefon: na vyžádání položky podle četnosti (5 nejčastějších, zbytek rozbalit) | ✅ (až s telefonem), upřesněno v bodu 12 |
 | Oprava před zaplacením: **obojí**, ťuknutí na řádek objednávky ubere 1 kus, *Zpět* ubere naposledy přidaný | 🎨 (řeší dřívější ❓) |
 | Dlaždice ukazuje počet kusů v rozpracované objednávce (*2×*) | 🎨 |
 | Placení: rychlá tlačítka 100 / 200 / 500 / 1000 / 2000 a *Přesně*; při nedoplatku *Chybí* a *Zaplaceno* nejde | 🎨 |
@@ -102,7 +102,7 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 | Oprava se promítne do evidence, ať přehled sedí s kasou | ✅ |
 | Po zvýšení ceny ukáže *Doplatit* místo *Vrátit* | 🎨 |
 | Vratka u QR objednávky se vyplatí z kasy (zapíše se jako výběr) | 🎨 |
-| *Upravit cenu*: návrh položku z evidence odebere a novou cenu nezapíše, tržba pak nesedí s kasou | ⚠️ |
+| *Upravit cenu*: prodej zůstane, změní se mu cena a dostane příznak *upraveno* (návrh ho chybně odebíral) | ✅ |
 | Kolik položek nebo zákazníků had drží | ❓ |
 | Jde opravit i starší objednávka, která už z hada vypadla | ❓ |
 
@@ -160,13 +160,13 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 | **Malý administrační režim:** PIN jednou, další položky ho nechtějí; zamyká **Celkem** nebo **10 s nečinnosti** (blikne „Zamknuto“), změny zůstávají | ✅ (10 s orientačně) |
 | Celkem bez placené položky (prázdná nebo jen zdarma) → blikne „Zamknuto“ | ✅ |
 | **Administrace:** bez časového limitu, zamkne se až **Uložit** | ✅ |
-| Lišta *Odemčeno, zamkne se za X s* a tlačítko **Zamknout** | 🎨 |
+| Lišta *Odemčeno, zamkne se za X s* (bez tlačítka *Zamknout*) | 🎨 |
 | Odpočet 10 s se obnoví po každé akci, i po namarkování; během otevřené karty stojí | 🎨 |
 | Prodleva kontextové nabídky 5 s (proužek odpočtu na *Přidat k objednávce*) | 🎨 |
 | Administrace (i výběr / vklad do kasy) jde otevřít jen při prázdné objednávce | 🎨 |
-| PIN jde v administraci kdykoli přepsat | ⚠️ odporuje „PIN nejde změnit do uzavření akce“ |
-| Celkem u prázdné objednávky je šedé a nic neudělá | ⚠️ odporuje „nic nenamarkováno → Celkem → Zamknuto“ |
-| Objednávka jen ze zdarma položek: Celkem vede na placení 0 Kč, pak *Zaplaceno* | ⚠️ odporuje „Celkem ukončí a blikne Zamknuto“ |
+| PIN je v administraci po prvním prodeji jen ke čtení (návrh ho nechával přepsat) | ✅ |
+| Zamyká se jen *Celkem* u prázdné objednávky (blikne „Zamknuto“); tlačítko *Zamknout* z návrhu ne | ✅ |
+| Objednávka jen ze zdarma položek (0 Kč): *Celkem* ji rovnou uzavře a blikne „Zamknuto“, bez obrazovky placení | ✅ |
 
 ## 10. Kasa
 
@@ -185,7 +185,11 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 | Data uzavřené akce v tabletu zůstávají | ✅ |
 | *Smazat loňská data* smaže prodeje; pak dotaz *Smazat i sortiment?* (ano → zůstanou jen skupiny) | ✅ |
 | **Bez exportu smazat nejde**, pokladna export vždy nabídne | ✅ (kandidát na blokující kontrolu) |
-| Uzavření akce jde vrátit (*Znovu otevřít akci*); po uzavření jde dál markovat | 🎨 · ❓ co má uzavření zablokovat |
+| Po uzavření je pokladna plně funkční, ale prodeje se do akce nepočítají (jen „chytrá kalkulačka“) | ✅ |
+| Na obrazovce je indikátor, že akce je uzavřená a nic se nezapisuje | ✅ |
+| Ťuknutí na indikátor → PIN → *Připsat k uzavřené akci* (místo *Znovu otevřít akci* z návrhu) | ✅ |
+| *Připsat* akci znovu otevře; pokladna ohlásí „akce je znovu otevřená“ a další prodeje se zapisují do nového uzavření | ✅ |
+| Dřívější export se označí jako zastaralý; mazání hlídá export po posledním prodeji | 💡 |
 | Název akce se zadává v administraci | 🎨 |
 | Jak se začne další akce (nový PIN, název, datum) | ❓ |
 
@@ -199,7 +203,8 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 | Oblíbené stojí na začátku své skupiny a nikdy se neschovají pod šipku | 🎨 |
 | Změna během rozpracované objednávky se projeví až po zaplacení („Přeskládá se po zaplacení“) | 🎨 |
 | Administrace ukáže, kolik oblíbených se vejde, a při přebytku varuje | 🎨 |
-| Telefon: prvních 5 oblíbených + *Další položky* | ⚠️ dřív domluveno podle četnosti (bod 4) |
+| Telefon: 5 míst, napřed oblíbené, zbytek podle četnosti; pak *Další položky* | ✅ |
+| Pořadí podle četnosti se přepočítá jen po zaplacení | 💡 |
 
 ## Co čeká na Dana (otevřené otázky)
 
@@ -209,7 +214,4 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 4. Průběžný export (bod 8).
 5. Jak se začne další akce (bod 11).
 6. Technologie, až po domluvě podoby (bod 2).
-7. Telefon: oblíbené, nebo četnost (body 4 a 12).
-8. Prodáno N×: varianty dohromady, nebo zvlášť (bod 8).
-9. Co má uzavření akce zablokovat a jestli jde vrátit (bod 11).
-10. Rozpory ⚠️ z návrhu vzhledu (body 4, 5, 9 a 12).
+7. Prodáno N×: varianty dohromady, nebo zvlášť (bod 8).

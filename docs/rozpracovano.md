@@ -148,7 +148,7 @@ Pravidlo *Celkem zamyká* platí stejně pro akční ceny i varianty (rozhodl Da
 - Když se oblíbenost změní během rozpracované objednávky, dlaždice se **přeskládají až po zaplacení** (blikne „Přeskládá se po zaplacení“), ať obsluze neuskočí pod prstem.
 - Administrace ukazuje, kolik oblíbených se na displej vejde; při přebytku varuje.
 - Na telefonu je vidět prvních pět oblíbených a dlaždice *Další položky*.
-**Otevřené:** telefon měl řadit **podle četnosti** prodeje (rozhodl Dan 21. 12.), návrh používá **ruční oblíbené**. Které platí, nebo obojí (oblíbené ručně, ostatní podle četnosti)?
+**Telefon (rozhodl Dan 22. 12. 2026):** napřed oblíbené, zbytek do pěti podle četnosti (viz *Rozhodnutí k rozporům*, bod 4).
 
 ### 🔵 v diskusi — Počet prodaných kusů v administraci
 
@@ -169,3 +169,14 @@ Pravidlo *Celkem zamyká* platí stejně pro akční ceny i varianty (rozhodl Da
 9. **V administraci:** název akce, PIN, počáteční stav kasy, zapnutí zrcadlového displeje, pořadí položek šipkami, mazání položky s *Vrátit zpět*, *Vyprodáno / Na skladě* i tady.
 10. **Uzavření akce jde vrátit** (*Znovu otevřít akci*).
 **Rozpory s domluveným** (podrobně v odpovědi Danovi 22. 12.): PIN jde v administraci měnit kdykoli; Celkem u prázdné objednávky nic neudělá; objednávka jen zdarma vede na placení 0 Kč; telefon řadí podle oblíbených, ne četnosti; *Upravit cenu* v hadovi nový prodej nezapíše.
+**Rozhodnutí k rozporům (Dan 22. 12. 2026):**
+1. **PIN v administraci:** po prvním prodeji je pole **jen ke čtení** (např. „PIN nastaven, změna po uzavření akce“). Návrh se v tom upraví, platí domluva.
+2. **Zamknutí:** jen **Celkem u prázdné objednávky** (blikne „Zamknuto“); tlačítko *Zamknout* z návrhu se nepoužije. *Důsledek:* Celkem nesmí být u prázdné objednávky neaktivní, když je pokladna odemčená. Lišta s odpočtem „Odemčeno, zamkne se za X s“ zůstává jako návrh (🎨).
+3. **Objednávka za 0 Kč (jen zdarma):** *Celkem* rovnou zapíše výdej zdarma, uzavře objednávku a blikne „Zamknuto“, **bez obrazovky placení**.
+4. **Telefon:** prvních pět míst dostanou **napřed oblíbené**, zbylá místa do pěti se doplní **podle četnosti** prodeje. *Návrh agenta:* pořadí podle četnosti se přepočítá jen po zaplacení (jako u oblíbených), ať dlaždice neuskočí pod prstem; při víc než pěti oblíbených rozhoduje pořadí v administraci.
+5. **Upravit cenu v hadovi:** prodej **zůstane** v evidenci, změní se mu cena (např. 50 → 30 Kč) a dostane příznak *upraveno*; pokladna ukáže rozdíl k vrácení / doplacení. Odebrání z evidence (jak to dělá návrh) neplatí; odebírá jen *Zrušit položku*.
+6. **Po uzavření akce (rozhodl Dan):** pokladna zůstane **plně funkční**, ale prodeje **se do akce už nepočítají**; je to jen „chytrá kalkulačka“ (sčítá a ukáže, kolik vrátit).
+*Důsledky (agent):* peníze z prodeje po uzavření jsou v kase, ale ne v *V kase má být*, takže kasa „přebývá“. Na obrazovce musí být vidět, že akce je uzavřená a nic se nezapisuje (vzhled doladit).
+**Návrat k akci (rozhodl Dan):** na obrazovce je **vidět, že je akce uzavřená** (indikátor). Ťuknutí na indikátor → PIN → volba **„Připsat k uzavřené akci“**. Nahrazuje *Znovu otevřít akci* z návrhu.
+**Připsání = znovuotevření (rozhodl Dan):** *Připsat k uzavřené akci* akci **znovu otevře**; po prvním připsání pokladna ohlásí, že **akce je znovu otevřená**, a další prodeje se zapisují, dokud ji někdo znovu neuzavře.
+*Návrh agenta:* dřívější export se tím označí jako **zastaralý**; pojistka u *Smazat loňská data* hlídá export pořízený **po posledním prodeji**, ne jakýkoli.
