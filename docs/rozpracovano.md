@@ -6,6 +6,8 @@ Co se probírá, co se rozhodlo a co čeká na koho. Každý bod (nadpis `###`) 
 
 **Přehled pro čtení:** výtah tohoto souboru je v [docs/prehled/funkce.md](prehled/funkce.md) (funkce) a [docs/prehled/design.md](prehled/design.md) (zadání podoby). Při změně bodu tady je potřeba upravit i je.
 
+**Návrh vzhledu:** záloha designového konceptu je v [docs/design/](design/README.md).
+
 **Proč a čí čas šetří:** obsluha nesčítá z hlavy ve frontě a méně se splete při vracení; organizátor má po akci přehled prodeje místo odhadu a ví, kolik čeho nakoupit příště.
 
 ## K ověření
