@@ -10,8 +10,8 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 
 | # | Oblast | Co umí | Hlavní otevřená otázka |
 |---|---|---|---|
-| 1 | Průběh akce | sortiment předem → prodej v tabletu → export na konci | jak se sortiment dostane do tabletu |
-| 2 | Technika | PWA, offline, iPad i Android, otočení | technologie (čisté HTML/JS, nebo framework) |
+| 1 | Průběh akce | sortiment předem → prodej v tabletu → export na konci | kde se uchová loňský soubor |
+| 2 | Technika | PWA, offline, iPad i Android, otočení | souhlas s návrhem technologie |
 | 3 | Sortiment | skupiny s barvou, položky s cenou a variantami, úprava za běhu, ceník, akční ceny po položkách, přetékání pod šipku | hromadné akční ceny |
 | 4 | Markování | dlaždice, součet, kolik vrátit | — (návrh: Zpět i ťuknutí na řádek) |
 | 5 | Had | oprava a zrušení už zaplacené položky | jak dlouhá historie |
@@ -33,7 +33,8 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 | Obsluha si pokladnu otevře v tabletu a od té chvíle sortiment upravuje sama | ✅ |
 | Na konci akce obsluha udělá export (Excel), uloží se v tabletu, pošle se, až je internet | ✅ |
 | Jedna pokladna = jeden tablet, víc pokladen naráz zatím ne | ✅ |
-| Jak se sortiment dostane do tabletu: vložený ve stránce, nebo načtený ze souboru | ❓ |
+| Import: barman načte loňský sortiment ze souboru z exportu | ✅ |
+| Import nahradí celý sortiment, jen před prvním prodejem; nepřenáší prodeje, PIN ani číslo účtu | 💡 |
 
 **Souvislost:** volba v posledním řádku závisí na technice (bod 2). Stažený HTML soubor na iPadu nejspíš nepoběží, takže varianta „pošlu soubor s celou pokladnou“ téměř odpadá.
 
@@ -48,7 +49,9 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 | Data v prohlížeči (IndexedDB / localStorage), do souboru se jen exportuje | 💡 |
 | Stránka na webu, jednou otevřená online a nainstalovaná; pak běží offline | 💡 |
 | Hostování GitHub Pages (HTTPS zdarma, nová verze po každém pushi) | 💡 |
-| Technologie: čisté HTML a JavaScript, nebo framework | ❓ až po domluvě podoby |
+| Technologie: Preact + TypeScript, sestavení přes Vite | 💡 |
+| Na iPadu se pokladna spouští až z plochy (prohlížeč má jiné úložiště); po instalaci jednou otevřít s internetem | 💡 |
+| Aktualizace se nenabídne během otevřené akce | 💡 |
 
 **Riziko:** iPad smí po delší nečinnosti smazat data webové aplikace, která není nainstalovaná na ploše. Pojistkou je průběžný export (bod 8). Ověřit na skutečném iPadu i Androidu (seznam *K ověření*).
 
@@ -157,7 +160,8 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 | PIN se nastaví před prvním prodejem, do uzavření akce nejde změnit | ✅ |
 | Při nastavení pokladna upozorní: předat PIN někomu, kdo zůstane do konce; nouzová cesta není | ✅ |
 | Pod PINem: administrace, volby kontextové nabídky (kromě Přidat k objednávce), výběr / vklad do kasy | ✅ |
-| Bez PINu: markování, oprava v hadovi, export | ✅ |
+| Bez PINu: markování, oprava v hadovi | ✅ |
+| Export jen v administraci, tedy pod PINem | ✅ |
 | **Malý administrační režim:** PIN jednou, další položky ho nechtějí; zamyká **Celkem** nebo **10 s nečinnosti** (blikne „Zamknuto“), změny zůstávají | ✅ (10 s orientačně) |
 | Celkem bez placené položky (prázdná nebo jen zdarma) → blikne „Zamknuto“ | ✅ |
 | **Administrace:** bez časového limitu, zamkne se až **Uložit** | ✅ |
@@ -209,11 +213,10 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 
 ## Co čeká na Dana (otevřené otázky)
 
-1. Jak se sortiment dostane do tabletu (bod 1).
+1. Kde se uchová loňský soubor pro import (bod 1).
 2. Vlastní akční cena varianty; hromadné akční ceny; návrat na původní ceny (bod 3).
 3. Délka hada a oprava starší objednávky (bod 5).
 4. Průběžný export (bod 8).
 5. Jak se začne další akce; opravy v hadovi po uzavření (bod 11).
-6. Technologie, až po domluvě podoby (bod 2).
+6. Souhlas s návrhem technologie a s veřejným repozitářem (bod 2).
 7. Prodáno N×: varianty dohromady, nebo zvlášť (bod 8).
-8. Export má být bez PINu, v návrhu je ale jen v administraci (bod 9).

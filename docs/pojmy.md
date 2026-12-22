@@ -21,3 +21,4 @@ Slovník projektu: co které slovo znamená a jak se bude jmenovat v kódu. Výz
 | **akční cena** *(návrh)* | Snížená cena vyhlášená těsně před koncem akce, aby se doprodalo. | — |
 | **obsluha** *(návrh)* | Kdo stojí za pultem a ťuká objednávky. | — |
 | **export** *(návrh)* | Tabulka Excel se statistikou na konci akce, uložená v tabletu, poslat se dá později. | — |
+| **import** *(návrh)* | Načtení loňského sortimentu ze souboru z exportu, v administraci. Prodeje, PIN ani číslo účtu nepřenáší. | — |

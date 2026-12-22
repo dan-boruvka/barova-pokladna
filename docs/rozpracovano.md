@@ -12,13 +12,13 @@ Co se probírá, co se rozhodlo a co čeká na koho. Každý bod (nadpis `###`) 
 
 ## Kde to stojí (22. 12. 2026)
 
-Všechny body jsou 🔵, nic se nestaví. Podoba je rozpracovaná v návrhu a jeho chování odpovídá rozhodnutím níž, až na export pod PINem (bod *Kdo smí upravit sortiment*).
+Všechny body jsou 🔵, nic se nestaví. Podoba je rozpracovaná v návrhu a jeho chování odpovídá rozhodnutím níž. Chybí v něm zatím *Import sortimentu*.
 
 | Na co se čeká | Body |
 |---|---|
-| **jen potvrzení, pak může být 🟡** | Vyprodáno · Položka zdarma · Kdo smí upravit sortiment (až na export) · Zrcadlový displej · Oblíbené položky · Platba · Pokladní hotovost · Obsluha · Další chování z návrhu |
-| **Danovo rozhodnutí** | Průběh akce (jak se sortiment dostane do tabletu) · Sortiment (akční ceny) · Had (délka, starší objednávky) · Evidence (průběžný export) · Konec akce (začátek další akce) · Počet prodaných kusů (varianty) |
-| **domluvenou podobu** | Technika (volba technologie) |
+| **jen potvrzení, pak může být 🟡** | Vyprodáno · Položka zdarma · Kdo smí upravit sortiment · Zrcadlový displej · Oblíbené položky · Platba · Pokladní hotovost · Obsluha · Další chování z návrhu |
+| **Danovo rozhodnutí** | Import sortimentu · Sortiment (akční ceny) · Had (délka, starší objednávky) · Evidence (průběžný export) · Konec akce (začátek další akce) · Počet prodaných kusů (varianty) |
+| **Danův souhlas s návrhem** | Technika (volba technologie, kde poběží) |
 
 ## K ověření
 
@@ -35,7 +35,7 @@ Všechny body jsou 🔵, nic se nestaví. Podoba je rozpracovaná v návrhu a je
 3. Na konci akce obsluha udělá **export**: tabulka Excel se statistikou, uloží se v zařízení; až je na internetu, pošle ji.
 4. **Jedna pokladna = jeden tablet**, víc pokladen naráz zatím ne.
 
-**Otevřené:** jak se sortiment dostane do tabletu. Dan původně uvažoval o staženém HTML souboru; podle bodu *Technika* to bude spíš odkaz na stránku, kterou si tablet nainstaluje, a sortiment v ní (vložený, nebo načtený ze souboru?).
+**Jak se sortiment dostane do tabletu (Dan 22. 12. 2026):** barman ho načte ze souboru, viz bod *Import sortimentu*, nebo ho naťuká v administraci.
 
 ### 🔵 v diskusi — Technika: PWA, offline, iPad i Android
 
@@ -45,7 +45,16 @@ Všechny body jsou 🔵, nic se nestaví. Podoba je rozpracovaná v návrhu a je
 - Stažený HTML soubor na iPadu nejspíš nepoběží (aplikace Soubory ho ukáže jen jako náhled a data se neudrží). Proto stránka na webu, jednou otevřená online a nainstalovaná na plochu; pak běží offline.
 - Hostování **GitHub Pages**: statická stránka, HTTPS zdarma (PWA ho potřebuje), po každém pushi nová verze hned k vyzkoušení na tabletu.
 **Riziko:** iPad smí po delší nečinnosti smazat data webových aplikací, které nejsou nainstalované na ploše. Ověřit při zkoušce (*K ověření* výš); pojistkou je průběžný export.
-**Otevřené:** technologie (čisté HTML a JavaScript, nebo framework); rozhodne se až po domluvě podoby.
+**Cesta do tabletu (Dan 22. 12. 2026):** barman otevře v prohlížeči stránku na GitHub Pages, aplikaci si z ní nainstaluje a od té doby ji má v tabletu a nepotřebuje připojení.
+*Úskalí (agent, ověřeno na webu 22. 12. 2026):*
+- **Na iPadu má nainstalovaná aplikace jiné úložiště než Safari.** Co se naťuká v prohlížeči před instalací, v aplikaci nebude. → V prohlížeči stránka nabídne jen návod k instalaci, pokladna se spustí až z plochy.
+- **Po instalaci ji jednou otevřít ještě s internetem**, ať se stáhne celá. → Aplikace ukáže „Připraveno, funguje bez internetu“.
+- **Nová verze nesmí přijít uprostřed akce.** → Aktualizace se nabídne, jen když neběží otevřená akce.
+- **Ztracený nebo rozbitý tablet = ztracené prodeje.** Offline tomu zabrání jen průběžný export.
+- **GitHub Pages:** repozitář je soukromý; na bezplatném plánu Pages fungují jen z veřejného. Stránka je vždy veřejná. *Návrh:* aplikace v samostatném veřejném repozitáři, dokumentace zůstane v soukromém.
+*Návrh technologie (agent):* **Preact + TypeScript, sestavení přes Vite**, data v IndexedDB, Excel čte i píše knihovna přibalená v aplikaci, zveřejnění obstará GitHub Actions po pushi. Výpočty (součty, kasa, vratky, zamykání) odděleně od obrazovek a s automatickými testy.
+*Proč ne čisté HTML a JavaScript:* jedna změna se musí projevit na dlaždici, v součtu, v hadovi, na zrcadlovém displeji i v kase; ručně hlídané překreslování je zdroj tichých chyb. *Cena:* mezi kódem a stránkou je krok sestavení navíc.
+**Otevřené:** Danův souhlas s technologií a s veřejným repozitářem pro aplikaci.
 
 ### 🔵 v diskusi — Sortiment: skupiny, položky, ceny
 
@@ -70,6 +79,16 @@ Všechny body jsou 🔵, nic se nestaví. Podoba je rozpracovaná v návrhu a je
 - Akční cena a varianty: v návrhu má každá varianta svou cenu, ale akční cena platí jen pro výchozí variantu. Stačí to?
 - Hromadné přepnutí všech na akční ceny naráz ještě potřeba je, nebo stačí po položkách?
 - Vrátit se po akci na původní ceny?
+
+### 🔵 v diskusi — Import sortimentu
+
+**Rozhodl Dan (22. 12. 2026):** kromě exportu je i **import**. Příští rok si jiný barman na jiném tabletu načte loňský sortiment ze souboru, ať ho nemusí znovu ťukat.
+*Návrh agenta:*
+- **Jeden soubor pro obojí:** export do Excelu dostane navíc list *Sortiment* (skupiny a barvy, položky, varianty, ceny, oblíbené, pořadí) a import čte jen ten.
+- Import je v administraci a **nahradí celý sortiment**; předem ukáže, co se načte. Jde jen před prvním prodejem akce.
+- **Nepřenáší se** prodeje, PIN, akční ceny, vyprodáno ani **číslo účtu pro QR**. *Proč účet ne:* se starým nebo podstrčeným souborem by peníze chodily jinam.
+- Poškozený soubor pokladna odmítne celý a řekne proč; nenačte půlku.
+**Otevřené:** kde se loňský soubor uchová a kdo ho dá novému barmanovi?
 
 ### 🔵 v diskusi — Obsluha: dlaždice, součet, kolik vrátit
 
@@ -110,8 +129,8 @@ Všechny body jsou 🔵, nic se nestaví. Podoba je rozpracovaná v návrhu a je
 **Rozhodl Dan (21. 12. 2026):** úprava sortimentu je chráněná **PINem**. PIN se nastaví **před prvním záznamem** (prodejem) akce a pak už **nejde změnit až do uzavření akce**; do té doby je v administraci **jen ke čtení** (22. 12. 2026).
 *Proč (výklad agenta):* PIN pevný po celou akci = nikdo ho během akce nepřenastaví a nezamkne ostatní.
 **Zapomenutý PIN (rozhodl Dan):** nouzová cesta **není**, PIN se musí předat. Při nastavení PINu pokladna obsluhu **upozorní, ať ho sdělí někomu, kdo zůstane do konce akce** (většinou někdo z další obsluhy).
-**Co PIN zamyká (rozhodl Dan):** administraci, volby kontextové nabídky (kromě *Přidat k objednávce*), výběr / vklad do kasy a *Připsat k uzavřené akci*. **Bez PINu** (pro každého) zůstává oprava chybného markování v hadovi a export.
-**Otevřené:** export má být bez PINu, ale v návrhu je tlačítko *Exportovat* jen v administraci, tedy pod PINem. Kde má být?
+**Co PIN zamyká (rozhodl Dan):** administraci, volby kontextové nabídky (kromě *Přidat k objednávce*), výběr / vklad do kasy a *Připsat k uzavřené akci*. **Bez PINu** (pro každého) zůstává oprava chybného markování v hadovi.
+**Export (rozhodl Dan 22. 12. 2026):** jen v administraci, tedy **pod PINem**. Nahrazuje dřívější „export bez PINu“.
 
 ### 🔵 v diskusi — Konec akce: co s daty po exportu
 
