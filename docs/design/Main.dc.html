@@ -43,7 +43,7 @@ a{color:#16202B}a:hover{color:#16202B}
 <div style="flex: 1 1 0; min-height: 0; display: flex; gap: {{gap}}px">
 <sc-for list="{{row.tiles}}" as="t" hint-placeholder-count="4">
 <sc-if value="{{t.isArrow}}" hint-placeholder-val="{{ false }}">
-<button onClick="{{t.tap}}" aria-label="{{t.name}}" aria-expanded="{{t.open}}" style="flex: 0 0 {{t.w}}px; box-sizing: border-box; padding: 0; border-radius: 12px; background: {{t.bg}}; color: {{t.fg}}; box-shadow: inset 0 0 0 4px #16202B; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 24px; font-weight: 700"><span>{{t.label}}</span><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg></button>
+<button onClick="{{t.tap}}" aria-label="{{t.name}}" aria-expanded="{{t.open}}" style="flex: 0 0 {{t.w}}px; box-sizing: border-box; padding: 0; border-radius: 12px; background: {{t.bg}}; color: {{t.fg}}; box-shadow: inset 0 0 0 4px #16202B; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; font-size: 22px; font-weight: 700; line-height: 1"><span>{{t.label}}</span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg></button>
 </sc-if>
 <sc-if value="{{t.isTile}}" hint-placeholder-val="{{ true }}">
 <div style="flex: 1 1 0; min-width: 0; position: relative; display: flex; border-radius: 12px; background: {{t.paint}}; color: {{t.fg}}">
@@ -211,6 +211,7 @@ a{color:#16202B}a:hover{color:#16202B}
 
 <div style="border-top: 2px solid #16202B; padding: 32px 0; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px"><h2 style="margin: 0; font-size: 30px; font-weight: 700">Sortiment</h2><button onClick="{{a.cenik}}" style="min-height: 56px; padding: 0 20px; border-radius: 10px; background: #E1E7ED; color: #16202B; font-size: 22px; font-weight: 700">Vytisknout ceník</button></div>
+<div role="status" style="font-size: 22px; font-weight: 500; padding: {{a.favPad}}; border-radius: 10px; background: {{a.favBg}}">{{a.favText}}</div>
 <sc-for list="{{a.groups}}" as="g" hint-placeholder-count="3">
 <div style="display: flex; flex-direction: column">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: {{g.bg}}; color: {{g.fg}}">
@@ -221,11 +222,12 @@ a{color:#16202B}a:hover{color:#16202B}
 <sc-for list="{{g.items}}" as="i" hint-placeholder-count="4">
 <div style="display: flex; flex-direction: column; gap: 8px; padding: 10px 0; border-bottom: 1px solid #C5CDD5">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px">
-<button onClick="{{i.upp}}" aria-label="Posunout výš" style="flex: none; width: 48px; height: 52px; border-radius: 10px; background: #E1E7ED; color: #16202B; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"></path></svg></button>
-<button onClick="{{i.dwn}}" aria-label="Posunout níž" style="flex: none; width: 48px; height: 52px; border-radius: 10px; background: #E1E7ED; color: #16202B; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-<input aria-label="Název položky" value="{{i.name}}" onChange="{{i.setName}}" style="flex: 1 1 {{nameW}}px; min-width: 0; font: inherit; font-size: 24px; font-weight: 600; min-height: 52px; box-sizing: border-box; padding: 0 12px; border: 2px solid #7A8794; border-radius: 10px; background: #FFFFFF; color: #16202B">
-<label style="flex: 0 0 88px; display: flex; flex-direction: column; font-size: 16px; font-weight: 600; color: #4C5865">Cena Kč<input inputmode="numeric" value="{{i.price}}" onChange="{{i.setPrice}}" style="font: inherit; font-size: 24px; min-height: 52px; width: 100%; box-sizing: border-box; padding: 0 10px; text-align: right; border: 2px solid #7A8794; border-radius: 10px; background: #FFFFFF; color: #16202B"></label>
-<label style="flex: 0 0 88px; display: flex; flex-direction: column; font-size: 16px; font-weight: 600; color: #4C5865">Akční Kč<input inputmode="numeric" value="{{i.sale}}" onChange="{{i.setSale}}" style="font: inherit; font-size: 24px; min-height: 52px; width: 100%; box-sizing: border-box; padding: 0 10px; text-align: right; border: 2px solid #7A8794; border-radius: 10px; background: #FFFFFF; color: #16202B"></label>
+<button onClick="{{i.star}}" aria-pressed="{{i.fav}}" aria-label="{{i.starLabel}}" style="flex: none; width: 52px; height: 52px; border-radius: 10px; background: {{i.starBg}}; color: {{i.starFg}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="{{i.starFill}}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"></path></svg></button>
+<button onClick="{{i.upp}}" disabled="{{i.noUp}}" aria-label="Posunout výš" style="opacity: {{i.upOp}}; flex: none; width: 44px; height: 52px; border-radius: 10px; background: #E1E7ED; color: #16202B; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"></path></svg></button>
+<button onClick="{{i.dwn}}" disabled="{{i.noDn}}" aria-label="Posunout níž" style="opacity: {{i.dnOp}}; flex: none; width: 44px; height: 52px; border-radius: 10px; background: #E1E7ED; color: #16202B; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
+<label style="flex: 1 1 {{nameW}}px; min-width: 0; display: flex; flex-direction: column; font-size: 16px; font-weight: 600; color: #4C5865">{{i.sold}}<input aria-label="Název položky" value="{{i.name}}" onChange="{{i.setName}}" style="width: 100%; font: inherit; font-size: 24px; font-weight: 600; min-height: 52px; box-sizing: border-box; padding: 0 12px; border: 2px solid #7A8794; border-radius: 10px; background: #FFFFFF; color: #16202B"></label>
+<label style="flex: 0 0 80px; display: flex; flex-direction: column; font-size: 16px; font-weight: 600; color: #4C5865">Cena Kč<input inputmode="numeric" value="{{i.price}}" onChange="{{i.setPrice}}" style="font: inherit; font-size: 24px; min-height: 52px; width: 100%; box-sizing: border-box; padding: 0 10px; text-align: right; border: 2px solid #7A8794; border-radius: 10px; background: #FFFFFF; color: #16202B"></label>
+<label style="flex: 0 0 80px; display: flex; flex-direction: column; font-size: 16px; font-weight: 600; color: #4C5865">Akční Kč<input inputmode="numeric" value="{{i.sale}}" onChange="{{i.setSale}}" style="font: inherit; font-size: 24px; min-height: 52px; width: 100%; box-sizing: border-box; padding: 0 10px; text-align: right; border: 2px solid #7A8794; border-radius: 10px; background: #FFFFFF; color: #16202B"></label>
 <button onClick="{{i.stock}}" style="flex: 0 0 116px; min-height: 52px; border-radius: 10px; background: {{i.stBg}}; color: {{i.stFg}}; font-size: 20px; font-weight: 700; padding: 0 4px">{{i.stLabel}}</button>
 <button onClick="{{i.addVar}}" style="flex: none; min-height: 52px; padding: 0 14px; border-radius: 10px; background: #E1E7ED; color: #16202B; font-size: 20px; font-weight: 700">Varianta +</button>
 <button onClick="{{i.del}}" aria-label="{{i.delLabel}}" style="flex: none; width: 52px; height: 52px; border-radius: 10px; background: #FFFFFF; color: #A3241B; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"></path></svg></button>
@@ -321,7 +323,7 @@ const lines = (t, px, w) => { let n = 1, x = 0; const sp = tw(' ', px); for (con
 
 class Component extends DCLogic {
   base() {
-    const b = { mode: 'mark', order: ORDER, had: HAD, given: '', items: this.seed({ klob: { out: true } }), groups: GROUPS, view: 'kasa', pin: '1234', akce: 'Předvánoční akce 2026', opening: '2000', moves: [], cash: '', openCol: null, exported: false, closed: false, del: 0, trash: null, padErr: false, card: null, padVal: '', unlocked: false, left: 10, pct: 60, flash: '', last: null, more: false, open: null, varName: '', fromNote: false };
+    const b = { mode: 'mark', order: ORDER, had: HAD, given: '', items: this.seed({ klob: { out: true } }), groups: GROUPS, view: 'kasa', pin: '1234', akce: 'Předvánoční akce 2026', opening: '2000', moves: [], cash: '', openCol: null, exported: false, closed: false, del: 0, trash: null, padErr: false, card: null, padVal: '', unlocked: false, left: 10, pct: 60, flash: '', last: null, more: false, open: null, favs: null, varName: '', fromNote: false };
     const pin = { t: 'pad', kind: 'pin', next: 'akce', id: 'svarak' };
     const m = {
       rozvinuto: { open: 'alko' }, prazdna: { order: [], had: [] }, platba: { mode: 'pay' }, vratit: { mode: 'pay', given: '500' }, qr: { mode: 'qr' },
@@ -339,9 +341,11 @@ class Component extends DCLogic {
   seed(ov) {
     const n = String(this.props.polozek ?? '12');
     const a = n === '30' ? BASE.concat(EXTRA) : n === '10' ? BASE.filter((i) => i[1] !== 'voda' && i[1] !== 'van') : BASE;
-    return a.map(([g, id, name, price, vars]) => ({ g, id, name, price, vars: vars || [], out: false, ...(ov[id] || {}) }));
+    return a.map(([g, id, name, price, vars]) => ({ g, id, name, price, vars: vars || [], out: false, fav: ['svarak', 'top', 'caj', 'pivo', 'punc'].includes(id), ...(ov[id] || {}) }));
   }
-  items() { const s = this.s(); return s.groups.reduce((a, g) => a.concat(s.items.filter((i) => i.g === g.id)), []); }
+  // Oblíbené jdou na začátek své skupiny. s.favs drží pořadí beze změny, dokud není zaplaceno.
+  items() { const s = this.s(), f = (i) => s.favs ? s.favs.includes(i.id) : !!i.fav; return s.groups.reduce((a, g) => { const x = s.items.filter((i) => i.g === g.id); return a.concat(x.filter(f), x.filter((i) => !f(i))); }, []).map((i) => ({ ...i, top: f(i) })); }
+  star(id) { const s = this.s(), it = this.item(id); if (s.order.length && !s.favs) this.setState({ favs: s.items.filter((i) => i.fav).map((i) => i.id) }); this.setOv(id, { fav: !it.fav }); if (s.order.length) this.blink('Přeskládá se po zaplacení'); }
   dims() {
     const p = this.props.rozlozeni ?? 'sirka';
     if (p === 'auto') { const de = document.documentElement, W = Math.min(window.innerWidth, de.clientWidth), H = Math.min(window.innerHeight, de.clientHeight); return { W, H, lay: W < 600 ? 'telefon' : W > H ? 'sirka' : 'vyska' }; }
@@ -368,7 +372,7 @@ class Component extends DCLogic {
   }
   minus(key) {
     const order = this.s().order.map((l) => l.key === key ? { ...l, qty: l.qty - 1 } : l).filter((l) => l.qty > 0);
-    this.setState({ order, mode: 'mark', given: '' });
+    this.setState({ order, mode: 'mark', given: '', ...(order.length ? {} : { favs: null }) });
   }
   undo() { const s = this.s(); if (!s.order.length) return; const k = s.order.some((l) => l.key === s.lastKey) ? s.lastKey : s.order[s.order.length - 1].key; this.minus(k); }
   unlock() {
@@ -382,6 +386,7 @@ class Component extends DCLogic {
   run(next, id) {
     const it = id ? this.item(id) : null;
     if (next === 'sklad') return this.setOv(id, { out: !it.out });
+    if (next === 'obl') return this.star(id);
     if (next === 'konec') return this.setOv(id, { sale: undefined });
     if (next === 'zdarma') { this.unlock(); return this.add(it, 'zdarma', 0); }
     if (next === 'beru' || next === 'pridavam') return this.setState({ card: { t: 'pad', kind: next }, padVal: '' });
@@ -411,38 +416,45 @@ class Component extends DCLogic {
   paid() {
     const s = this.s(), t = this.sum(s.order), g = Number(s.given || 0);
     if (g && g < t && s.mode === 'pay') return;
-    this.setState({ had: [{ id: Date.now(), how: s.mode === 'qr' ? 'qr' : 'hot', items: s.order }].concat(s.had), order: [], mode: 'mark', given: '', open: null, more: false, last: g > t ? g - t : 0 });
+    this.setState({ had: [{ id: Date.now(), how: s.mode === 'qr' ? 'qr' : 'hot', items: s.order }].concat(s.had), order: [], mode: 'mark', given: '', open: null, more: false, favs: null, last: g > t ? g - t : 0 });
   }
   goPay() { const s = this.s(); if (!s.order.length) return; if (s.unlocked) this.lock(); this.setState({ mode: 'pay', card: null }); }
   hold(fn) { this._long = false; clearTimeout(this._lp); this._lp = setTimeout(() => { this._long = true; fn(); }, 500); }
 
   // Dlaždice jdou souvisle za sebou, další skupina začíná hned za předchozí.
   // Co se nevejde v pohodlné velikosti, schová se na konec své skupiny za úzké tlačítko se šipkou.
-  layout(items, W, H, gap, open) {
+  layout(items, W, H, gap, open, H0) { // H0 = výška bez lišty „Odemčeno“, aby odemčení nic nepřeskládalo
     const AW = 60, gs = []; items.forEach((i) => { const g = gs.find((x) => x.g === i.g); if (g) g.a.push(i); else gs.push({ g: i.g, a: [i], n: 0 }); });
-    const room = Math.max(12, gs.length, Math.floor((W + gap) / (150 + gap)) * Math.floor((H + gap) / (130 + gap)));
+    const room = Math.max(12, gs.length, Math.floor((W + gap) / (150 + gap)) * Math.floor((H0 + gap) / (130 + gap)));
+    gs.forEach((g) => { g.f = g.a.filter((i) => i.top).length; });
     if (items.length <= room + 2) gs.forEach((g) => { g.n = g.a.length; });
-    else { let left = room; while (left > 0) { const w = gs.filter((g) => g.n < g.a.length); for (const g of w) if (left > 0) { g.n++; left--; } } }
+    else { // napřed aspoň jedna z každé skupiny, pak oblíbené, zbytek rovnoměrně
+      let left = room; const give = (ok) => { while (left > 0) { const w = gs.filter(ok).sort((a, b) => a.n - b.n)[0]; if (!w) break; w.n++; left--; } };
+      give((g) => g.n < 1); give((g) => g.n < g.f); give((g) => g.n < g.a.length);
+    }
     const op = gs.find((g) => g.g === open && g.n < g.a.length); // na malém displeji ostatní skupiny při rozvinutí ustoupí
-    if (op) { const hard = Math.floor((W + gap) / (112 + gap)) * Math.floor((H + gap) / (72 + gap)), rest = gs.filter((g) => g !== op); let sum = op.a.length + rest.reduce((a, g) => a + g.n, 0);
-      while (sum > hard) { const g = rest.filter((x) => x.n > 2).sort((a, b) => b.n - a.n)[0]; if (!g) break; g.n--; sum--; } }
+    if (op) { const hard = Math.floor((W + gap) / (112 + gap)) * Math.floor((H0 + gap) / (72 + gap)), rest = gs.filter((g) => g !== op); let sum = op.a.length + rest.reduce((a, g) => a + g.n, 0);
+      while (sum > hard) { const big = (m) => rest.filter((x) => x.n > m(x)).sort((a, b) => b.n - a.n)[0], g = big((x) => Math.max(2, x.f)) || big(() => 2); if (!g) break; g.n--; sum--; } }
     const cells = [];
     gs.forEach((g) => { const more = g.a.length - g.n, op = open === g.g; (op ? g.a : g.a.slice(0, g.n)).forEach((i) => cells.push({ i })); if (more > 0 && cells.length) cells[cells.length - 1].arrow = { arrow: true, g: g.g, more, open: op }; });
-    const n = cells.length; if (!n) return { out: [], w: W, h: H };
+    const n = cells.length; if (!n) return { out: [], w: W, h: H, room };
     let best = null;
     for (let c = 1; c <= 8; c++) { const r = Math.ceil(n / c), h = (H - gap * (r - 1)) / r, out = []; let i = 0; for (let k = 0; k < r; k++) { const m = Math.ceil((n - i) / (r - k)); out.push(cells.slice(i, i + m)); i += m; }
-      const w = Math.min(...out.map((x) => { const a = x.filter((y) => y.arrow).length; return (W - gap * (x.length + a - 1) - AW * a) / x.length; })), q = Math.min(w / 1.2, h); if (!best || q > best.q) best = { q, w, h, out }; }
-    return { w: best.w, h: best.h, out: best.out.map((x) => x.reduce((a, y) => a.concat(y.arrow ? [y.i, y.arrow] : [y.i]), [])) };
+      const w = Math.min(...out.map((x) => { const a = x.filter((y) => y.arrow).length; return (W - gap * (x.length + a - 1) - AW * a) / x.length; })), h0 = (H0 - gap * (r - 1)) / r, q = Math.min(w / (w < 130 ? 1.6 : 1.2), h0); if (!best || q > best.q) best = { q, w, h, out }; }
+    return { room, w: best.w, h: best.h, out: best.out.map((x) => x.reduce((a, y) => a.concat(y.arrow ? [y.i, y.arrow] : [y.i]), [])) };
   }
   toggle(g) { this._xt = Date.now(); this.setState({ open: this.s().open === g ? null : g }); }
 
-  admin(s) {
+  admin(s, room) {
+    const favN = s.items.filter((i) => i.fav).length, need = favN + (room > 5 ? s.groups.filter((g) => s.items.some((i) => i.g === g.id) && !s.items.some((i) => i.g === g.id && i.fav)).length : 0), many = need > room && s.items.length > room + 2;
     const num = (v) => String(v).replace(/\D/g, '').slice(0, 6), all = s.had.reduce((a, z) => a.concat(z.items), []);
     const by = (h) => s.had.filter((z) => z.how === h).reduce((a, z) => a + this.sum(z.items), 0), hot = by('hot'), qr = by('qr'), mv = s.moves.reduce((a, n) => a + n, 0);
     const cnt = {}; all.forEach((l) => { const n = (s.items.find((i) => i.id === l.id) || l).name; cnt[n] = (cnt[n] || 0) + l.qty; });
     const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([n, q]) => n + ' ' + q + '×').join(', ');
     const cash = (k) => () => { const n = Number(s.cash); if (n) this.setState({ moves: s.moves.concat([k * n]), cash: '' }); };
-    const move = (it, d) => { const g = s.items.filter((i) => i.g === it.g), o = g[g.findIndex((i) => i.id === it.id) + d]; if (!o) return; this.setState({ items: s.items.map((i) => i.id === it.id ? o : i.id === o.id ? it : i) }); };
+    const inG = (id) => { const x = s.items.filter((i) => i.g === id); return x.filter((i) => i.fav).concat(x.filter((i) => !i.fav)); };
+    const near = (it, d) => { const g = inG(it.g), o = g[g.findIndex((i) => i.id === it.id) + d]; return o && !!o.fav === !!it.fav ? o : null; }, sold = {}; all.forEach((l) => { sold[l.id] = (sold[l.id] || 0) + l.qty; });
+    const move = (it, d) => { const o = near(it, d); if (!o) return; this.setState({ items: s.items.map((i) => i.id === it.id ? o : i.id === o.id ? it : i) }); };
     const setG = (id, p) => this.setState({ groups: s.groups.map((g) => g.id === id ? { ...g, ...p } : g) });
     const mir = (s.displej ?? this.props.displej ?? true) !== false, red = { bg: '#A3241B', fg: '#FFFFFF' }, soft = { bg: '#E1E7ED', fg: '#16202B' }, step = (n) => () => this.setState({ del: n });
     const stop = { label: 'Nechat být', ...soft, tap: step(0) };
@@ -453,7 +465,9 @@ class Component extends DCLogic {
         name: g.name, bg: PAL[g.col][0], fg: PAL[g.col][1], open: s.openCol === g.id, setName: (e) => setG(g.id, { name: e.target.value }), toggle: () => this.setState({ openCol: s.openCol === g.id ? null : g.id }),
         pal: PAL.map((p, k) => ({ bg: p[0], fg: p[1], name: p[2], on: k === g.col, ring: k === g.col ? 'inset 0 0 0 3px #FFFFFF, 0 0 0 4px #16202B' : 'none', tap: () => { setG(g.id, { col: k }); this.setState({ openCol: null }); } })),
         add: () => this.setState({ items: s.items.concat([{ g: g.id, id: 'n' + Date.now(), name: 'Nová položka', price: 0, vars: [], out: false }]) }),
-        items: s.items.filter((i) => i.g === g.id).map((i) => ({
+        items: inG(g.id).map((i) => ({
+          fav: !!i.fav, star: () => this.setItem(i.id, { fav: !i.fav }), starLabel: (i.fav ? 'Zrušit oblíbenou: ' : 'Oblíbená: ') + i.name, starBg: i.fav ? '#16202B' : '#E1E7ED', starFg: i.fav ? '#F2B33D' : '#4C5865', starFill: i.fav ? '#F2B33D' : 'none', sold: 'Prodáno ' + (sold[i.id] || 0) + '×',
+          noUp: !near(i, -1), noDn: !near(i, 1), upOp: near(i, -1) ? 1 : 0.35, dnOp: near(i, 1) ? 1 : 0.35,
           name: i.name, price: String(i.price), sale: i.sale == null ? '' : String(i.sale), setName: (e) => this.setItem(i.id, { name: e.target.value }),
           setPrice: (e) => { const n = Number(num(e.target.value)); this.setItem(i.id, { price: n, vars: i.vars.map((v, k) => k ? v : [v[0], n]) }); }, setSale: (e) => { const v = num(e.target.value); this.setItem(i.id, { sale: v === '' ? undefined : Number(v) }); },
           stock: () => this.setItem(i.id, { out: !i.out }), stLabel: i.out ? 'Vyprodáno' : 'Na skladě', stBg: i.out ? '#16202B' : '#E1E7ED', stFg: i.out ? '#FFFFFF' : '#16202B',
@@ -463,6 +477,7 @@ class Component extends DCLogic {
         })),
         print: s.items.filter((i) => i.g === g.id).reduce((a, i) => a.concat(i.vars.length ? i.vars.map((v) => ({ name: i.name + ' ' + v[0], price: kc(v[1]) })) : [{ name: i.name, price: kc(i.price) }]), [])
       })),
+      favText: many ? 'Oblíbených je ' + favN + ', na tomhle displeji zůstane místo na ' + (room - need + favN) + '. Zbytek se schová pod šipku.' : 'Položky s hvězdičkou stojí na začátku skupiny a neschovají se pod šipku. Oblíbených: ' + favN + ', vejde se ' + (room - need + favN) + '.', favBg: many ? '#FCE9BF' : '#FFFFFF', favPad: many ? '16px' : '0',
       addGroup: () => { const used = s.groups.map((g) => g.col), f = PAL.findIndex((p, k) => !used.includes(k)); this.setState({ groups: s.groups.concat([{ id: 'g' + Date.now(), name: 'Nová skupina', col: f < 0 ? 0 : f }]) }); },
       cenik: () => this.setState({ view: 'cenik' }), zpet: () => this.setState({ view: 'admin' }), print: () => window.print(),
       akce: s.akce, setAkce: (e) => this.setState({ akce: e.target.value }), pin: s.pin, setPin: (e) => this.setState({ pin: num(e.target.value).slice(0, 4) }), opening: s.opening, setOpening: (e) => this.setState({ opening: num(e.target.value) }),
@@ -486,14 +501,14 @@ class Component extends DCLogic {
     const g = Number(s.given || 0), has = s.order.length > 0;
     const lastL = s.order.find((l) => l.key === s.lastKey) || s.order[s.order.length - 1];
 
-    const aw = (S ? W - PW : W) - 2 * pad, ah = (S ? H - mh - 80 : V ? H - mh - 80 - 330 : H - 60 - (low ? 252 : 312)) - 2 * pad - (s.unlocked ? 66 : 0);
+    const aw = (S ? W - PW : W) - 2 * pad, ah = (S ? H - mh - 80 : V ? H - mh - 80 - 330 : H - 60 - (low ? 286 : 346)) - 2 * pad - (s.unlocked ? 66 : 0);
     let its = this.items(), R;
     if (T && !s.more) {
-      const top = ['svarak', 'top', 'caj', 'pivo', 'punc'].map((id) => its.find((i) => i.id === id)).concat([{ more: true }]);
+      const top = its.filter((i) => i.top).concat(its.filter((i) => !i.top)).slice(0, 5).concat([{ more: true }]); // telefon: prvních pět oblíbených
       R = { out: [top.slice(0, 2), top.slice(2, 4), top.slice(4)], w: (aw - gap) / 2, h: (ah - 2 * gap) / 3 };
     } else if (T) { const out = []; for (let i = 0; i < its.length; i += 2) out.push(its.slice(i, i + 2)); R = { out, w: (aw - gap) / 2, h: 70 }; }
-    else R = this.layout(its, aw, ah, gap, s.open);
-    const tp = R.h < 90 ? 6 : 14, iw = R.w - 2 * tp - 2, ih = R.h - 2 * tp, nw = iw - (37 - tp); // vpravo nahoře místo pro počet kusů
+    else R = this.layout(its, aw, ah, gap, s.open, ah + (s.unlocked ? 66 : 0));
+    const tp = R.h < 90 || R.w < 125 ? 6 : 14, iw = R.w - 2 * tp - 2, ih = R.h - 2 * tp, nw = iw - (37 - tp); // vpravo nahoře místo pro počet kusů
     const psOf = (f) => Math.floor(Math.max(14, Math.min(30, Math.max(20, f * 0.85), iw / (tw('Vyprodáno', 100, 600) / 100))));
     const fit = (it) => { // největší písmo, při kterém se název i cena vejdou
       for (let f = 44; f > 11; f--) { const q = psOf(f), two = it.sale != null && !it.out && tw('Akce ' + kc(it.sale), q) + 28 + tw(String(it.price), q, 600) > iw; if (lines(it.name, f, nw) * f * 1.06 + (two ? q * 2.4 + 10 : q * 1.2 + (it.out ? tp / 2 + 2 : 0)) <= ih) return f; }
@@ -527,6 +542,7 @@ class Component extends DCLogic {
       it.out ? null : { label: 'Přidat k objednávce', note: kc(it.sale ?? it.price), timer: true, h: 88, ...dark, tap: () => this.add(it, '', it.sale ?? it.price) },
       it.sale != null ? { label: 'Zrušit akční cenu', note: lockNote, h: 68, ...soft, tap: () => this.guard('konec', it.id) } : { label: 'Akční cena', note: lockNote, h: 68, ...soft, tap: () => this.guard('akce', it.id) },
       { label: 'Přidat variantu', note: lockNote, h: 68, ...soft, tap: () => this.guard('var', it.id) },
+      { label: it.fav ? 'Zrušit oblíbenou' : 'Oblíbená', note: lockNote, h: 68, ...soft, tap: () => this.guard('obl', it.id) },
       { label: 'Položka zdarma', note: lockNote, h: 68, ...soft, tap: () => this.guard('zdarma', it.id) },
       { label: it.out ? 'Na skladě' : 'Vyprodáno', note: lockNote, h: 68, ...soft, tap: () => this.guard('sklad', it.id) }
     ].filter(Boolean);
@@ -552,8 +568,8 @@ class Component extends DCLogic {
     const blocked = !has || (pay && short);
     const cela = this.props.cela === true, nPrint = s.items.length;
     return {
-      isKasa: s.view === 'kasa', isAdmin: s.view === 'admin', isCenik: s.view === 'cenik', a: this.admin(s), rootH: cela ? 'auto' : H + 'px', admH: cela ? 'auto' : '100%', cenH: cela ? 'auto' : '100%',
-      admPad: T ? 16 : 32, nameW: T ? 200 : 100, palCols: T ? 4 : 8, varInd: T ? 0 : 112, cenBar: !cela, cenPad: T ? 16 : 56, cenRow: nPrint > 16 ? 4 : 6, cenFs: nPrint > 16 ? 24 : 32,
+      isKasa: s.view === 'kasa', isAdmin: s.view === 'admin', isCenik: s.view === 'cenik', a: this.admin(s, T ? 5 : R.room), rootH: cela ? 'auto' : H + 'px', admH: cela ? 'auto' : '100%', cenH: cela ? 'auto' : '100%',
+      admPad: T ? 16 : 32, nameW: T ? 180 : W < 1000 ? 320 : 80, palCols: T ? 4 : 8, varInd: T ? 0 : 164, cenBar: !cela, cenPad: T ? 16 : 56, cenRow: nPrint > 16 ? 4 : 6, cenFs: nPrint > 16 ? 24 : 32,
       save: () => { if (s.pin.length < 4) return; this.setState({ view: 'kasa', openCol: null, trash: null }); this.blink('Zamknuto'); },
       W, H, gap, pad, mirror, rows: R.out.map((r) => ({ tiles: r.map(tile) })),
       gridCols: S ? 'minmax(0, 1fr) ' + PW + 'px' : 'minmax(0, 1fr)',
