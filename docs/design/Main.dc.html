@@ -13,7 +13,15 @@
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0}
 button{font-family:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-button:active{filter:brightness(.86)}
+/* Klávesa: světlejší nahoře, tmavší spodní hrana. Stisk ji zamáčkne. */
+button:not(.flat){background-image:linear-gradient(rgba(255,255,255,.17),rgba(255,255,255,0) 48%,rgba(12,22,34,.07))!important;box-shadow:inset 0 -4px 0 rgba(12,22,34,.17),0 2px 4px rgba(12,22,34,.16);transition:transform .16s cubic-bezier(.2,.9,.3,1.3),box-shadow .16s,filter .16s}
+button:not(.flat):not(:disabled):active{transform:translateY(3px) scale(.985);box-shadow:inset 0 2px 5px rgba(12,22,34,.3);filter:brightness(.93);transition-duration:.04s}
+button.flat:active{filter:brightness(.92)}
+.tile{transition:transform .16s cubic-bezier(.2,.9,.3,1.3)}
+.tile:has(>.tb:active){transform:translateY(3px) scale(.975);transition-duration:.04s}
+.tile>.tb:not(.flat):active{transform:none}
+@keyframes popA{from{transform:scale(1.45)}}@keyframes popB{from{transform:scale(1.45)}}
+@media (prefers-reduced-motion:reduce){button,.tile{transition:none!important}.tile:has(>.tb:active),button:not(.flat):not(:disabled):active{transform:none}.bdg{animation:none!important}}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:4px solid #16202B;outline-offset:2px}
 @media print{.noprint{display:none!important}}
 a{color:#16202B}a:hover{color:#16202B}
@@ -24,7 +32,7 @@ a{color:#16202B}a:hover{color:#16202B}
 <div style="height: 100%; box-sizing: border-box; overflow: hidden; display: grid; grid-template-columns: {{gridCols}}; grid-template-rows: {{gridRows}}; background: #E9EDF1">
 
 <sc-if value="{{mirror}}" hint-placeholder-val="{{ true }}">
-<button onClick="{{openQr}}" aria-label="Displej pro zákazníka, ťuknutím platba QR" style="grid-area: 1 / 1 / 2 / -1; box-sizing: border-box; transform: rotate(180deg); display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 32px; background: {{mBg}}; color: {{mFg}}; border-top: 2px solid #C5CDD5; text-align: left">
+<button class="flat" onClick="{{openQr}}" aria-label="Displej pro zákazníka, ťuknutím platba QR" style="grid-area: 1 / 1 / 2 / -1; box-sizing: border-box; transform: rotate(180deg); display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 32px; background: {{mBg}}; color: {{mFg}}; border-top: 2px solid #C5CDD5; text-align: left">
 <span style="font-size: 34px; font-weight: 600">{{mLeft}}</span>
 <span style="display: flex; align-items: center; gap: 24px"><span style="font-size: 22px; font-weight: 500">{{mHint}}</span><span style="font-size: 52px; font-weight: 700">{{mRight}}</span></span>
 </button>
@@ -34,20 +42,24 @@ a{color:#16202B}a:hover{color:#16202B}
 <sc-if value="{{unlocked}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; color: #FFFFFF; font-size: 22px; font-weight: 600; min-height: 56px; padding-left: 8px">
 <span>Odemčeno, zamkne se za {{unlockLeft}} s</span>
-<button onClick="{{lock}}" style="min-height: 56px; padding: 0 24px; border-radius: 10px; background: #FFFFFF; color: #16202B; font-size: 22px; font-weight: 700">Zamknout</button>
+<span style="font-size: 20px; font-weight: 500">Zamknout: Celkem</span>
 </div>
+</sc-if>
+<sc-if value="{{closedBar}}" hint-placeholder-val="{{ false }}">
+<button class="flat" onClick="{{closedTap}}" style="flex: none; min-height: 56px; box-sizing: border-box; padding: 0 16px; border-radius: 10px; background: #FCE9BF; color: #16202B; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 22px; font-weight: 700; text-align: left"><span>Akce je uzavřená, prodeje se nezapisují</span><span style="font-size: 20px; font-weight: 600">Připsat k akci: PIN</span></button>
 </sc-if>
 
 <sc-if value="{{showTiles}}" hint-placeholder-val="{{ true }}">
+<div class="scr" style="flex: 1 1 0; min-height: 0; margin: -8px; padding: 8px; overflow-x: {{ovX}}; overflow-y: {{ovY}}; overscroll-behavior: contain; display: flex; flex-direction: column; gap: {{gap}}px">
 <sc-for list="{{rows}}" as="row" hint-placeholder-count="3">
-<div style="flex: 1 1 0; min-height: 0; display: flex; gap: {{gap}}px">
+<div style="flex: {{rowFlex}}; min-height: 0; display: flex; gap: {{gap}}px">
 <sc-for list="{{row.tiles}}" as="t" hint-placeholder-count="4">
 <sc-if value="{{t.isArrow}}" hint-placeholder-val="{{ false }}">
-<button onClick="{{t.tap}}" aria-label="{{t.name}}" aria-expanded="{{t.open}}" style="flex: 0 0 {{t.w}}px; box-sizing: border-box; padding: 0; border-radius: 12px; background: {{t.bg}}; color: {{t.fg}}; box-shadow: inset 0 0 0 4px #16202B; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; font-size: 22px; font-weight: 700; line-height: 1"><span>{{t.label}}</span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg></button>
+<button onClick="{{t.tap}}" aria-label="{{t.name}}" aria-expanded="{{t.open}}" style="flex: 0 0 {{t.w}}px; box-sizing: border-box; padding: 0; border-radius: 12px; background: {{t.bg}}; color: {{t.fg}}; box-shadow: inset 0 0 0 3px #16202B, inset 0 -6px 0 #16202B, 0 2px 4px rgba(12,22,34,.16); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; font-size: 22px; font-weight: 700; line-height: 1"><span>{{t.label}}</span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg></button>
 </sc-if>
 <sc-if value="{{t.isTile}}" hint-placeholder-val="{{ true }}">
-<div style="flex: 1 1 0; min-width: 0; position: relative; display: flex; border-radius: 12px; background: {{t.paint}}; color: {{t.fg}}">
-<button onClick="{{t.tap}}" onPointerDown="{{t.down}}" onPointerUp="{{t.up}}" onPointerLeave="{{t.up}}" onContextMenu="{{t.ctx}}" style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: {{t.pad}}px; border-radius: 12px; overflow: hidden; background: {{t.paint}}; color: {{t.fg}}; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left">
+<div class="tile" style="flex: 1 1 0; min-width: 0; position: relative; display: flex; border-radius: 12px; color: {{t.fg}}">
+<button class="{{t.cls}}" onClick="{{t.tap}}" onPointerDown="{{t.down}}" onPointerUp="{{t.up}}" onPointerLeave="{{t.up}}" onPointerCancel="{{t.up}}" onContextMenu="{{t.ctx}}" style="flex: 1 1 0; min-width: 0; box-sizing: border-box; padding: {{t.pad}}px; border-radius: 12px; overflow: hidden; background: {{t.paint}}; color: {{t.fg}}; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left">
 <span style="font-size: {{t.fs}}px; font-weight: 700; line-height: 1.05; overflow-wrap: anywhere; padding-right: {{t.nr}}px">{{t.name}}</span>
 <span style="display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: {{t.ps}}px; font-weight: 600; color: {{t.pfg}}">
 <sc-if value="{{t.sale}}" hint-placeholder-val="{{ false }}"><span style="background: #FFFFFF; color: #16202B; border-radius: 8px; padding: 1px 10px; font-weight: 700">Akce {{t.price}}</span><s>{{t.old}}</s></sc-if>
@@ -57,13 +69,14 @@ a{color:#16202B}a:hover{color:#16202B}
 <sc-if value="{{t.hasVar}}" hint-placeholder-val="{{ false }}">
 <button onClick="{{t.openVars}}" aria-label="{{t.varLabel}}" style="position: absolute; right: 0; bottom: 0; width: {{t.arrowW}}px; height: {{t.arrowH}}px; border-radius: 12px 0 12px 0; box-sizing: border-box; border: 2px solid {{t.bg}}; background: #FFFFFF; color: #16202B; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
 </sc-if>
-<sc-if value="{{t.hasBadge}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -8px; right: -8px; pointer-events: none; box-sizing: border-box; min-width: 42px; height: 36px; padding: 0 8px; border-radius: 18px; border: 3px solid #FFFFFF; background: #16202B; color: #FFFFFF; font-size: 22px; font-weight: 700; line-height: 30px; text-align: center; white-space: nowrap">{{t.badge}}</span></sc-if>
+<sc-if value="{{t.hasBadge}}" hint-placeholder-val="{{ false }}"><span class="bdg" style="animation: {{t.pop}}; position: absolute; top: -8px; right: -8px; pointer-events: none; box-sizing: border-box; min-width: 42px; height: 36px; padding: 0 8px; border-radius: 18px; border: 3px solid #FFFFFF; background: #16202B; color: #FFFFFF; font-size: 22px; font-weight: 700; line-height: 30px; text-align: center; white-space: nowrap">{{t.badge}}</span></sc-if>
 </div>
 </sc-if>
 </sc-for>
 </div>
 </sc-for>
-<sc-if value="{{showMoreBar}}" hint-placeholder-val="{{ false }}"><button onClick="{{toggleMore}}" style="flex: none; height: 48px; border-radius: 10px; background: #FFFFFF; color: #16202B; font-size: 20px; font-weight: 600">Jen nejčastější</button></sc-if>
+</div>
+<sc-if value="{{showMoreBar}}" hint-placeholder-val="{{ false }}"><button onClick="{{toggleMore}}" style="position: relative; flex: none; height: 56px; border-radius: 10px; background: #FFFFFF; color: #16202B; font-size: 22px; font-weight: 700">Jen nejčastější</button></sc-if>
 </sc-if>
 
 <sc-if value="{{showPay}}" hint-placeholder-val="{{ false }}">
@@ -91,7 +104,7 @@ a{color:#16202B}a:hover{color:#16202B}
 
 <sc-if value="{{showQr}}" hint-placeholder-val="{{ false }}">
 <div style="flex: 1; min-height: 0; transform: rotate({{qrTurn}}deg); background: #FFFFFF; border-radius: 12px; display: flex; flex-direction: {{qrDir}}; align-items: center; justify-content: center; gap: 40px; padding: 24px">
-<svg width="{{qrSize}}" height="{{qrSize}}" viewBox="0 0 29 29" role="img" aria-label="Ukázkový QR kód" shape-rendering="crispEdges" style="flex: none"><path d="{{qrPath}}" fill="#16202B"></path></svg>
+<svg width="{{qrSize}}" height="{{qrSize}}" viewBox="{{qrBox}}" role="img" aria-label="QR kód k platbě" shape-rendering="crispEdges" style="flex: none"><path d="{{qrPath}}" fill="#16202B"></path></svg>
 <div style="text-align: {{qrAlign}}"><div style="font-size: {{qrTxt}}px; font-weight: 600">Naskenujte a zaplaťte</div><div style="font-size: {{qrBig}}px; font-weight: 700; line-height: 1.1; color: #0B7A3E">{{total}}</div></div>
 </div>
 </sc-if>
@@ -139,19 +152,19 @@ a{color:#16202B}a:hover{color:#16202B}
 </sc-if>
 
 <sc-if value="{{flash}}" hint-placeholder-val="{{ false }}">
-<div role="status" style="grid-area: {{aTiles}}; z-index: 6; align-self: center; justify-self: center; background: #16202B; color: #FFFFFF; border: 4px solid #FFFFFF; border-radius: 16px; padding: 24px 40px; font-size: 40px; font-weight: 700; pointer-events: none">{{flash}}</div>
+<div role="status" style="grid-area: {{aTiles}}; z-index: 6; align-self: center; justify-self: center; background: #16202B; color: #FFFFFF; border: 4px solid #FFFFFF; border-radius: 16px; max-width: 80%; box-sizing: border-box; text-align: center; padding: 24px 32px; font-size: 36px; font-weight: 700; pointer-events: none">{{flash}}</div>
 </sc-if>
 
 <div style="grid-area: {{aPanel}}; box-sizing: border-box; min-width: 0; min-height: 0; background: #FFFFFF; padding: {{pad}}px; display: flex; flex-direction: {{panelDir}}; gap: {{panelGap}}px">
 <sc-if value="{{showLines}}" hint-placeholder-val="{{ true }}">
 <div style="flex: 1 1 0; min-width: 0; min-height: {{linesMin}}px; display: flex; flex-direction: column; gap: 4px">
 <div style="flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px"><h1 style="margin: 0; font-size: 22px; font-weight: 700">Objednávka</h1>
-<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><button onClick="{{adminTap}}" onPointerDown="{{adminDown}}" onPointerUp="{{adminUp}}" onPointerLeave="{{adminUp}}" onContextMenu="{{adminCtx}}" style="min-height: 48px; padding: 0 12px; border-radius: 10px; background: #FFFFFF; color: #4C5865; font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Administrace</button></sc-if></div>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><button class="flat" onClick="{{adminTap}}" onPointerDown="{{adminDown}}" onPointerUp="{{adminUp}}" onPointerLeave="{{adminUp}}" onContextMenu="{{adminCtx}}" style="min-height: 48px; padding: 0 12px; border-radius: 10px; background: #FFFFFF; color: #4C5865; font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Administrace</button></sc-if></div>
 <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column">
 <sc-for list="{{lines}}" as="l" hint-placeholder-count="2">
-<button onClick="{{l.minus}}" aria-label="{{l.aria}}" style="flex: none; width: 100%; min-height: 60px; padding: 0; background: #FFFFFF; color: #16202B; border-bottom: 1px solid #D5DCE3; display: flex; align-items: center; gap: 10px; text-align: left; font-size: 24px; font-weight: 600">
+<button class="flat row" onClick="{{l.minus}}" aria-label="{{l.aria}}" style="flex: none; width: 100%; min-height: 60px; padding: 0; background: #FFFFFF; color: #16202B; border-bottom: 1px solid #D5DCE3; display: flex; align-items: center; gap: 10px; text-align: left; font-size: 24px; font-weight: 600">
 <span style="flex: none; width: 40px; font-weight: 700">{{l.qty}}</span><span style="flex: 1; min-width: 0">{{l.name}}</span><span style="flex: none">{{l.sum}}</span>
-<span style="flex: none; width: 44px; height: 44px; border-radius: 10px; background: #E1E7ED; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></span>
+<span style="flex: none; width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(#EAEFF4, #DAE1E8); box-shadow: inset 0 -3px 0 rgba(12,22,34,.13), 0 1px 3px rgba(12,22,34,.14); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></span>
 </button>
 </sc-for>
 <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 4px; color: #4C5865; font-size: 22px; font-weight: 500"><span>{{emptyText}}</span><span style="font-size: 36px; font-weight: 700; color: #16202B">{{emptyBig}}</span></div></sc-if>
@@ -168,7 +181,7 @@ a{color:#16202B}a:hover{color:#16202B}
 </sc-if>
 <div style="flex: none; display: flex; gap: 8px; height: {{actH}}px">
 <button onClick="{{second}}" style="flex: 0 0 104px; border-radius: 12px; background: #E1E7ED; color: #16202B; font-size: 24px; font-weight: 700; padding: 0 4px; opacity: {{secondOp}}">{{secondLabel}}</button>
-<button onClick="{{main}}" style="flex: 1; border-radius: 12px; background: {{mainBg}}; color: {{mainFg}}; font-size: {{mainFs}}px; font-weight: 700; padding: 0 8px">{{mainLabel}}</button>
+<button class="{{mainCls}}" onClick="{{main}}" style="flex: 1; border-radius: 12px; background: {{mainBg}}; color: {{mainFg}}; font-size: {{mainFs}}px; font-weight: 700; padding: 0 8px">{{mainLabel}}</button>
 </div>
 </div>
 </div>
@@ -177,7 +190,7 @@ a{color:#16202B}a:hover{color:#16202B}
 <sc-if value="{{hadEmpty}}" hint-placeholder-val="{{ false }}"><span style="margin-right: auto; font-size: 20px; font-weight: 500; color: #3D4854">Zaplacené položky se objeví tady, ťuknutím je opravíš.</span></sc-if>
 <sc-for list="{{had}}" as="z" hint-placeholder-count="2">
 <div style="flex: none; display: flex; align-items: center; gap: 2px; background: #FFFFFF; border-radius: 10px; padding-right: 12px; height: {{hadH}}px">
-<sc-for list="{{z.items}}" as="i" hint-placeholder-count="2"><button onClick="{{i.tap}}" style="height: 100%; padding: 0 12px; border-radius: 10px; background: #FFFFFF; color: #16202B; font-size: 20px; font-weight: 600; border-bottom: 5px solid {{i.color}}; white-space: nowrap">{{i.label}}</button></sc-for>
+<sc-for list="{{z.items}}" as="i" hint-placeholder-count="2"><button class="flat" onClick="{{i.tap}}" style="height: 100%; padding: 0 12px; border-radius: 10px; background: #FFFFFF; color: #16202B; font-size: 20px; font-weight: 600; border-bottom: 5px solid {{i.color}}; white-space: nowrap">{{i.label}}</button></sc-for>
 <span style="padding-left: 10px; font-size: 20px; font-weight: 700; white-space: nowrap; color: #4C5865">{{z.sum}}</span>
 </div>
 </sc-for>
@@ -230,9 +243,9 @@ a{color:#16202B}a:hover{color:#16202B}
 <label style="flex: 0 0 80px; display: flex; flex-direction: column; font-size: 16px; font-weight: 600; color: #4C5865">Akční Kč<input inputmode="numeric" value="{{i.sale}}" onChange="{{i.setSale}}" style="font: inherit; font-size: 24px; min-height: 52px; width: 100%; box-sizing: border-box; padding: 0 10px; text-align: right; border: 2px solid #7A8794; border-radius: 10px; background: #FFFFFF; color: #16202B"></label>
 <button onClick="{{i.stock}}" style="flex: 0 0 116px; min-height: 52px; border-radius: 10px; background: {{i.stBg}}; color: {{i.stFg}}; font-size: 20px; font-weight: 700; padding: 0 4px">{{i.stLabel}}</button>
 <button onClick="{{i.addVar}}" style="flex: none; min-height: 52px; padding: 0 14px; border-radius: 10px; background: #E1E7ED; color: #16202B; font-size: 20px; font-weight: 700">Varianta +</button>
-<button onClick="{{i.del}}" aria-label="{{i.delLabel}}" style="flex: none; width: 52px; height: 52px; border-radius: 10px; background: #FFFFFF; color: #A3241B; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"></path></svg></button>
+<button class="flat" onClick="{{i.del}}" aria-label="{{i.delLabel}}" style="flex: none; width: 52px; height: 52px; border-radius: 10px; background: #FFFFFF; color: #A3241B; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"></path></svg></button>
 </div>
-<sc-for list="{{i.vars}}" as="v" hint-placeholder-count="0"><div style="display: flex; align-items: center; gap: 8px; padding-left: {{varInd}}px"><input aria-label="Název varianty" value="{{v.name}}" onChange="{{v.setName}}" style="flex: 0 1 220px; min-width: 0; font: inherit; font-size: 22px; min-height: 48px; box-sizing: border-box; padding: 0 12px; border: 2px solid #7A8794; border-radius: 10px; background: #FFFFFF; color: #16202B"><input aria-label="Cena varianty v Kč" inputmode="numeric" value="{{v.price}}" onChange="{{v.setPrice}}" style="flex: 0 0 88px; width: 88px; font: inherit; font-size: 22px; min-height: 48px; box-sizing: border-box; padding: 0 10px; text-align: right; border: 2px solid #7A8794; border-radius: 10px; background: #FFFFFF; color: #16202B"><button onClick="{{v.del}}" style="min-height: 48px; padding: 0 12px; border-radius: 10px; background: #FFFFFF; color: #A3241B; font-size: 20px; font-weight: 600">Smazat</button></div></sc-for>
+<sc-for list="{{i.vars}}" as="v" hint-placeholder-count="0"><div style="display: flex; align-items: center; gap: 8px; padding-left: {{varInd}}px"><input aria-label="Název varianty" value="{{v.name}}" onChange="{{v.setName}}" style="flex: 0 1 220px; min-width: 0; font: inherit; font-size: 22px; min-height: 48px; box-sizing: border-box; padding: 0 12px; border: 2px solid #7A8794; border-radius: 10px; background: #FFFFFF; color: #16202B"><input aria-label="Cena varianty v Kč" inputmode="numeric" value="{{v.price}}" onChange="{{v.setPrice}}" style="flex: 0 0 88px; width: 88px; font: inherit; font-size: 22px; min-height: 48px; box-sizing: border-box; padding: 0 10px; text-align: right; border: 2px solid #7A8794; border-radius: 10px; background: #FFFFFF; color: #16202B"><button class="flat" onClick="{{v.del}}" style="min-height: 48px; padding: 0 12px; border-radius: 10px; background: #FFFFFF; color: #A3241B; font-size: 20px; font-weight: 600">Smazat</button></div></sc-for>
 </div>
 </sc-for>
 <button onClick="{{g.add}}" style="align-self: flex-start; margin-top: 12px; min-height: 56px; padding: 0 20px; border-radius: 10px; background: #E1E7ED; color: #16202B; font-size: 22px; font-weight: 700">Přidat položku</button>
@@ -245,10 +258,19 @@ a{color:#16202B}a:hover{color:#16202B}
 <h2 style="margin: 0; font-size: 30px; font-weight: 700">Akce</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 20px">
 <label style="flex: 2 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 20px; font-weight: 600">Název<input value="{{a.akce}}" onChange="{{a.setAkce}}" style="font: inherit; font-size: 24px; min-height: 56px; width: 100%; box-sizing: border-box; padding: 0 16px; border: 2px solid #7A8794; border-radius: 10px; background: #FFFFFF; color: #16202B"></label>
-<label style="flex: 1 1 140px; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 20px; font-weight: 600">PIN, 4 číslice<input inputmode="numeric" value="{{a.pin}}" onChange="{{a.setPin}}" style="font: inherit; font-size: 24px; min-height: 56px; width: 100%; box-sizing: border-box; padding: 0 16px; border: 2px solid #7A8794; border-radius: 10px; background: #FFFFFF; color: #16202B"></label>
+<sc-if value="{{a.pinOpen}}" hint-placeholder-val="{{ true }}"><label style="flex: 1 1 140px; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 20px; font-weight: 600">PIN, 4 číslice<input inputmode="numeric" value="{{a.pin}}" onChange="{{a.setPin}}" style="font: inherit; font-size: 24px; min-height: 56px; width: 100%; box-sizing: border-box; padding: 0 16px; border: 2px solid #7A8794; border-radius: 10px; background: #FFFFFF; color: #16202B"></label></sc-if>
+<sc-if value="{{a.pinLocked}}" hint-placeholder-val="{{ false }}"><div style="flex: 1 1 140px; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 20px; font-weight: 600"><span>PIN</span><div style="min-height: 56px; box-sizing: border-box; padding: 0 16px; border-radius: 10px; background: #E1E7ED; color: #16202B; display: flex; flex-direction: column; justify-content: center"><span style="font-size: 24px; font-weight: 700">{{a.pin}}</span><span style="font-size: 16px; font-weight: 500">změna až po uzavření akce</span></div></div></sc-if>
 <label style="flex: 1 1 140px; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 20px; font-weight: 600">Počáteční stav kasy, Kč<input inputmode="numeric" value="{{a.opening}}" onChange="{{a.setOpening}}" style="font: inherit; font-size: 24px; min-height: 56px; width: 100%; box-sizing: border-box; padding: 0 16px; border: 2px solid #7A8794; border-radius: 10px; background: #FFFFFF; color: #16202B"></label>
 </div>
 <div style="background: #FCE9BF; border-radius: 10px; padding: 16px; font-size: 22px; font-weight: 600">Předej PIN někomu, kdo zůstane do konce akce.</div>
+<h3 style="margin: 12px 0 0; font-size: 24px; font-weight: 700">Platba QR</h3>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<label style="flex: 2 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 20px; font-weight: 600">Číslo účtu nebo IBAN<input value="{{a.ucet}}" onChange="{{a.setUcet}}" autocomplete="off" style="font: inherit; font-size: 24px; min-height: 56px; width: 100%; box-sizing: border-box; padding: 0 16px; border: 2px solid #7A8794; border-radius: 10px; background: #FFFFFF; color: #16202B"><span role="status" style="font-size: 18px; font-weight: 600; color: {{a.ucetFg}}">{{a.ucetText}}</span></label>
+<label style="flex: 2 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 20px; font-weight: 600">Jméno příjemce<input value="{{a.prijemce}}" onChange="{{a.setPrijemce}}" maxlength="35" style="font: inherit; font-size: 24px; min-height: 56px; width: 100%; box-sizing: border-box; padding: 0 16px; border: 2px solid #7A8794; border-radius: 10px; background: #FFFFFF; color: #16202B"></label>
+<label style="flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 20px; font-weight: 600">Variabilní symbol<input inputmode="numeric" value="{{a.vs}}" onChange="{{a.setVs}}" style="font: inherit; font-size: 24px; min-height: 56px; width: 100%; box-sizing: border-box; padding: 0 16px; border: 2px solid #7A8794; border-radius: 10px; background: #FFFFFF; color: #16202B"></label>
+<label style="flex: 2 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 20px; font-weight: 600">Zpráva pro příjemce<input value="{{a.zprava}}" onChange="{{a.setZprava}}" maxlength="60" style="font: inherit; font-size: 24px; min-height: 56px; width: 100%; box-sizing: border-box; padding: 0 16px; border: 2px solid #7A8794; border-radius: 10px; background: #FFFFFF; color: #16202B"></label>
+</div>
+<sc-if value="{{a.testOn}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px"><svg width="220" height="220" viewBox="{{a.testBox}}" role="img" aria-label="Zkušební QR kód na 1 Kč" shape-rendering="crispEdges" style="flex: none"><path d="{{a.testPath}}" fill="#16202B"></path></svg><div style="flex: 1 1 240px; font-size: 22px; font-weight: 500; line-height: 1.35"><b>Zkušební kód na 1 Kč.</b> Naskenuj ho v bankovní aplikaci a zkontroluj účet a příjemce. Platbu odesílat nemusíš.</div></div></sc-if>
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 24px; font-weight: 600"><span>Displej pro zákazníka</span><button onClick="{{a.toggleMirror}}" aria-pressed="{{a.mirrorOn}}" style="flex: none; min-width: 132px; min-height: 56px; border-radius: 10px; background: {{a.mBg}}; color: {{a.mFg}}; font-size: 22px; font-weight: 700">{{a.mLabel}}</button></div>
 </div>
 
@@ -280,7 +302,7 @@ a{color:#16202B}a:hover{color:#16202B}
 </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"rozlozeni":{"editor":"enum","options":["sirka","vyska","telefon","auto"],"default":"sirka","section":"Zařízení"},"polozek":{"editor":"enum","options":["10","12","30"],"default":"12","section":"Sortiment"},"klavesnice":{"editor":"enum","options":["po Celkem","stale"],"default":"po Celkem","section":"Varianty"},"displej":{"editor":"boolean","default":true,"section":"Varianty"},"start":{"editor":"enum","options":["prazdna","objednavka","platba","vratit","qr","menu","varianty","pin","odemceno","zamknuto","had","vratka","akce","rozvinuto","admin","cenik"],"default":"objednavka","section":"Ukázaný stav"},"cela":{"editor":null,"default":false},"tisk":{"editor":null,"default":false},"$preview":{"width":1180,"height":820}}'>
+<script type="text/x-dc" data-dc-script data-props='{"rozlozeni":{"editor":"enum","options":["sirka","vyska","telefon","auto"],"default":"sirka","section":"Zařízení"},"polozek":{"editor":"enum","options":["10","12","30"],"default":"12","section":"Sortiment"},"klavesnice":{"editor":"enum","options":["po Celkem","stale"],"default":"po Celkem","section":"Varianty"},"displej":{"editor":"boolean","default":true,"section":"Varianty"},"start":{"editor":"enum","options":["prazdna","objednavka","platba","vratit","qr","menu","varianty","pin","odemceno","zamknuto","had","vratka","akce","rozvinuto","seznam","admin","cenik"],"default":"objednavka","section":"Ukázaný stav"},"cela":{"editor":null,"default":false},"tisk":{"editor":null,"default":false},"$preview":{"width":1180,"height":820}}'>
 const PAL = [['#A3CDEB', '#16202B', 'Světle modrá'], ['#8E2748', '#FFFFFF', 'Vínová'], ['#F2B33D', '#16202B', 'Žlutá'], ['#1F5FA8', '#FFFFFF', 'Modrá'], ['#E8793A', '#16202B', 'Oranžová'], ['#5B3F8C', '#FFFFFF', 'Fialová'], ['#F0B6C8', '#16202B', 'Růžová'], ['#6B4A2F', '#FFFFFF', 'Hnědá']];
 const GROUPS = [{ id: 'nealko', name: 'Nealko', col: 0 }, { id: 'alko', name: 'Alko', col: 1 }, { id: 'jidlo', name: 'Jídlo', col: 2 }];
 const BASE = [
@@ -302,6 +324,49 @@ const HAD = [
   { id: 1, how: 'qr', items: [L('caj', 'Čaj', 20, 2, 'nealko'), L('pernik', 'Perník', 20, 1, 'jidlo')] },
   { id: 0, how: 'hot', items: [L('punc', 'Punč nealko', 30, 1, 'nealko'), L('van', 'Vánočka', 25, 2, 'jidlo')] }
 ];
+// QR kód (bajtový režim, oprava chyb M, verze 1–10). Vrací velikost a kresbu.
+const qrMake = (text) => {
+  const data = Array.from(new TextEncoder().encode(text)), EC = [10, 16, 26, 18, 24, 16, 18, 22, 22, 26], BL = [1, 1, 1, 2, 2, 4, 4, 4, 5, 5], RAW = [26, 44, 70, 100, 134, 172, 196, 242, 292, 346];
+  let v = 0; while (v < 10 && data.length + (v < 9 ? 2 : 3) > RAW[v] - EC[v] * BL[v]) v++;
+  if (v > 9) return null;
+  const n = v * 4 + 21, cap = RAW[v] - EC[v] * BL[v], bits = [], put = (x, k) => { for (let i = k - 1; i >= 0; i--) bits.push(x >> i & 1); };
+  put(4, 4); put(data.length, v < 9 ? 8 : 16); data.forEach((b) => put(b, 8)); put(0, Math.min(4, cap * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+  const cw = []; for (let i = 0; i < bits.length; i += 8) cw.push(parseInt(bits.slice(i, i + 8).join(''), 2)); for (let p = 236; cw.length < cap; p ^= 253) cw.push(p);
+  const mul = (a, b) => { let r = 0; for (let i = 7; i >= 0; i--) { r = r << 1 ^ (r >> 7) * 285; r ^= (b >> i & 1) * a; } return r; };
+  const gen = Array(EC[v]).fill(0); gen[EC[v] - 1] = 1; for (let i = 0, r = 1; i < EC[v]; i++) { for (let j = 0; j < EC[v]; j++) { gen[j] = mul(gen[j], r); if (j + 1 < EC[v]) gen[j] ^= gen[j + 1]; } r = mul(r, 2); }
+  const short = Math.floor(cap / BL[v]), nShort = BL[v] - cap % BL[v], ds = [], es = [];
+  for (let i = 0, k = 0; i < BL[v]; i++) { const d = cw.slice(k, k += short + (i < nShort ? 0 : 1)), e = Array(EC[v]).fill(0); d.forEach((b) => { const f = b ^ e.shift(); e.push(0); gen.forEach((g, j) => { e[j] ^= mul(g, f); }); }); ds.push(d); es.push(e); }
+  const all = []; for (let i = 0; i <= short; i++) ds.forEach((d) => { if (i < d.length) all.push(d[i]); }); for (let i = 0; i < EC[v]; i++) es.forEach((e) => all.push(e[i]));
+  const m = [], fn = []; for (let y = 0; y < n; y++) { m.push(Array(n).fill(0)); fn.push(Array(n).fill(0)); }
+  const set = (x, y, d) => { if (x >= 0 && y >= 0 && x < n && y < n) { m[y][x] = d ? 1 : 0; fn[y][x] = 1; } };
+  for (let i = 0; i < n; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  [[3, 3], [n - 4, 3], [3, n - 4]].forEach(([cx, cy]) => { for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) { const d = Math.max(Math.abs(x), Math.abs(y)); set(cx + x, cy + y, d !== 2 && d !== 4); } });
+  const AL = [[], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]][v];
+  AL.forEach((cx, i) => AL.forEach((cy, j) => { const e = AL.length - 1; if ((i === 0 && j === 0) || (i === 0 && j === e) || (i === e && j === 0)) return; for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) set(cx + x, cy + y, Math.max(Math.abs(x), Math.abs(y)) !== 1); }));
+  if (v > 5) { let r = v + 1; for (let i = 0; i < 12; i++) r = r << 1 ^ (r >> 11) * 7973; const b = (v + 1) << 12 | r; for (let i = 0; i < 18; i++) { const a = n - 11 + i % 3, c = Math.floor(i / 3); set(a, c, b >> i & 1); set(c, a, b >> i & 1); } }
+  const fmt = (mask) => { let r = mask; for (let i = 0; i < 10; i++) r = r << 1 ^ (r >> 9) * 1335; const b = (mask << 10 | r) ^ 21522, g = (i) => b >> i & 1; for (let i = 0; i <= 5; i++) set(8, i, g(i)); set(8, 7, g(6)); set(8, 8, g(7)); set(7, 8, g(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, g(i)); for (let i = 0; i < 8; i++) set(n - 1 - i, 8, g(i)); for (let i = 8; i < 15; i++) set(8, n - 15 + i, g(i)); set(8, n - 8, 1); };
+  fmt(0);
+  let k = 0; for (let r = n - 1; r >= 1; r -= 2) { if (r === 6) r = 5; for (let t = 0; t < n; t++) for (let j = 0; j < 2; j++) { const x = r - j, y = (r + 1 & 2) === 0 ? n - 1 - t : t; if (!fn[y][x] && k < all.length * 8) { m[y][x] = all[k >> 3] >> (7 - (k & 7)) & 1; k++; } } }
+  const MK = [(x, y) => (x + y) % 2, (x, y) => y % 2, (x) => x % 3, (x, y) => (x + y) % 3, (x, y) => (Math.floor(x / 3) + Math.floor(y / 2)) % 2, (x, y) => x * y % 2 + x * y % 3, (x, y) => (x * y % 2 + x * y % 3) % 2, (x, y) => ((x + y) % 2 + x * y % 3) % 2];
+  const flip = (q) => { for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!fn[y][x] && MK[q](x, y) === 0) m[y][x] ^= 1; };
+  const bad = () => { let p = 0; for (let a = 0; a < n; a++) for (const row of [true, false]) { let run = 0, last = -1; for (let b = 0; b < n; b++) { const c = row ? m[a][b] : m[b][a]; if (c === last) { run++; if (run === 5) p += 3; else if (run > 5) p++; } else { run = 1; last = c; } } } for (let y = 1; y < n; y++) for (let x = 1; x < n; x++) if (m[y][x] === m[y - 1][x] && m[y][x] === m[y][x - 1] && m[y][x] === m[y - 1][x - 1]) p += 3; return p; };
+  let best = 0, bp = Infinity; for (let q = 0; q < 8; q++) { flip(q); fmt(q); const p = bad(); if (p < bp) { bp = p; best = q; } flip(q); }
+  flip(best); fmt(best);
+  let d = ''; m.forEach((row, y) => row.forEach((c, x) => { if (c) d += 'M' + x + ' ' + y + 'h1v1h-1z'; }));
+  return { n, d };
+};
+// Číslo účtu nebo IBAN → IBAN, jen když sedí kontrolní součet
+const mod97 = (t) => t.split('').reduce((a, c) => (a * 10 + Number(c)) % 97, 0);
+const toIban = (raw) => {
+  const t = String(raw).replace(/\s/g, '').toUpperCase();
+  if (/^CZ\d{22}$/.test(t)) return mod97(t.slice(4) + '1235' + t.slice(2, 4)) === 1 ? t : null;
+  const m = /^(?:(\d{1,6})-)?(\d{2,10})\/(\d{4})$/.exec(t); if (!m) return null;
+  const pre = (m[1] || '').padStart(6, '0'), num = m[2].padStart(10, '0'), w = [6, 3, 7, 9, 10, 5, 8, 4, 2, 1], ok = (x) => x.split('').reduce((a, c, i) => a + Number(c) * w[w.length - x.length + i], 0) % 11 === 0;
+  if (!ok(pre) || !ok(num) || /^0+$/.test(num)) return null;
+  const b = m[3] + pre + num; return 'CZ' + String(98 - mod97(b + '123500')).padStart(2, '0') + b;
+};
+const ascii = (t, k) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x20-\x7e]|\*/g, '').trim().slice(0, k);
+const spayd = (s, amount) => { const i = toIban(s.ucet); if (!i) return null; const rn = ascii(s.prijemce, 35), msg = ascii(s.zprava, 60); return 'SPD*1.0*ACC:' + i + '*AM:' + amount.toFixed(2) + '*CC:CZK' + (rn ? '*RN:' + rn : '') + (s.vs ? '*X-VS:' + s.vs : '') + (msg ? '*MSG:' + msg : ''); };
 const QR = (() => {
   let d = '', s = 7;
   const on = (x, y) => { d += 'M' + x + ' ' + y + 'h1v1h-1z'; };
@@ -323,10 +388,10 @@ const lines = (t, px, w) => { let n = 1, x = 0; const sp = tw(' ', px); for (con
 
 class Component extends DCLogic {
   base() {
-    const b = { mode: 'mark', order: ORDER, had: HAD, given: '', items: this.seed({ klob: { out: true } }), groups: GROUPS, view: 'kasa', pin: '1234', akce: 'Předvánoční akce 2026', opening: '2000', moves: [], cash: '', openCol: null, exported: false, closed: false, del: 0, trash: null, padErr: false, card: null, padVal: '', unlocked: false, left: 10, pct: 60, flash: '', last: null, more: false, open: null, favs: null, varName: '', fromNote: false };
+    const b = { mode: 'mark', order: ORDER, had: HAD, given: '', items: this.seed({ klob: { out: true } }), groups: GROUPS, view: 'kasa', pin: '1234', akce: 'Předvánoční akce 2026', opening: '2000', ucet: '', prijemce: '', vs: '', zprava: 'Předvánoční akce 2026', moves: [], cash: '', openCol: null, exported: false, closed: false, del: 0, trash: null, padErr: false, card: null, padVal: '', unlocked: false, left: 10, pct: 60, flash: '', last: null, more: false, open: null, favs: null, varName: '', fromNote: false };
     const pin = { t: 'pad', kind: 'pin', next: 'akce', id: 'svarak' };
     const m = {
-      rozvinuto: { open: 'alko' }, prazdna: { order: [], had: [] }, platba: { mode: 'pay' }, vratit: { mode: 'pay', given: '500' }, qr: { mode: 'qr' },
+      rozvinuto: { open: 'alko' }, seznam: { more: true }, prazdna: { order: [], had: [] }, platba: { mode: 'pay' }, vratit: { mode: 'pay', given: '500' }, qr: { mode: 'qr' },
       menu: { card: { t: 'menu', id: 'svarak' } }, varianty: { card: { t: 'vars', id: 'top' } }, pin: { card: pin, padVal: '12' },
       odemceno: { unlocked: true, left: 8 }, zamknuto: { flash: 'Zamknuto', order: [] }, had: { card: { t: 'had', z: 2, k: 0 }, order: [] },
       vratka: { card: { t: 'res', label: 'Vrátit', n: 50 }, order: [], had: [{ id: 2, items: [L('svarak', 'Svařák', 50, 2, 'alko'), L('sliv', 'Slivovice', 40, 1, 'alko')] }, HAD[1], HAD[2]] },
@@ -351,7 +416,8 @@ class Component extends DCLogic {
     if (p === 'auto') { const de = document.documentElement, W = Math.min(window.innerWidth, de.clientWidth), H = Math.min(window.innerHeight, de.clientHeight); return { W, H, lay: W < 600 ? 'telefon' : W > H ? 'sirka' : 'vyska' }; }
     return { lay: p, W: { sirka: 1180, vyska: 820, telefon: 390 }[p], H: { sirka: 820, vyska: 1180, telefon: 844 }[p] };
   }
-  componentDidMount() { if (document.fonts) { document.fonts.load("700 20px 'Barlow Semi Condensed'", 'Čaj').then(() => this.forceUpdate(), () => {}); document.fonts.load("600 20px 'Barlow Semi Condensed'", 'Kč').then(() => this.forceUpdate(), () => {}); } if (this.props.rozlozeni === 'auto') { this._rs = () => this.forceUpdate(); window.addEventListener('resize', this._rs); } }
+  componentDidMount() { document.addEventListener('touchstart', () => {}, { passive: true }); // iPad: bez toho se stisk neukáže
+    if (document.fonts) { document.fonts.load("700 20px 'Barlow Semi Condensed'", 'Čaj').then(() => this.forceUpdate(), () => {}); document.fonts.load("600 20px 'Barlow Semi Condensed'", 'Kč').then(() => this.forceUpdate(), () => {}); } if (this.props.rozlozeni === 'auto') { this._rs = () => this.forceUpdate(); window.addEventListener('resize', this._rs); } }
   setItem(id, p) { this.setState({ items: this.s().items.map((i) => i.id === id ? { ...i, ...p } : i) }); }
   item(id) { return this.items().find((i) => i.id === id); }
   sum(o) { return o.reduce((a, l) => a + l.price * l.qty, 0); }
@@ -360,7 +426,8 @@ class Component extends DCLogic {
     clearInterval(this._ci); const t0 = Date.now(); this.setState({ pct: 100 });
     this._ci = setInterval(() => { const p = 100 - (Date.now() - t0) / ms * 100; if (p <= 0) { clearInterval(this._ci); done(); } else this.setState({ pct: Math.round(p) }); }, 100);
   }
-  blink(t) { clearTimeout(this._fl); this.setState({ flash: t }); this._fl = setTimeout(() => this.setState({ flash: '' }), 1000); }
+  blink(t, ms) { clearTimeout(this._fl); this.setState({ flash: t }); this._fl = setTimeout(() => this.setState({ flash: '' }), ms || 1000); }
+  demo() { return (this.props.start ?? 'objednavka') !== 'prazdna'; } // plátno: ukázkový kód bez účtu
   close() { clearInterval(this._ci); this.setState({ card: null, padVal: '', padErr: false }); }
   add(it, label, price) {
     const s = this.s(), name = label ? it.name + ' ' + label : it.name, key = it.id + name + price;
@@ -385,6 +452,7 @@ class Component extends DCLogic {
   guard(next, id) { clearInterval(this._ci); if (this.s().unlocked) this.run(next, id); else this.setState({ card: { t: 'pad', kind: 'pin', next, id }, padVal: '' }); }
   run(next, id) {
     const it = id ? this.item(id) : null;
+    if (next === 'pripsat') return this.setState({ card: { t: 'zavreno' }, padVal: '' });
     if (next === 'sklad') return this.setOv(id, { out: !it.out });
     if (next === 'obl') return this.star(id);
     if (next === 'konec') return this.setOv(id, { sale: undefined });
@@ -397,7 +465,7 @@ class Component extends DCLogic {
     this.setState({ padVal: v });
     if (c.kind === 'pin') this.setState({ padErr: v.length === 4 && v !== s.pin });
     if (c.kind === 'pin' && v.length === 4 && v !== s.pin) return this.setState({ padVal: '' });
-    if (c.kind === 'pin' && v.length === 4) { if (c.next === 'admin') return this.setState({ view: 'admin', open: null, card: null, padVal: '', unlocked: false }); if (c.next !== 'beru' && c.next !== 'pridavam') this.unlock(); this.run(c.next, c.id); }
+    if (c.kind === 'pin' && v.length === 4) { if (c.next === 'admin') return this.setState({ view: 'admin', open: null, card: null, padVal: '', unlocked: false }); if (c.next !== 'beru' && c.next !== 'pridavam' && c.next !== 'pripsat') this.unlock(); this.run(c.next, c.id); }
   }
   confirm() {
     const s = this.s(), c = s.card, n = Number(s.padVal);
@@ -407,18 +475,26 @@ class Component extends DCLogic {
     if (c.kind === 'cena') return this.fix(c, n);
     this.close(); this.setState({ moves: s.moves.concat([c.kind === 'beru' ? -n : n]) }); this.blink((c.kind === 'beru' ? 'Vybráno ' : 'Přidáno ') + kc(n));
   }
-  fix(c, n) {
-    let diff = 0; const s = this.s(), zz = s.had.find((z) => z.id === c.z);
-    const had = s.had.map((z) => z.id !== c.z ? z : { ...z, items: z.items.map((l, i) => { if (i !== c.k) return l; diff = l.price - n; return { ...l, qty: l.qty - 1 }; }).filter((l) => l.qty > 0) }).filter((z) => z.items.length);
+  // Zrušit položku: kus z evidence zmizí. Upravit cenu: prodej zůstane s novou cenou a příznakem upraveno.
+  fix(c, n, cancel) {
+    let diff = 0, add = null; const s = this.s(), zz = s.had.find((z) => z.id === c.z);
+    const had = s.had.map((z) => z.id !== c.z ? z : { ...z, items: z.items.map((l, i) => { if (i !== c.k) return l; diff = l.price - n; if (!cancel) add = { ...l, key: l.key + '~' + n, price: n, qty: 1, upr: true }; return { ...l, qty: l.qty - 1 }; }).filter((l) => l.qty > 0).concat(add && z.id === c.z ? [add] : []) }).filter((z) => z.items.length);
     if (zz.how === 'qr') this.setState({ moves: s.moves.concat([-diff]) });
     this.setState({ had, padVal: '', card: { t: 'res', label: diff >= 0 ? 'Vrátit' : 'Doplatit', n: Math.abs(diff) } });
   }
   paid() {
     const s = this.s(), t = this.sum(s.order), g = Number(s.given || 0);
     if (g && g < t && s.mode === 'pay') return;
-    this.setState({ had: [{ id: Date.now(), how: s.mode === 'qr' ? 'qr' : 'hot', items: s.order }].concat(s.had), order: [], mode: 'mark', given: '', open: null, more: false, favs: null, last: g > t ? g - t : 0 });
+    this.setState({ had: s.closed ? s.had : [{ id: Date.now(), how: s.mode === 'qr' ? 'qr' : 'hot', items: s.order }].concat(s.had), order: [], mode: 'mark', given: '', open: null, more: false, favs: null, last: g > t ? g - t : 0, znovu: false });
+    if (s.znovu) this.blink('Akce je znovu otevřená', 2000); // ohlásí se po prvním připsaném prodeji
   }
-  goPay() { const s = this.s(); if (!s.order.length) return; if (s.unlocked) this.lock(); this.setState({ mode: 'pay', card: null }); }
+  // Celkem: prázdná objednávka jen zamkne; objednávka za 0 Kč (jen zdarma) se rovnou zapíše, bez placení.
+  goPay() {
+    const s = this.s();
+    if (!s.order.length) { if (s.unlocked) this.lock(); return; }
+    if (this.sum(s.order) === 0) { this.paid(); clearInterval(this._ui); this.setState({ unlocked: false, card: null, last: null }); return this.blink('Zamknuto'); }
+    if (s.unlocked) this.lock(); this.setState({ mode: 'pay', card: null });
+  }
   hold(fn) { this._long = false; clearTimeout(this._lp); this._lp = setTimeout(() => { this._long = true; fn(); }, 500); }
 
   // Dlaždice jdou souvisle za sebou, další skupina začíná hned za předchozí.
@@ -446,6 +522,7 @@ class Component extends DCLogic {
   toggle(g) { this._xt = Date.now(); this.setState({ open: this.s().open === g ? null : g }); }
 
   admin(s, room) {
+    const iban = toIban(s.ucet), full = /\/\d{4}$|^CZ\d{22}$/i.test(s.ucet.replace(/\s/g, '')), tp = s.view === 'admin' && spayd(s, 1), test = tp ? qrMake(tp) : null;
     const favN = s.items.filter((i) => i.fav).length, need = favN + (room > 5 ? s.groups.filter((g) => s.items.some((i) => i.g === g.id) && !s.items.some((i) => i.g === g.id && i.fav)).length : 0), many = need > room && s.items.length > room + 2;
     const num = (v) => String(v).replace(/\D/g, '').slice(0, 6), all = s.had.reduce((a, z) => a.concat(z.items), []);
     const by = (h) => s.had.filter((z) => z.how === h).reduce((a, z) => a + this.sum(z.items), 0), hot = by('hot'), qr = by('qr'), mv = s.moves.reduce((a, n) => a + n, 0);
@@ -481,9 +558,13 @@ class Component extends DCLogic {
       addGroup: () => { const used = s.groups.map((g) => g.col), f = PAL.findIndex((p, k) => !used.includes(k)); this.setState({ groups: s.groups.concat([{ id: 'g' + Date.now(), name: 'Nová skupina', col: f < 0 ? 0 : f }]) }); },
       cenik: () => this.setState({ view: 'cenik' }), zpet: () => this.setState({ view: 'admin' }), print: () => window.print(),
       akce: s.akce, setAkce: (e) => this.setState({ akce: e.target.value }), pin: s.pin, setPin: (e) => this.setState({ pin: num(e.target.value).slice(0, 4) }), opening: s.opening, setOpening: (e) => this.setState({ opening: num(e.target.value) }),
+      ucet: s.ucet, setUcet: (e) => this.setState({ ucet: e.target.value.replace(/[^0-9a-zA-Z\/ -]/g, '').slice(0, 34) }), prijemce: s.prijemce, setPrijemce: (e) => this.setState({ prijemce: e.target.value }), vs: s.vs, setVs: (e) => this.setState({ vs: e.target.value.replace(/\D/g, '').slice(0, 10) }), zprava: s.zprava, setZprava: (e) => this.setState({ zprava: e.target.value }),
+      ucetText: iban ? 'Účet je v pořádku.' : !s.ucet.trim() ? 'Bez účtu platba QR nepůjde.' : full ? 'Účet nesedí, zkontroluj číslice.' : 'Napiš celé číslo i s kódem banky, třeba 123456789/0100.', ucetFg: iban ? '#0B7A3E' : full ? '#A3241B' : '#4C5865',
+      testOn: !!test, testPath: test ? test.d : '', testBox: test ? '-4 -4 ' + (test.n + 8) + ' ' + (test.n + 8) : '0 0 1 1',
       mirrorOn: mir, mLabel: mir ? 'Zapnutý' : 'Vypnutý', mBg: mir ? '#16202B' : '#E1E7ED', mFg: mir ? '#FFFFFF' : '#16202B', toggleMirror: () => this.setState({ displej: !mir }),
       expText: (s.exported ? 'Export je uložený v tabletu, zatím neodesláno.' : 'Export se uloží do tabletu a odešle se, až bude internet.') + (s.closed ? ' Akce je uzavřená.' : ''), exp: () => this.setState({ exported: true }),
-      closeAkce: () => this.setState({ closed: !s.closed }), closeLabel: s.closed ? 'Znovu otevřít akci' : 'Uzavřít akci',
+      closeAkce: () => { if (!s.closed) this.setState({ closed: true }); }, closeLabel: s.closed ? 'Akce je uzavřená' : 'Uzavřít akci',
+      pinLocked: s.had.length > 0 && !s.closed, pinOpen: !(s.had.length > 0 && !s.closed),
       delText: ['V tabletu jsou prodeje z Předvánoční akce 2025.', 'Nejdřív ulož export, bez něj smazat nejde.', 'Export je uložený. Smazat loňské prodeje? Nejde to vrátit.', 'Prodeje jsou smazané. Smazat i sortiment?', 'Loňské prodeje jsou smazané, sortiment zůstal.', 'Loňské prodeje i sortiment jsou smazané.'][s.del],
       delBtns: [[{ label: 'Smazat loňská data', bg: '#FBE3E0', fg: '#A3241B', tap: step(1) }], [{ label: 'Exportovat', bg: '#16202B', fg: '#FFFFFF', tap: step(2) }, stop], [stop, { label: 'Smazat prodeje', ...red, tap: step(3) }], [{ label: 'Nechat sortiment', ...soft, tap: step(4) }, { label: 'Smazat i sortiment', ...red, tap: step(5) }], [], []][s.del],
       undoOn: !!s.trash, undoText: s.trash ? s.trash.name + ' smazáno' : '', undo: () => this.setState({ items: s.trash.items, trash: null })
@@ -501,14 +582,15 @@ class Component extends DCLogic {
     const g = Number(s.given || 0), has = s.order.length > 0;
     const lastL = s.order.find((l) => l.key === s.lastKey) || s.order[s.order.length - 1];
 
-    const aw = (S ? W - PW : W) - 2 * pad, ah = (S ? H - mh - 80 : V ? H - mh - 80 - 330 : H - 60 - (low ? 286 : 346)) - 2 * pad - (s.unlocked ? 66 : 0);
+    const aw = (S ? W - PW : W) - 2 * pad, ah = (S ? H - mh - 80 : V ? H - mh - 80 - 330 : H - 60 - (low ? 286 : 346)) - 2 * pad - (s.unlocked ? 66 : 0) - (s.closed && s.view === 'kasa' ? 66 : 0);
     let its = this.items(), R;
     if (T && !s.more) {
-      const top = its.filter((i) => i.top).concat(its.filter((i) => !i.top)).slice(0, 5).concat([{ more: true }]); // telefon: prvních pět oblíbených
+      const sold = {}; s.had.forEach((z) => z.items.forEach((l) => { sold[l.id] = (sold[l.id] || 0) + l.qty; })); // mění se jen zaplacením, takže pod prstem nic neuskočí
+      const top = its.filter((i) => i.top).concat(its.filter((i) => !i.top).sort((a, b) => (sold[b.id] || 0) - (sold[a.id] || 0))).slice(0, 5).concat([{ more: true }]); // telefon: napřed oblíbené, zbytek do pěti podle četnosti
       R = { out: [top.slice(0, 2), top.slice(2, 4), top.slice(4)], w: (aw - gap) / 2, h: (ah - 2 * gap) / 3 };
-    } else if (T) { const out = []; for (let i = 0; i < its.length; i += 2) out.push(its.slice(i, i + 2)); R = { out, w: (aw - gap) / 2, h: 70 }; }
-    else R = this.layout(its, aw, ah, gap, s.open, ah + (s.unlocked ? 66 : 0));
-    const tp = R.h < 90 || R.w < 125 ? 6 : 14, iw = R.w - 2 * tp - 2, ih = R.h - 2 * tp, nw = iw - (37 - tp); // vpravo nahoře místo pro počet kusů
+    } else if (T) { const out = []; for (let i = 0; i < its.length; i += 2) out.push(its.slice(i, i + 2)); const room = ah + (low ? 122 : 182) - 56 - gap; R = { out, w: (aw - gap) / 2, h: Math.max(84, (room - gap * (out.length - 1)) / out.length) }; R.scroll = R.h * out.length + gap * (out.length - 1) > room + 1; if (R.scroll) R.h = Math.floor(room / (Math.floor(room / (84 + gap) - 0.5) + 0.5) - gap); } // spodní řádek napůl vidět = seznam pokračuje
+    else R = this.layout(its, aw, ah, gap, s.open, ah + (s.unlocked ? 66 : 0) + (s.closed ? 66 : 0));
+    const tp = R.h < 90 || R.w < 125 || R.scroll ? 6 : 14, iw = R.w - 2 * tp - 2, ih = R.h - 2 * tp, nw = iw - (37 - tp); // vpravo nahoře místo pro počet kusů
     const psOf = (f) => Math.floor(Math.max(14, Math.min(30, Math.max(20, f * 0.85), iw / (tw('Vyprodáno', 100, 600) / 100))));
     const fit = (it) => { // největší písmo, při kterém se název i cena vejdou
       for (let f = 44; f > 11; f--) { const q = psOf(f), two = it.sale != null && !it.out && tw('Akce ' + kc(it.sale), q) + 28 + tw(String(it.price), q, 600) > iw; if (lines(it.name, f, nw) * f * 1.06 + (two ? q * 2.4 + 10 : q * 1.2 + (it.out ? tp / 2 + 2 : 0)) <= ih) return f; }
@@ -517,12 +599,12 @@ class Component extends DCLogic {
     const shown = R.out.reduce((a, x) => a.concat(x), []).filter((x) => !x.arrow).map((x) => x.more ? { name: 'Další položky' } : x), fits = shown.map(fit).sort((a, b) => a - b), fs = fits[Math.floor(fits.length * 0.15)] || 20, ps = psOf(fs);
     const tile = (it) => {
       if (it.arrow) { const nm = s.groups.find((x) => x.id === it.g).name; return { isArrow: true, w: 60, open: it.open, label: it.open ? '' : '+' + it.more, name: (it.open ? 'Sbalit ' : 'Rozvinout ') + nm, bg: col(it.g)[0], fg: col(it.g)[1], d: it.open ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7', tap: () => this.toggle(it.g) }; }
-      if (it.more) return { isTile: true, name: 'Další položky', plain: false, nr: 0, paint: '#FFFFFF', bg: '#FFFFFF', fg: '#16202B', fs: Math.min(fs, fit({ name: 'Další položky' })), ps, pad: tp, tap: () => this.setState({ more: true }) };
+      if (it.more) return { isTile: true, name: 'Další položky', plain: false, cls: 'tb', nr: 0, paint: '#FFFFFF', bg: '#FFFFFF', fg: '#16202B', fs: Math.min(fs, fit({ name: 'Další položky' })), ps, pad: tp, tap: () => this.setState({ more: true }) };
       const q = s.order.filter((l) => l.id === it.id).reduce((a, l) => a + l.qty, 0), sale = it.sale != null && !it.out, price = it.sale ?? it.price;
       const open = () => this.openMenu(it.id), band = Math.round(ps * 1.15 + tp * 1.5), aw1 = Math.round(Math.max(R.w < 120 ? 44 : 56, Math.min(88, R.w - 130)));
       return {
         isTile: true, name: it.name, price: it.out ? 'Vyprodáno' : kc(price), old: it.price, sale, plain: !sale, out: it.out,
-        bg: col(it.g)[0], fg: col(it.g)[1], nr: 37 - tp, pfg: it.out ? '#3D4854' : col(it.g)[1], paint: it.out ? 'linear-gradient(' + col(it.g)[0] + ' calc(100% - ' + band + 'px), #D5DCE3 calc(100% - ' + band + 'px))' : col(it.g)[0], fs: Math.min(fs, fit(it)), ps, pad: tp,
+        bg: col(it.g)[0], fg: col(it.g)[1], nr: 37 - tp, pfg: it.out ? '#3D4854' : col(it.g)[1], cls: it.out ? 'tb flat' : 'tb', pop: q > 0 && lastL && lastL.id === it.id ? (q % 2 ? 'popA' : 'popB') + ' .22s ease-out' : 'none', paint: it.out ? 'linear-gradient(' + col(it.g)[0] + ' calc(100% - ' + band + 'px), #D5DCE3 calc(100% - ' + band + 'px))' : col(it.g)[0], fs: Math.min(fs, fit(it)), ps, pad: tp,
         hasBadge: q > 0, badge: q + '×', hasVar: it.vars.length > 0 && !it.out, arrowW: aw1, arrowH: Math.round(Math.max(48, Math.min(88, R.h * 0.46))), varLabel: it.name + ': vybrat variantu',
         down: () => this.hold(open), up: () => clearTimeout(this._lp), ctx: (e) => { e.preventDefault(); clearTimeout(this._lp); if (!this._long) { this._long = true; open(); } },
         tap: () => { if (this._long) { this._long = false; return; } if (Date.now() - (this._xt || 0) < 250) return; if (it.out) return this.blink('Vyprodáno'); this.add(it, '', price); },
@@ -547,8 +629,9 @@ class Component extends DCLogic {
       { label: it.out ? 'Na skladě' : 'Vyprodáno', note: lockNote, h: 68, ...soft, tap: () => this.guard('sklad', it.id) }
     ].filter(Boolean);
     if (c && c.t === 'vars') choices = it.vars.map(([n, p], i) => ({ label: it.name + ' ' + n, note: kc(p), h: 104, ...(i ? soft : dark), tap: () => this.add(it, i ? n : '', p) }));
+    if (c && c.t === 'zavreno') { title = 'Akce je uzavřená'; choices = [{ label: 'Připsat k uzavřené akci', note: 'znovu otevře', h: 104, ...dark, tap: () => this.setState({ closed: false, znovu: true, card: null }) }]; }
     if (c && c.t === 'kasa') { title = 'Kasa'; choices = [{ label: 'Beru z kasy', note: 'PIN', h: 104, ...soft, tap: () => this.guard('beru') }, { label: 'Přidávám do kasy', note: 'PIN', h: 104, ...soft, tap: () => this.guard('pridavam') }]; }
-    if (c && c.t === 'had') { const l = s.had.find((z) => z.id === c.z).items[c.k]; title = l.name + ', zaplaceno ' + kc(l.price); choices = [{ label: 'Zrušit položku', note: 'vrátit ' + kc(l.price), h: 104, ...dark, tap: () => this.fix(c, 0) }, { label: 'Upravit cenu', note: '', h: 104, ...soft, tap: () => this.setState({ card: { ...c, t: 'pad', kind: 'cena' }, padVal: '' }) }]; }
+    if (c && c.t === 'had') { const l = s.had.find((z) => z.id === c.z).items[c.k]; title = l.name + ', zaplaceno ' + kc(l.price); choices = [{ label: 'Zrušit položku', note: 'vrátit ' + kc(l.price), h: 104, ...dark, tap: () => this.fix(c, 0, true) }, { label: 'Upravit cenu', note: '', h: 104, ...soft, tap: () => this.setState({ card: { ...c, t: 'pad', kind: 'cena' }, padVal: '' }) }]; }
     if (c && c.t === 'res') title = 'Oprava zaplacené položky';
     const pd = c && c.t === 'pad' ? c : null, pin = pd && pd.kind === 'pin';
     if (pd) title = { pin: 'Zadej PIN', akce: 'Akční cena: ' + (it ? it.name : ''), var: 'Nová varianta: ' + (it ? it.name : ''), cena: 'Nová cena', beru: 'Beru z kasy', pridavam: 'Přidávám do kasy' }[pd.kind];
@@ -563,9 +646,10 @@ class Component extends DCLogic {
     if (choices.length) { const q = Math.min(1, (left - rest) / body); choices = choices.map((c) => ({ ...c, h: Math.max(44, Math.floor(c.h * q)) })); }
     const aOver = T || zoom ? '1 / 1 / -1 / -1' : '2 / 1 / 3 / 2';
 
+    const real = toIban(s.ucet), qrOk = !!real || this.demo(), code = qr && real ? qrMake(spayd(s, total)) : null;
     const over = g > total, short = g > 0 && g < total;
     const adminOpen = () => this.setState({ card: { t: 'kasa' } });
-    const blocked = !has || (pay && short);
+    const blocked = (!has && !s.unlocked) || (pay && short);
     const cela = this.props.cela === true, nPrint = s.items.length;
     return {
       isKasa: s.view === 'kasa', isAdmin: s.view === 'admin', isCenik: s.view === 'cenik', a: this.admin(s, T ? 5 : R.room), rootH: cela ? 'auto' : H + 'px', admH: cela ? 'auto' : '100%', cenH: cela ? 'auto' : '100%',
@@ -576,24 +660,25 @@ class Component extends DCLogic {
       gridRows: S ? mh + 'px minmax(0, 1fr) ' + (low && !mark ? 0 : low ? 60 : 80) + 'px' : V ? mh + 'px minmax(0, 1fr) 330px 80px' : '0px minmax(0, 1fr) auto ' + (low && !mark ? 0 : 60) + 'px',
       aTiles: '2 / 1 / 3 / 2', aOver, padDir: side ? 'row' : 'column', padSide: side ? '1 1 0' : 'none', headPad, okSide: !!pd && !pin && side, aPanel: S ? '2 / 2 / 4 / 3' : '3 / 1 / 4 / 2', aHad: S ? '3 / 1 / 4 / 2' : '4 / 1 / 5 / 2',
       zoneBg: s.unlocked ? '#16202B' : '#E9EDF1',
+      closedBar: !!s.closed, closedTap: () => this.guard('pripsat'),
       mBg: (pay || qr) ? '#0B7A3E' : '#FFFFFF', mFg: (pay || qr) ? '#FFFFFF' : '#5A6672',
       mLeft: (pay || qr) ? 'K zaplacení' : has ? lastL.name + ' ' + kc(lastL.price) : 'Dobrý den',
-      mRight: has ? kc(total) : '', mHint: pay ? 'Ťukněte pro platbu QR' : has && mark ? 'Součet' : '',
-      openQr: () => { if (has) { if (s.unlocked) this.lock(); this.setState({ mode: 'qr', card: null }); } },
+      mRight: has ? kc(total) : '', mHint: pay && qrOk ? 'Ťukněte pro platbu QR' : has && mark ? 'Součet' : '',
+      openQr: () => { if (has && !qrOk) return this.blink('Nejdřív doplň účet v administraci', 2000); if (has) { if (s.unlocked) this.lock(); this.setState({ mode: 'qr', card: null }); } },
       unlocked: s.unlocked, unlockLeft: s.left, lock: () => this.lock(),
       showTiles: mark || (pay && always), showMoreBar: T && s.more, toggleMore: () => this.setState({ more: false }),
       showPay: pay && !always, showQr: qr, payDir: T ? 'column' : 'row', payLeftFlex: T ? 'none' : tight ? '1.4 1 0' : '1 1 0', payRightFlex: T ? '1 1 0' : '1.1 1 0', payPad: T || tight ? 12 : 20,
       payBig: low ? 36 : T || tight || total >= 1000 ? 48 : 68, payMid: low ? 28 : T || tight ? 36 : 48, vrBig: T ? (low ? 36 : 48) : tight ? (pz < 460 ? 56 : 72) : 92, noteFs: low ? 20 : 26, mainFs: low && S ? 28 : 36, qrBig: tight && !T ? 56 : 88, qrTxt: tight && !T ? 22 : 32, dvDir: T ? 'row' : 'column', dalFlex: T ? '1' : 'none',
       total: kc(total), givenText: g ? kc(g) : '–', vrLabel: short ? 'Chybí' : 'Vrátit', vrText: g ? kc(Math.abs(g - total)) : '–', vrBg: over ? '#16202B' : '#FFFFFF', vrFg: over ? '#FFFFFF' : '#16202B',
       notes, keys: mkKeys(typeGiven, low ? 26 : 34),
-      qrPath: QR, qrSize: Math.max(140, S ? Math.min(420, pz - 2 * pad - 48, W - PW - 2 * pad - 88 - (tight ? 210 : 290)) : V ? Math.min(400, pz - 2 * pad - (tight ? 48 : 230)) : Math.min(300, pz - 2 * pad - 230)), qrDir: S || (V && tight) ? 'row' : 'column', qrAlign: S || (V && tight) ? 'left' : 'center', qrTurn: T ? 0 : 180,
+      qrPath: code ? code.d : QR, qrBox: code ? '-4 -4 ' + (code.n + 8) + ' ' + (code.n + 8) : '-2 -2 33 33', qrSize: Math.max(140, S ? Math.min(420, pz - 2 * pad - 48, W - PW - 2 * pad - 88 - (tight ? 210 : 290)) : V ? Math.min(400, pz - 2 * pad - (tight ? 48 : 230)) : Math.min(300, pz - 2 * pad - 230)), qrDir: S || (V && tight) ? 'row' : 'column', qrAlign: S || (V && tight) ? 'left' : 'center', qrTurn: T ? 0 : 180,
       overlay: !!c, cardW: side ? 760 : pd ? 440 : 560, cardBg, cardFg, cardTitle: title, close: () => this.close(), showList: choices.length > 0, choices, pct: s.pct,
       showPad: !!pd, padName: !!pd && pd.kind === 'var', varName: s.varName, setVarName: (e) => this.setState({ varName: e.target.value }),
       padText: pin ? '●'.repeat(s.padVal.length) + '○'.repeat(4 - s.padVal.length) : (s.padVal ? kc(Number(s.padVal)) : '– Kč'), padKeys: mkKeys((k) => this.press(k), 32).map((k) => pin && k.label === '00' ? { ...k, label: 'Zrušit', aria: 'Zrušit', fs: 22, tap: () => this.close() } : k), padKeyH,
       padOk: !!pd && !pin && !side, padOkLabel: pd ? okL[pd.kind] : '', padConfirm: () => this.confirm(), padErr: s.padErr && !!pin,
       showResult: !!c && c.t === 'res', resLabel: c ? c.label : '', resText: c && c.t === 'res' ? kc(c.n) : '',
       flash: s.flash,
-      panelDir: V ? 'row' : 'column', panelGap: V ? 24 : 10, showLines: !(T && !mark), linesMin: T ? (low ? 112 : 172) : 0, actFlex: V ? '0 0 380px' : 'none',
+      panelDir: V ? 'row' : 'column', panelGap: V ? 24 : 10, ovX: R.scroll ? 'hidden' : 'visible', ovY: R.scroll ? 'auto' : 'visible', rowFlex: R.scroll ? '0 0 ' + R.h + 'px' : '1 1 0', showLines: !(T && (!mark || s.more)), linesMin: T ? (low ? 112 : 172) : 0, actFlex: V ? '0 0 380px' : 'none',
       adminTap: () => { if (this._long) { this._long = false; return; } this.setState({ card: { t: 'pad', kind: 'pin', next: 'admin' }, padVal: '' }); },
       adminDown: () => this.hold(adminOpen), adminUp: () => clearTimeout(this._lp), adminCtx: (e) => { e.preventDefault(); clearTimeout(this._lp); if (!this._long) { this._long = true; adminOpen(); } },
       lines: s.order.map((l) => ({ qty: l.qty + '×', name: l.name, sum: String(l.price * l.qty), aria: 'Ubrat 1× ' + l.name, minus: () => this.minus(l.key) })),
@@ -601,9 +686,10 @@ class Component extends DCLogic {
       showSum: mark || always || (qr && !T), sumFlex: V ? '1' : 'none', sumLabel: mark ? 'Součet' : 'K zaplacení', sumFs: V ? 72 : always || T ? 44 : 56, sumPad: mark ? 0 : 14, sumBg: mark ? '#FFFFFF' : '#0B7A3E', sumFg: mark ? '#16202B' : '#FFFFFF',
       panelPad: always && !qr, actH: always ? 84 : T || low ? 76 : 112,
       secondLabel: mark ? 'Zpět' : qr ? 'Hotovost' : 'Upravit', secondOp: has ? 1 : 0.7, second: () => { if (mark) this.undo(); else this.setState({ mode: qr ? 'pay' : 'mark', given: '' }); },
-      mainLabel: mark ? 'Celkem' : qr ? 'Zaplaceno QR' : 'Zaplaceno', mainBg: blocked ? '#D5DCE3' : '#16202B', mainFg: blocked ? '#4C5865' : '#FFFFFF', main: () => { if (mark) { this._pt = Date.now(); this.goPay(); } else if (Date.now() - (this._pt || 0) > 500) this.paid(); },
+      mainLabel: mark ? 'Celkem' : qr ? 'Zaplaceno QR' : 'Zaplaceno', mainCls: blocked ? 'flat' : 'key', mainBg: blocked ? '#D5DCE3' : '#16202B', mainFg: blocked ? '#4C5865' : '#FFFFFF', main: () => { if (mark) { this._pt = Date.now(); this.goPay(); } else if (Date.now() - (this._pt || 0) > 500) this.paid(); },
       hadEmpty: s.had.length === 0, hadH: T ? 48 : 60,
-      had: s.had.map((z) => ({ sum: kc(this.sum(z.items)), items: z.items.map((l, k) => ({ label: (l.qty > 1 ? l.qty + '× ' : '') + l.name, color: col(l.g)[0], tap: () => this.setState({ card: { t: 'had', z: z.id, k } }) })) }))
+      // Upravená položka z hada zmizí, v evidenci zůstává s novou cenou.
+      had: s.had.filter((z) => z.items.some((l) => !l.upr)).map((z) => ({ sum: kc(this.sum(z.items)), items: z.items.map((l, k) => ({ upr: l.upr, label: (l.qty > 1 ? l.qty + '× ' : '') + l.name, color: col(l.g)[0], tap: () => this.setState({ card: { t: 'had', z: z.id, k } }) })).filter((x) => !x.upr) }))
     };
   }
 }

@@ -1,6 +1,6 @@
 # Designový koncept: záloha návrhu
 
-Kopie návrhu [Barová pokladna – designový koncept](https://claude.ai/artifact/N12yuRoK4h64jaRRagxx5f), stažená 22. 12. 2026 (verze `1797938323-e8ae`). Zadání, podle kterého vznikl, je v [docs/prehled/design.md](../prehled/design.md).
+Kopie návrhu [Barová pokladna – designový koncept](https://claude.ai/artifact/N12yuRoK4h64jaRRagxx5f), stažená 22. 12. 2026 (verze `1797952897-fe03`). Zadání, podle kterého vznikl, je v [docs/prehled/design.md](../prehled/design.md).
 
 - **Zdrojem je návrh na claude.ai, ne tahle složka.** Pozdější úpravy se sem samy nepropíšou; ukládají se znovu na Danovo slovo. Soubory tady ručně neupravovat.
 - **Je to návrh vzhledu, ne kód aplikace.** Co je v něm nakreslené, tím není domluvené: rozhodnutí jsou v [docs/rozpracovano.md](../rozpracovano.md).

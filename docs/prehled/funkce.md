@@ -131,6 +131,7 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 | Hotovost a QR se ve statistice evidují zvlášť | ✅ |
 | Česká QR platba (SPD) se vygeneruje i bez internetu; číslo účtu v nastavení akce | 💡 |
 | QR jde vyvolat i tlačítkem *Platba QR* na obrazovce placení | 🎨 |
+| V administraci číslo účtu nebo IBAN (s kontrolou), příjemce, variabilní symbol, zpráva a zkušební QR kód na 1 Kč; bez platného účtu QR nejde | 🎨 |
 | Zákazník QR nedokončí: tlačítko *Hotovost* vrátí na placení hotově | 🎨 (řeší dřívější ❓) |
 
 ## 8. Evidence, statistika, export
@@ -212,6 +213,7 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 2. Vlastní akční cena varianty; hromadné akční ceny; návrat na původní ceny (bod 3).
 3. Délka hada a oprava starší objednávky (bod 5).
 4. Průběžný export (bod 8).
-5. Jak se začne další akce (bod 11).
+5. Jak se začne další akce; opravy v hadovi po uzavření (bod 11).
 6. Technologie, až po domluvě podoby (bod 2).
 7. Prodáno N×: varianty dohromady, nebo zvlášť (bod 8).
+8. Export má být bez PINu, v návrhu je ale jen v administraci (bod 9).

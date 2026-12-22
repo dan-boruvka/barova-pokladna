@@ -10,8 +10,19 @@ Co se probírá, co se rozhodlo a co čeká na koho. Každý bod (nadpis `###`) 
 
 **Proč a čí čas šetří:** obsluha nesčítá z hlavy ve frontě a méně se splete při vracení; organizátor má po akci přehled prodeje místo odhadu a ví, kolik čeho nakoupit příště.
 
+## Kde to stojí (22. 12. 2026)
+
+Všechny body jsou 🔵, nic se nestaví. Podoba je rozpracovaná v návrhu a jeho chování odpovídá rozhodnutím níž, až na export pod PINem (bod *Kdo smí upravit sortiment*).
+
+| Na co se čeká | Body |
+|---|---|
+| **jen potvrzení, pak může být 🟡** | Vyprodáno · Položka zdarma · Kdo smí upravit sortiment (až na export) · Zrcadlový displej · Oblíbené položky · Platba · Pokladní hotovost · Obsluha · Další chování z návrhu |
+| **Danovo rozhodnutí** | Průběh akce (jak se sortiment dostane do tabletu) · Sortiment (akční ceny) · Had (délka, starší objednávky) · Evidence (průběžný export) · Konec akce (začátek další akce) · Počet prodaných kusů (varianty) |
+| **domluvenou podobu** | Technika (volba technologie) |
+
 ## K ověření
 
+- 📍 Zkušební QR kód na 1 Kč naskenovat ve skutečné bankovní aplikaci: sedí účet a příjemce (bod *Platba*)?
 - 📍 Zkouška PWA offline na skutečném **iPadu** i tabletu s **Androidem**: instalace na plochu, spuštění bez internetu, data přežijí zavření a restart (bod *Technika*).
 
 ---
@@ -44,32 +55,34 @@ Co se probírá, co se rozhodlo a co čeká na koho. Každý bod (nadpis `###`) 
 - Ze sortimentu jde **vytisknout ceník**.
 - **Akční ceny:** těsně před koncem akce se ceny přepnou, aby se doprodalo.
 - Nový sortiment vzniká **z loňského** (stejné názvy), aby šly roky porovnat.
-**Ovládání na dlaždici (rozhodl Dan 21. 12. 2026):** **krátký stisk** dlaždice položku jen namarkuje. **Dlouhý stisk** vyvolá kontextovou nabídku s volbami **Akční cena**, **Zrušit akční cenu**, **Přidat variantu**, **Položka zdarma**, **Vyprodáno**. Akční cena se tedy nastavuje **po položkách**.
+**Ovládání na dlaždici (rozhodl Dan 21. 12. 2026):** **krátký stisk** dlaždice položku jen namarkuje. **Dlouhý stisk** vyvolá kontextovou nabídku s volbami **Akční cena**, **Zrušit akční cenu**, **Přidat variantu**, **Oblíbená / Zrušit oblíbenou**, **Položka zdarma**, **Vyprodáno / Na skladě**. Akční cena se tedy nastavuje **po položkách**.
 **Varianta** *(nový pojem, návrh)*: odrůda položky, např. *Topinka celá / poloviční*.
 **Kontextová nabídka a PIN (rozhodl Dan 21. 12. 2026):**
 1. **První volba je „Přidat k objednávce“.** Kontextová nabídka má **časovou prodlevu**: když obsluha nic nevybere, položka se po chvíli sama přidá k objednávce. Omylem podržená dlaždice tedy funguje jako obyčejné namarkování.
-2. Editační volby (akční cena, varianta, položka zdarma) chtějí PIN. PIN se zadá u první editované položky, **další položky už PIN nechtějí**. **Zamyká až tlačítko Celkem** nebo 10 s nečinnosti (jednotné pravidlo, rozhodl Dan 21. 12. 2026; nahrazuje dřívější „zamkne se prvním namarkováním“). Scénáře viz bod *Položka zdarma*.
+2. Všechny ostatní volby chtějí PIN. PIN se zadá u první editované položky, **další položky už PIN nechtějí**. **Zamyká až tlačítko Celkem** nebo 10 s nečinnosti (jednotné pravidlo, rozhodl Dan 21. 12. 2026; nahrazuje dřívější „zamkne se prvním namarkováním“). Scénáře viz bod *Položka zdarma*.
 3. Kontextová nabídka **pracuje vždy jen s tou jednou položkou**, do celkové konfigurace (administrace) neleze.
 *Proč:* obsluha může před koncem akce rychle projít několik položek a dát jim akční cenu bez opakovaného PINu, a pokladna se zamkne s nejbližším Celkem.
 **Varianta na dlaždici (rozhodl Dan 21. 12. 2026):** dlaždice s variantami je **dělené tlačítko se šipkou na konci**. Ťuknutí na dlaždici namarkuje **výchozí variantu** (např. celá topinka), ťuknutí na šipku nabídne všechny (celá, poloviční).
 *Riziko (agent):* šipka je menší cíl; ve spěchu hrozí ťuknutí vedle a namarkování výchozí varianty místo poloviční. Oprava jde přes hada, velikost šipky ověřit na tabletu.
 **Varianta ve statistice (rozhodl Dan):** **zvlášť** (*Topinka celá 40, Topinka ½ 30*). *Návrh agenta:* v listu *Souhrn* k tomu mezisoučet za položku (*Topinka 70*), ať jde odhadnout nákup.
 **Otevřené:**
-- Délka prodlevy kontextové nabídky (doladí se na tabletu).
-- Má každá varianta vlastní cenu i vlastní akční cenu?
+- Délka prodlevy kontextové nabídky (návrh má 5 s, doladí se na tabletu).
+- Akční cena a varianty: v návrhu má každá varianta svou cenu, ale akční cena platí jen pro výchozí variantu. Stačí to?
 - Hromadné přepnutí všech na akční ceny naráz ještě potřeba je, nebo stačí po položkách?
 - Vrátit se po akci na původní ceny?
 
 ### 🔵 v diskusi — Obsluha: dlaždice, součet, kolik vrátit
 
 **Rozhodl Dan:** velmi **operativní, názorné a rychlé**. Položky jako barevné dlaždice podle skupiny (jídlo, alko, nealko…), obsluha jen ťuká; položky se načítají a sečtou. Na „klávesnici“ se naťuká, kolik zákazník zaplatil, a ukáže se, kolik vrátit. Zbytek obrazovky (mimo zrcadlový displej) patří obsluze na přehledná, velká a čitelná tlačítka. Tisk účtenky zatím ne.
-*Telefon (možná):* na vyžádání přeskupit položky podle četnosti, např. 5 nejčastějších vidět hned, další po rozbalení.
-**Otevřené:** jak se opraví špatně ťuknutá položka v rozpracované (ještě nezaplacené) objednávce: ťuknutí na ni v součtu, nebo tlačítko „zpět“?
+*Telefon (možná):* 5 položek vidět hned, další po rozbalení; pořadí viz bod *Oblíbené položky*.
+**K potvrzení (z návrhu):** oprava před zaplacením jde oběma cestami: ťuknutí na řádek objednávky ubere 1 kus, *Zpět* ubere naposledy přidaný.
 
 ### 🔵 v diskusi — Had posledních položek: oprava po zaplacení
 
 **Rozhodl Dan:** v řádku dole na obrazovce běží poslední namarkované položky s oddělovačem mezi zákazníky. Ťuknutí na položku nabídne *úprava ceny* nebo *zrušení*; po úpravě položka z hada zmizí. Pokladna ukáže, **kolik zákazníkovi vrátit**. Oprava opraví i evidenci prodeje, ať přehled sedí s kasou.
 *Scénář:* obsluha namarkuje 3 svařáky a 1 slivovici, zákazník zaplatí, pak se zjistí, že chtěl jen 2 svařáky. Obsluha ťukne v hadovi na jeden svařák → *zrušení* → pokladna ukáže, kolik vrátit (cena jednoho svařáku), prodej toho svařáku zmizí ze statistiky.
+**Úprava ceny (rozhodl Dan 22. 12. 2026):** položka zmizí z hada, ale prodej **zůstane v evidenci** s novou cenou (např. 50 → 30 Kč) a příznakem *upraveno*; pokladna ukáže rozdíl. Z evidence odebírá jen *Zrušit položku*.
+*Důsledek (agent):* upravenou položku už podruhé opravit nejde, protože v hadovi není.
 **Otevřené:** kolik položek nebo zákazníků had drží; jde opravit i starší objednávka, která už z hada vypadla?
 
 ### 🔵 v diskusi — Zrcadlový displej pro zákazníka
@@ -79,8 +92,11 @@ Co se probírá, co se rozhodlo a co čeká na koho. Každý bod (nadpis `###`) 
 ### 🔵 v diskusi — Platba: hotovost a QR
 
 **Rozhodl Dan:** platba kartou nebude. **Platba QR kódem** se nabídne ťuknutím na zákaznický displej: ukáže se QR kód s částkou. Zaplacení **potvrdí obsluha** (podívá se na displej zákazníkova telefonu); teprve pak se prodej zapíše jako QR. Hotovost a QR se ve statistice evidují zvlášť.
-*Návrh agenta:* česká QR platba (formát SPD: číslo účtu, částka, zpráva) se vygeneruje i bez internetu; číslo účtu se zadá v nastavení akce.
-**Otevřené:** co když zákazník QR platbu nedokončí: obsluha přepne na hotovost, nebo objednávku zruší?
+*Návrh agenta:* česká QR platba (formát SPD: číslo účtu, částka, zpráva) se vygeneruje i bez internetu.
+**K potvrzení (z návrhu):**
+- Nedokončená QR platba: tlačítko *Hotovost* vrátí na placení hotově.
+- QR jde vyvolat i tlačítkem *Platba QR* na obrazovce placení, nejen přes zrcadlový displej (na telefonu žádný není).
+- V administraci (pod PINem) se zadá číslo účtu nebo IBAN, jméno příjemce, variabilní symbol a zpráva. Pokladna zkontroluje číslo účtu a ukáže **zkušební QR kód na 1 Kč** k naskenování. Bez platného účtu QR platba nejde.
 
 ### 🔵 v diskusi — Evidence a statistika
 
@@ -91,10 +107,11 @@ Co se probírá, co se rozhodlo a co čeká na koho. Každý bod (nadpis `###`) 
 ### 🔵 v diskusi — Kdo smí upravit sortiment během akce
 
 *Otázka agenta (21. 12. 2026):* ve frontě se dá omylem ťuknout do editoru a změnit cenu nebo smazat položku. Smí sortiment upravit každý, kdo drží tablet, nebo je editor za zámkem (PIN, dlouhé podržení)?
-**Rozhodl Dan (21. 12. 2026):** úprava sortimentu je chráněná **PINem**. PIN se nastaví **před prvním záznamem** (prodejem) akce a pak už **nejde změnit až do uzavření akce**.
+**Rozhodl Dan (21. 12. 2026):** úprava sortimentu je chráněná **PINem**. PIN se nastaví **před prvním záznamem** (prodejem) akce a pak už **nejde změnit až do uzavření akce**; do té doby je v administraci **jen ke čtení** (22. 12. 2026).
 *Proč (výklad agenta):* PIN pevný po celou akci = nikdo ho během akce nepřenastaví a nezamkne ostatní.
 **Zapomenutý PIN (rozhodl Dan):** nouzová cesta **není**, PIN se musí předat. Při nastavení PINu pokladna obsluhu **upozorní, ať ho sdělí někomu, kdo zůstane do konce akce** (většinou někdo z další obsluhy).
-**Co PIN zamyká (rozhodl Dan):** editor sortimentu a přepnutí na akční ceny. **Bez PINu** (pro každého) zůstává oprava chybného markování v hadovi a export.
+**Co PIN zamyká (rozhodl Dan):** administraci, volby kontextové nabídky (kromě *Přidat k objednávce*), výběr / vklad do kasy a *Připsat k uzavřené akci*. **Bez PINu** (pro každého) zůstává oprava chybného markování v hadovi a export.
+**Otevřené:** export má být bez PINu, ale v návrhu je tlačítko *Exportovat* jen v administraci, tedy pod PINem. Kde má být?
 
 ### 🔵 v diskusi — Konec akce: co s daty po exportu
 
@@ -104,10 +121,16 @@ Co se probírá, co se rozhodlo a co čeká na koho. Každý bod (nadpis `###`) 
 1. Po potvrzení se smažou **jen objednávky a statistiky** (prodeje).
 2. Následuje dotaz **„Smazat i sortiment?“** Ano → vyčistí se i položky a **zůstanou jen skupiny** (Dan řekl „oddíly“, platí *skupina*), do kterých jde přidávat položky. Ne → sortiment zůstane pro další akci (navazuje na „nový sortiment vzniká z loňské“).
 3. Každá položka má v možnostech i **přidat varianty** (panák velký / malý, topinka celá / poloviční).
+**Po uzavření akce (rozhodl Dan 22. 12. 2026):** pokladna zůstane **plně funkční**, ale prodeje **se do akce už nepočítají**; je to jen „chytrá kalkulačka“ (sčítá a ukáže, kolik vrátit).
+*Důsledky (agent):* peníze z prodeje po uzavření jsou v kase, ale ne v *V kase má být*, takže kasa „přebývá“. Na obrazovce musí být vidět, že akce je uzavřená a nic se nezapisuje (vzhled doladit).
+**Návrat k akci (rozhodl Dan):** na obrazovce je **vidět, že je akce uzavřená** (indikátor). Ťuknutí na indikátor → PIN → volba **„Připsat k uzavřené akci“**. Nahrazuje *Znovu otevřít akci* z návrhu.
+**Připsání = znovuotevření (rozhodl Dan):** *Připsat k uzavřené akci* akci **znovu otevře**; po prvním připsání pokladna ohlásí, že **akce je znovu otevřená**, a další prodeje se zapisují, dokud ji někdo znovu neuzavře.
+*Návrh agenta:* dřívější export se tím označí jako **zastaralý**; pojistka u *Smazat loňská data* hlídá export pořízený **po posledním prodeji**, ne jakýkoli.
 **Pojistka proti ztrátě (rozhodl Dan):** před mazáním pokladna **vždy nabídne export loňských dat; bez exportu smazat nepůjde.** *(Kandidát na blokující kontrolu: ztráta prodejů.)*
 **Pojmy (rozhodl Dan 21. 12. 2026):** platí **administrace** (dříve *Editace akce*), **sortiment** (dříve *nabídka*), **skupina** (ne *oddíl*). Slovo *nabídka* zůstává jen pro kontextovou nabídku na dlaždici.
 **Otevřené:**
 - Jde uzavřenou akci ještě znovu exportovat? (Výklad agenta: ano, data zůstávají.)
+- Jdou po uzavření ještě opravovat starší prodeje v hadovi? (V návrhu ano a mění to evidenci uzavřené akce.)
 - Jak se začne další akce (nový PIN, název, datum)?
 
 ### 🔵 v diskusi — Pokladní hotovost: počáteční stav kasy
@@ -116,7 +139,7 @@ Co se probírá, co se rozhodlo a co čeká na koho. Každý bod (nadpis `###`) 
 **Rozhodl Dan (21. 12. 2026):** ano, pokladna zná **počáteční stav kasy**. *(Výklad agenta, k potvrzení: na konci ukáže, kolik má v kase být = počáteční stav + tržba v hotovosti, a obojí jde do exportu.)*
 **Výběr a vklad během akce (rozhodl Dan 21. 12. 2026):** **dlouhý stisk tlačítka, kterým se jde do administrace**, nabídne **Beru z kasy** / **Přidávám do kasy** (zadá se částka). Očekávaný stav kasy na konci s nimi počítá.
 Výběr i vklad **chtějí PIN** (rozhodl Dan).
-**Otevřené:** kdo a kdy zadává počáteční stav (při založení akce v administraci?).
+**K potvrzení (z návrhu):** počáteční stav se zadává v administraci a jde kdykoli přepsat. Výběr a vklad jdou zapsat i přímo v administraci.
 
 ### 🔵 v diskusi — Položka zdarma
 
@@ -125,8 +148,8 @@ Výběr i vklad **chtějí PIN** (rozhodl Dan).
 *Návrh agenta:* zdarma vydaný kus se eviduje jako prodej za 0 Kč s příznakem *zdarma*; ve statistice se počítá do kusů (kvůli nákupu), v souhrnu zvlášť sloupec *z toho zdarma*.
 **Zamykání PINem (rozhodl Dan 21. 12. 2026), scénáře:**
 1. Svařák → dlouhý stisk → *Položka zdarma* → PIN. K tomu topinka → *Položka zdarma* → **PIN už nechce** (odemčeno).
-2. Objednávka jen ze zdarma položek → **Celkem** → na displeji **blikne „Zamknuto“** (objednávka zdarma se uzavře, pokladna se zamkne).
-3. Nic nenamarkováno → **Celkem** → **blikne „Zamknuto“** (ruční zamknutí).
+2. Objednávka jen ze zdarma položek (0 Kč) → **Celkem** → výdej se rovnou zapíše **bez obrazovky placení** a **blikne „Zamknuto“** (potvrzeno 22. 12. 2026).
+3. Nic nenamarkováno → **Celkem** → **blikne „Zamknuto“** (ruční zamknutí, jediná cesta; zvláštní tlačítko *Zamknout* nebude, 22. 12. 2026).
 4. Namarkováno cokoli za peníze → **Celkem** ukončuje objednávku jako obvykle (a zamyká).
 Tlačítko se jmenuje **Celkem**.
 Pravidlo *Celkem zamyká* platí stejně pro akční ceny i varianty (rozhodl Dan).
@@ -147,8 +170,7 @@ Pravidlo *Celkem zamyká* platí stejně pro akční ceny i varianty (rozhodl Da
 - Oblíbené stojí **na začátku své skupiny** a nikdy se neschovají pod šipku, když se dlaždice nevejdou.
 - Když se oblíbenost změní během rozpracované objednávky, dlaždice se **přeskládají až po zaplacení** (blikne „Přeskládá se po zaplacení“), ať obsluze neuskočí pod prstem.
 - Administrace ukazuje, kolik oblíbených se na displej vejde; při přebytku varuje.
-- Na telefonu je vidět prvních pět oblíbených a dlaždice *Další položky*.
-**Telefon (rozhodl Dan 22. 12. 2026):** napřed oblíbené, zbytek do pěti podle četnosti (viz *Rozhodnutí k rozporům*, bod 4).
+**Telefon (rozhodl Dan 22. 12. 2026):** pět míst dostanou **napřed oblíbené**, zbylá se doplní **podle četnosti** prodeje; pak dlaždice *Další položky*. *Návrh agenta:* pořadí se přepočítá jen po zaplacení; při víc než pěti oblíbených rozhoduje pořadí v administraci.
 
 ### 🔵 v diskusi — Počet prodaných kusů v administraci
 
@@ -157,26 +179,12 @@ Pravidlo *Celkem zamyká* platí stejně pro akční ceny i varianty (rozhodl Da
 
 ### 🔵 v diskusi — Další chování, které přinesl návrh vzhledu
 
-*Agent vytáhl z návrhu (docs/design/Main.dc.html) 22. 12. 2026. Nic z toho není rozhodnuté; Dan potvrdí, nebo škrtne.*
+*Agent vytáhl z návrhu ([docs/design/](design/README.md)) 22. 12. 2026. Nic z toho není rozhodnuté; Dan potvrdí, nebo škrtne. Co patří k jinému bodu, je zapsané tam jako „K potvrzení (z návrhu)“.*
 1. **Přetékání dlaždic:** co se nevejde, schová se na konec skupiny pod úzkou dlaždici se šipkou *+N*; rozvinutá skupina zůstane otevřená do zaplacení.
 2. **Počet kusů na dlaždici:** dlaždice ukazuje, kolikrát je v rozpracované objednávce (*2×*).
-3. **Oprava před zaplacením:** obojí, ťuknutí na řádek objednávky ubere 1 kus a tlačítko *Zpět* ubere naposledy přidaný. (Řeší otevřenou otázku v bodu *Obsluha*.)
-4. **Placení hotově:** rychlá tlačítka 100 / 200 / 500 / 1000 / 2000 a *Přesně*; když zákazník dal méně, ukáže se *Chybí* a *Zaplaceno* nejde. Po zaplacení zůstane *Poslední zákazník: vrátit X Kč*.
-5. **QR:** kromě ťuknutí na zrcadlový displej i tlačítko *Platba QR* na obrazovce placení; z QR jde tlačítkem *Hotovost* zpět. (Odpověď na „zákazník QR nedokončí“.)
-6. **Oprava v hadovi:** po zvýšení ceny ukáže *Doplatit*. Vratka u QR objednávky se bere **z kasy** (zapíše se jako výběr).
-7. **Odemčeno:** nad dlaždicemi lišta *Odemčeno, zamkne se za X s* a tlačítko **Zamknout**. Odpočet se obnoví po každé akci (i po namarkování), během otevřené karty stojí. Prodleva kontextové nabídky je 5 s.
-8. **Administrace jde otevřít jen při prázdné objednávce** (tlačítko je jinak skryté); totéž platí pro *Beru z kasy / Přidávám do kasy*.
-9. **V administraci:** název akce, PIN, počáteční stav kasy, zapnutí zrcadlového displeje, pořadí položek šipkami, mazání položky s *Vrátit zpět*, *Vyprodáno / Na skladě* i tady.
-10. **Uzavření akce jde vrátit** (*Znovu otevřít akci*).
-**Rozpory s domluveným** (podrobně v odpovědi Danovi 22. 12.): PIN jde v administraci měnit kdykoli; Celkem u prázdné objednávky nic neudělá; objednávka jen zdarma vede na placení 0 Kč; telefon řadí podle oblíbených, ne četnosti; *Upravit cenu* v hadovi nový prodej nezapíše.
-**Rozhodnutí k rozporům (Dan 22. 12. 2026):**
-1. **PIN v administraci:** po prvním prodeji je pole **jen ke čtení** (např. „PIN nastaven, změna po uzavření akce“). Návrh se v tom upraví, platí domluva.
-2. **Zamknutí:** jen **Celkem u prázdné objednávky** (blikne „Zamknuto“); tlačítko *Zamknout* z návrhu se nepoužije. *Důsledek:* Celkem nesmí být u prázdné objednávky neaktivní, když je pokladna odemčená. Lišta s odpočtem „Odemčeno, zamkne se za X s“ zůstává jako návrh (🎨).
-3. **Objednávka za 0 Kč (jen zdarma):** *Celkem* rovnou zapíše výdej zdarma, uzavře objednávku a blikne „Zamknuto“, **bez obrazovky placení**.
-4. **Telefon:** prvních pět míst dostanou **napřed oblíbené**, zbylá místa do pěti se doplní **podle četnosti** prodeje. *Návrh agenta:* pořadí podle četnosti se přepočítá jen po zaplacení (jako u oblíbených), ať dlaždice neuskočí pod prstem; při víc než pěti oblíbených rozhoduje pořadí v administraci.
-5. **Upravit cenu v hadovi:** prodej **zůstane** v evidenci, změní se mu cena (např. 50 → 30 Kč) a dostane příznak *upraveno*; pokladna ukáže rozdíl k vrácení / doplacení. Odebrání z evidence (jak to dělá návrh) neplatí; odebírá jen *Zrušit položku*.
-6. **Po uzavření akce (rozhodl Dan):** pokladna zůstane **plně funkční**, ale prodeje **se do akce už nepočítají**; je to jen „chytrá kalkulačka“ (sčítá a ukáže, kolik vrátit).
-*Důsledky (agent):* peníze z prodeje po uzavření jsou v kase, ale ne v *V kase má být*, takže kasa „přebývá“. Na obrazovce musí být vidět, že akce je uzavřená a nic se nezapisuje (vzhled doladit).
-**Návrat k akci (rozhodl Dan):** na obrazovce je **vidět, že je akce uzavřená** (indikátor). Ťuknutí na indikátor → PIN → volba **„Připsat k uzavřené akci“**. Nahrazuje *Znovu otevřít akci* z návrhu.
-**Připsání = znovuotevření (rozhodl Dan):** *Připsat k uzavřené akci* akci **znovu otevře**; po prvním připsání pokladna ohlásí, že **akce je znovu otevřená**, a další prodeje se zapisují, dokud ji někdo znovu neuzavře.
-*Návrh agenta:* dřívější export se tím označí jako **zastaralý**; pojistka u *Smazat loňská data* hlídá export pořízený **po posledním prodeji**, ne jakýkoli.
+3. **Placení hotově:** rychlá tlačítka 100 / 200 / 500 / 1000 / 2000 a *Přesně*; když zákazník dal méně, ukáže se *Chybí* a *Zaplaceno* nejde. Po zaplacení zůstane *Poslední zákazník: vrátit X Kč*.
+4. **Oprava v hadovi:** po zvýšení ceny ukáže *Doplatit*. Vratka u QR objednávky se bere **z kasy** (zapíše se jako výběr).
+5. **Odemčeno:** nad dlaždicemi je lišta *Odemčeno, zamkne se za X s*. Odpočet se obnoví po každé akci (i po namarkování), během otevřené karty stojí.
+6. **Administrace jde otevřít jen při prázdné objednávce** (tlačítko je jinak skryté); totéž platí pro *Beru z kasy / Přidávám do kasy*.
+7. **V administraci:** název akce, zapnutí zrcadlového displeje, pořadí položek šipkami, mazání položky s *Vrátit zpět*, *Vyprodáno / Na skladě* i tady.
+8. **Telefon, *Další položky*:** celý sortiment jako posuvný seznam přes většinu obrazovky; zpět tlačítkem *Jen nejčastější*.
