@@ -14,14 +14,15 @@ Co se probírá, co se rozhodlo a co čeká na koho. Každý bod (nadpis `###`) 
 
 **Dan dal pokyn stavět** („může být veřejný, commit, push a můžeš začít stavět“), první verze je postavená a všechny body jsou 🟠 ke kontrole. Co bylo v bodech ještě *Otevřené*, má na začátku bodu řádek *Zvolil agent*; otázky zůstaly níž v bodě, ať je vidět, z čeho se vybíralo.
 
-Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář bude veřejný (rozhodl Dan 22. 12. 2026). *Proč ne dva:* dokumentace se nerozejde s kódem a Dan se stará o jednu věc. *Cena:* zápisy z diskuzí i historie změn jsou veřejné.
+Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejný (rozhodl Dan 22. 12. 2026). Běží na https://dan-boruvka.github.io/barova-pokladna/, zveřejněno 22. 12. 2026. *Proč ne dva:* dokumentace se nerozejde s kódem a Dan se stará o jednu věc. *Cena:* zápisy z diskuzí i historie změn jsou veřejné.
 
-**Ověřeno (agent):** 33 testů výpočtů a souborů; v prohlížeči průchod od prázdného tabletu po smazání loňských dat, prodej bez internetu, aktualizace až po uzavření akce, import na druhém zařízení. **Neověřeno:** skutečný iPad a Android (*K ověření* níž).
+**Ověřeno (agent):** 33 testů výpočtů a souborů; v prohlížeči průchod od prázdného tabletu po smazání loňských dat, prodej bez internetu, aktualizace až po uzavření akce, import na druhém zařízení. **Na tabletu:** instalace a provoz bez internetu prošly (*K ověření* níž), ostatní body zkouší Dan postupně.
 
 ## K ověření
 
 - 📍 Zkušební QR kód na 1 Kč naskenovat ve skutečné bankovní aplikaci: sedí účet a příjemce (bod *Platba*)?
 - 📍 Zkouška PWA offline na skutečném **iPadu** i tabletu s **Androidem**: instalace na plochu, spuštění bez internetu, data přežijí zavření a restart (bod *Technika*).
+  - **Prošlo 22. 12. 2026** na Danově tabletu: instalace, spuštění bez internetu, prodej zůstal v hadovi. Typ tabletu zatím není zapsaný; zkoušku na tom druhém typu je potřeba ještě udělat.
 
 ---
 
