@@ -12,13 +12,11 @@ Co se probírá, co se rozhodlo a co čeká na koho. Každý bod (nadpis `###`) 
 
 ## Kde to stojí (22. 12. 2026)
 
-Všechny body jsou 🔵, nic se nestaví. Podoba je rozpracovaná v návrhu a jeho chování odpovídá rozhodnutím níž. Chybí v něm zatím *Import sortimentu*.
+**Dan dal pokyn stavět** („může být veřejný, commit, push a můžeš začít stavět“), první verze je postavená a všechny body jsou 🟠 ke kontrole. Co bylo v bodech ještě *Otevřené*, má na začátku bodu řádek *Zvolil agent*; otázky zůstaly níž v bodě, ať je vidět, z čeho se vybíralo.
 
-| Na co se čeká | Body |
-|---|---|
-| **jen potvrzení, pak může být 🟡** | Vyprodáno · Položka zdarma · Kdo smí upravit sortiment · Zrcadlový displej · Oblíbené položky · Platba · Pokladní hotovost · Obsluha · Další chování z návrhu |
-| **Danovo rozhodnutí** | Import sortimentu · Sortiment (akční ceny) · Had (délka, starší objednávky) · Evidence (průběžný export) · Konec akce (začátek další akce) · Počet prodaných kusů (varianty) |
-| **Danův souhlas s návrhem** | Technika (volba technologie, kde poběží) |
+Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář bude veřejný (rozhodl Dan 22. 12. 2026). *Proč ne dva:* dokumentace se nerozejde s kódem a Dan se stará o jednu věc. *Cena:* zápisy z diskuzí i historie změn jsou veřejné.
+
+**Ověřeno (agent):** 33 testů výpočtů a souborů; v prohlížeči průchod od prázdného tabletu po smazání loňských dat, prodej bez internetu, aktualizace až po uzavření akce, import na druhém zařízení. **Neověřeno:** skutečný iPad a Android (*K ověření* níž).
 
 ## K ověření
 
@@ -27,7 +25,9 @@ Všechny body jsou 🔵, nic se nestaví. Podoba je rozpracovaná v návrhu a je
 
 ---
 
-### 🔵 v diskusi — Průběh akce: od sortimentu po export
+### 🟠 ke kontrole — Průběh akce: od sortimentu po export
+
+**Hotovo, když:** Barman na prázdném tabletu načte sortiment, nastaví PIN, prodá svařák a v administraci udělá export; soubor má v tabletu.
 
 **Rozhodl Dan:**
 1. Dan u projektu rozjede akci a dodá položky s cenami; sortiment se připraví předem.
@@ -37,7 +37,9 @@ Všechny body jsou 🔵, nic se nestaví. Podoba je rozpracovaná v návrhu a je
 
 **Jak se sortiment dostane do tabletu (Dan 22. 12. 2026):** barman ho načte ze souboru, viz bod *Import sortimentu*, nebo ho naťuká v administraci.
 
-### 🔵 v diskusi — Technika: PWA, offline, iPad i Android
+### 🟠 ke kontrole — Technika: PWA, offline, iPad i Android
+
+**Hotovo, když:** Barman otevře adresu na iPadu v Safari → vidí jen návod k instalaci. Spustí pokladnu z plochy, uvidí „Připraveno, funguje bez internetu“, vypne wifi, zavře ji a znovu otevře → běží a prodeje v ní jsou. Během otevřené akce se nová verze nespustí, ani když se pokladna zavře a znovu otevře.
 
 **Rozhodl Dan:** musí fungovat **offline**; běží na **tabletu, iPad i Android**; jde „nainstalovat“ jako **PWA** (celá obrazovka bez lišty prohlížeče, ušetří proužek obrazovky); podporuje **otočení** na výšku i na šířku. Telefon možná později.
 *Návrh agenta:*
@@ -51,12 +53,16 @@ Všechny body jsou 🔵, nic se nestaví. Podoba je rozpracovaná v návrhu a je
 - **Po instalaci ji jednou otevřít ještě s internetem**, ať se stáhne celá. → Aplikace ukáže „Připraveno, funguje bez internetu“.
 - **Nová verze nesmí přijít uprostřed akce.** → Aktualizace se nabídne, jen když neběží otevřená akce.
 - **Ztracený nebo rozbitý tablet = ztracené prodeje.** Offline tomu zabrání jen průběžný export.
-- **GitHub Pages:** repozitář je soukromý; na bezplatném plánu Pages fungují jen z veřejného. Stránka je vždy veřejná. *Návrh:* aplikace v samostatném veřejném repozitáři, dokumentace zůstane v soukromém.
+- **GitHub Pages:** repozitář je soukromý; na bezplatném plánu Pages fungují jen z veřejného. Stránka je vždy veřejná. *Rozhodl Dan (22. 12. 2026):* jeden veřejný repozitář pro kód i dokumentaci.
 *Návrh technologie (agent):* **Preact + TypeScript, sestavení přes Vite**, data v IndexedDB, Excel čte i píše knihovna přibalená v aplikaci, zveřejnění obstará GitHub Actions po pushi. Výpočty (součty, kasa, vratky, zamykání) odděleně od obrazovek a s automatickými testy.
 *Proč ne čisté HTML a JavaScript:* jedna změna se musí projevit na dlaždici, v součtu, v hadovi, na zrcadlovém displeji i v kase; ručně hlídané překreslování je zdroj tichých chyb. *Cena:* mezi kódem a stránkou je krok sestavení navíc.
-**Otevřené:** Danův souhlas s technologií a s veřejným repozitářem pro aplikaci.
+**Rozhodl Dan (22. 12. 2026):** technologie podle návrhu, repozitář veřejný.
+**Aktualizace (agent):** prohlížeč by novou verzi sám spustil při dalším otevření, tedy i uprostřed akce. Pokladna si proto drží staženou verzi sama a novou stáhne až na ťuknutí v administraci.
 
-### 🔵 v diskusi — Sortiment: skupiny, položky, ceny
+### 🟠 ke kontrole — Sortiment: skupiny, položky, ceny
+
+**Hotovo, když:** Obsluha podrží topinku, dá *Akční cena*, PIN, 25 → další topinka stojí 25 Kč a v exportu je označená jako akční. Ťuknutí na šipku u topinky nabídne celou a poloviční.
+**Zvolil agent, ať se dá stavět (Dan opraví):** Prodleva kontextové nabídky je 5 s. Akční cena platí u položky s variantami jen pro výchozí variantu. Hromadné přepnutí na akční ceny se nestaví. Akční ceny a vyprodáno se samy zruší při začátku další akce.
 
 **Rozhodl Dan:**
 - **Editor skupin a položek.** Položka dostane skupinu a cenu. Skupina má barvu, kterou jde vybrat (kvůli barvoslepým). Ikony ne, zabíraly by místo.
@@ -80,7 +86,9 @@ Všechny body jsou 🔵, nic se nestaví. Podoba je rozpracovaná v návrhu a je
 - Hromadné přepnutí všech na akční ceny naráz ještě potřeba je, nebo stačí po položkách?
 - Vrátit se po akci na původní ceny?
 
-### 🔵 v diskusi — Import sortimentu
+### 🟠 ke kontrole — Import sortimentu
+
+**Hotovo, když:** Export z jednoho tabletu se načte na druhém → stejné skupiny, barvy, položky, varianty, ceny a hvězdičky; prodeje, PIN ani účet se nepřenesou. Soubor s písmeny místo ceny se odmítne celý a pokladna řekne, na kterém řádku je chyba. Po prvním prodeji import nejde.
 
 **Rozhodl Dan (22. 12. 2026):** kromě exportu je i **import**. Příští rok si jiný barman na jiném tabletu načte loňský sortiment ze souboru, ať ho nemusí znovu ťukat.
 *Návrh agenta:*
@@ -90,13 +98,18 @@ Všechny body jsou 🔵, nic se nestaví. Podoba je rozpracovaná v návrhu a je
 - Poškozený soubor pokladna odmítne celý a řekne proč; nenačte půlku.
 **Otevřené:** kde se loňský soubor uchová a kdo ho dá novému barmanovi?
 
-### 🔵 v diskusi — Obsluha: dlaždice, součet, kolik vrátit
+### 🟠 ke kontrole — Obsluha: dlaždice, součet, kolik vrátit
+
+**Hotovo, když:** Obsluha namarkuje 2 svařáky a topinku → součet 140 Kč; *Celkem*, ťukne 200 → *Vrátit 60 Kč*.
 
 **Rozhodl Dan:** velmi **operativní, názorné a rychlé**. Položky jako barevné dlaždice podle skupiny (jídlo, alko, nealko…), obsluha jen ťuká; položky se načítají a sečtou. Na „klávesnici“ se naťuká, kolik zákazník zaplatil, a ukáže se, kolik vrátit. Zbytek obrazovky (mimo zrcadlový displej) patří obsluze na přehledná, velká a čitelná tlačítka. Tisk účtenky zatím ne.
 *Telefon (možná):* 5 položek vidět hned, další po rozbalení; pořadí viz bod *Oblíbené položky*.
 **K potvrzení (z návrhu):** oprava před zaplacením jde oběma cestami: ťuknutí na řádek objednávky ubere 1 kus, *Zpět* ubere naposledy přidaný.
 
-### 🔵 v diskusi — Had posledních položek: oprava po zaplacení
+### 🟠 ke kontrole — Had posledních položek: oprava po zaplacení
+
+**Hotovo, když:** Zaplacené 3 svařáky, v hadovi *Zrušit položku* → *Vrátit 50 Kč*, ve statistice jsou 2. *Upravit cenu* na 30 → *Vrátit 20 Kč*, prodej zůstane s cenou 30 a příznakem, z hada zmizí.
+**Zvolil agent, ať se dá stavět (Dan opraví):** Had drží posledních 20 zákazníků, starší objednávka se opravit nedá.
 
 **Rozhodl Dan:** v řádku dole na obrazovce běží poslední namarkované položky s oddělovačem mezi zákazníky. Ťuknutí na položku nabídne *úprava ceny* nebo *zrušení*; po úpravě položka z hada zmizí. Pokladna ukáže, **kolik zákazníkovi vrátit**. Oprava opraví i evidenci prodeje, ať přehled sedí s kasou.
 *Scénář:* obsluha namarkuje 3 svařáky a 1 slivovici, zákazník zaplatí, pak se zjistí, že chtěl jen 2 svařáky. Obsluha ťukne v hadovi na jeden svařák → *zrušení* → pokladna ukáže, kolik vrátit (cena jednoho svařáku), prodej toho svařáku zmizí ze statistiky.
@@ -104,11 +117,15 @@ Všechny body jsou 🔵, nic se nestaví. Podoba je rozpracovaná v návrhu a je
 *Důsledek (agent):* upravenou položku už podruhé opravit nejde, protože v hadovi není.
 **Otevřené:** kolik položek nebo zákazníků had drží; jde opravit i starší objednávka, která už z hada vypadla?
 
-### 🔵 v diskusi — Zrcadlový displej pro zákazníka
+### 🟠 ke kontrole — Zrcadlový displej pro zákazníka
+
+**Hotovo, když:** Obsluha ťukne na svařák → zákazník čte vzhůru nohama otočené *Svařák 50 Kč*; po *Celkem* pruh zezelená a ukáže celou částku. Na telefonu pruh není.
 
 **Rozhodl Dan:** zapíná se volbou, **jen na tabletu**. Malý pruh obrazovky otočený o 180° k zákazníkovi přes pult. Po ťuknutí na položku ukáže její cenu (šedě); po stisku součtu (*Celkem*) celková částka **zezelená**, i pro obsluhu: jasná indikace částky k zaplacení. Podoba se doladí.
 
-### 🔵 v diskusi — Platba: hotovost a QR
+### 🟠 ke kontrole — Platba: hotovost a QR
+
+**Hotovo, když:** Po *Celkem* ťuknutí na zákaznický displej ukáže QR; bankovní aplikace z něj přečte správný účet i částku. Prodej se zapíše jako QR až po *Zaplaceno QR*. Bez platného účtu QR nejde.
 
 **Rozhodl Dan:** platba kartou nebude. **Platba QR kódem** se nabídne ťuknutím na zákaznický displej: ukáže se QR kód s částkou. Zaplacení **potvrdí obsluha** (podívá se na displej zákazníkova telefonu); teprve pak se prodej zapíše jako QR. Hotovost a QR se ve statistice evidují zvlášť.
 *Návrh agenta:* česká QR platba (formát SPD: číslo účtu, částka, zpráva) se vygeneruje i bez internetu.
@@ -117,13 +134,18 @@ Všechny body jsou 🔵, nic se nestaví. Podoba je rozpracovaná v návrhu a je
 - QR jde vyvolat i tlačítkem *Platba QR* na obrazovce placení, nejen přes zrcadlový displej (na telefonu žádný není).
 - V administraci (pod PINem) se zadá číslo účtu nebo IBAN, jméno příjemce, variabilní symbol a zpráva. Pokladna zkontroluje číslo účtu a ukáže **zkušební QR kód na 1 Kč** k naskenování. Bez platného účtu QR platba nejde.
 
-### 🔵 v diskusi — Evidence a statistika
+### 🟠 ke kontrole — Evidence a statistika
+
+**Hotovo, když:** Po prodeji 2 svařáků hotově a 1 čaje QR je v exportu na listu *Prodeje* tři řádky a *Souhrn* sedí na korunu s administrací.
+**Zvolil agent, ať se dá stavět (Dan opraví):** Export jde udělat kdykoli, i během akce. Zrušené prodeje jsou na zvláštním listu, do součtů se nepočítají.
 
 **Rozhodl Dan:** evidence **po položkách**, ne po nákupech. **Každý záznam = položka + cena, za kterou se prodala + způsob platby.** Z toho jde spočítat kusy i tržbu, i když se ceny během akce mění (akční ceny, opravy). Statistika po akci **podle skupin i položek**; **export do tabulky Excel**, ať jde porovnat s dalším rokem. Formát srozumitelný člověku i AI (další zpracování, třeba grafy přes AI).
 *Návrh agenta:* list *Prodeje* s plochou tabulkou, řádek = jeden prodej (čas, skupina, položka, cena, platba, zrušeno/upraveno), bez sloučených buněk; list *Souhrn* podle skupin a položek (kusy, tržba, z toho hotovost / QR, z toho za akční cenu).
 **Otevřené:** jde export udělat i průběžně (pojistka proti ztrátě dat), nebo jen na konci?
 
-### 🔵 v diskusi — Kdo smí upravit sortiment během akce
+### 🟠 ke kontrole — Kdo smí upravit sortiment během akce
+
+**Hotovo, když:** Bez PINu nejde otevřít administrace ani použít volby kontextové nabídky kromě *Přidat k objednávce*. Po prvním prodeji je PIN jen ke čtení, po uzavření akce jde změnit.
 
 *Otázka agenta (21. 12. 2026):* ve frontě se dá omylem ťuknout do editoru a změnit cenu nebo smazat položku. Smí sortiment upravit každý, kdo drží tablet, nebo je editor za zámkem (PIN, dlouhé podržení)?
 **Rozhodl Dan (21. 12. 2026):** úprava sortimentu je chráněná **PINem**. PIN se nastaví **před prvním záznamem** (prodejem) akce a pak už **nejde změnit až do uzavření akce**; do té doby je v administraci **jen ke čtení** (22. 12. 2026).
@@ -132,7 +154,10 @@ Všechny body jsou 🔵, nic se nestaví. Podoba je rozpracovaná v návrhu a je
 **Co PIN zamyká (rozhodl Dan):** administraci, volby kontextové nabídky (kromě *Přidat k objednávce*), výběr / vklad do kasy a *Připsat k uzavřené akci*. **Bez PINu** (pro každého) zůstává oprava chybného markování v hadovi.
 **Export (rozhodl Dan 22. 12. 2026):** jen v administraci, tedy **pod PINem**. Nahrazuje dřívější „export bez PINu“.
 
-### 🔵 v diskusi — Konec akce: co s daty po exportu
+### 🟠 ke kontrole — Konec akce: co s daty po exportu
+
+**Hotovo, když:** Uzavřená akce: prodej se spočítá, ale nezapíše. Indikátor → PIN → *Připsat* → po dalším prodeji „Akce je znovu otevřená“. Smazat loňská data bez aktuálního exportu nejde, ani když po exportu přibyl prodej.
+**Zvolil agent, ať se dá stavět (Dan opraví):** Uzavřená akce jde exportovat znovu. Opravy v hadovi po uzavření nejdou (napřed *Připsat*), ať se hotová evidence nemění bez PINu. Další akce začíná tlačítkem *Začít novou akci* u uzavřené akce: sortiment zůstane, zadá se nový název, PIN a stav kasy, stará akce se přesune do *Loňských dat*. *Smazat i sortiment?* se nabídne jen dokud nová akce nemá prodej. Po exportu se pokladna zeptá, jestli soubor v tabletu opravdu je; teprve potom platí jako pořízený.
 
 *Otázka agenta:* po exportu data zůstanou, smažou se, nebo se akce archivuje? Kdy a jak se na stejném tabletu začne další akce?
 **Rozhodl Dan (21. 12. 2026):** **uzavření akce** je samostatný krok (export ho sám neprovede). Dělá se z **administrace** (tam, kde se přidávají položky), chráněného PINem.
@@ -152,7 +177,9 @@ Všechny body jsou 🔵, nic se nestaví. Podoba je rozpracovaná v návrhu a je
 - Jdou po uzavření ještě opravovat starší prodeje v hadovi? (V návrhu ano a mění to evidenci uzavřené akce.)
 - Jak se začne další akce (nový PIN, název, datum)?
 
-### 🔵 v diskusi — Pokladní hotovost: počáteční stav kasy
+### 🟠 ke kontrole — Pokladní hotovost: počáteční stav kasy
+
+**Hotovo, když:** Počátek 2 000, prodej 140 hotově, *Beru z kasy* 500 → *V kase má být 1 640 Kč*.
 
 *Otázka agenta:* zadává se na začátku, kolik je v kase drobných, aby šlo na konci porovnat hotovostní tržbu se skutečným obsahem kasy?
 **Rozhodl Dan (21. 12. 2026):** ano, pokladna zná **počáteční stav kasy**. *(Výklad agenta, k potvrzení: na konci ukáže, kolik má v kase být = počáteční stav + tržba v hotovosti, a obojí jde do exportu.)*
@@ -160,7 +187,9 @@ Všechny body jsou 🔵, nic se nestaví. Podoba je rozpracovaná v návrhu a je
 Výběr i vklad **chtějí PIN** (rozhodl Dan).
 **K potvrzení (z návrhu):** počáteční stav se zadává v administraci a jde kdykoli přepsat. Výběr a vklad jdou zapsat i přímo v administraci.
 
-### 🔵 v diskusi — Položka zdarma
+### 🟠 ke kontrole — Položka zdarma
+
+**Hotovo, když:** Projdou čtyři scénáře zamykání níž; svařák zdarma je v exportu jako kus za 0 Kč.
 
 *Otázka agenta:* jak zapsat svařák pro pomocníka nebo ochutnávku: položka za 0 Kč (počítá se do kusů), nebo se neeviduje vůbec?
 **Rozhodl Dan (21. 12. 2026):** v kontextové nabídce (dlouhý stisk dlaždice) je volba **Položka zdarma**, chce **PIN**. Odemčení platí pro rozpracovanou objednávku; **po stisku Součet (*Celkem*) se znovu zamkne**.
@@ -177,13 +206,17 @@ Pravidlo *Celkem zamyká* platí stejně pro akční ceny i varianty (rozhodl Da
 *Důsledek (agent):* kdo dá svařák zdarma a pak 10 s hledá topinku, zadá PIN znovu.
 **Administrace a zamykání (rozhodl Dan):** v (velké) administraci se nad věcmi přemýšlí, proto **žádný časový limit**; zamkne se až potvrzením **Uložit**.
 
-### 🔵 v diskusi — Vyprodáno
+### 🟠 ke kontrole — Vyprodáno
+
+**Hotovo, když:** Obsluha dá klobásu *Vyprodáno* → dlaždice zašedne a ťuknutí nic nenamarkuje; *Na skladě* to vrátí.
 
 *Otázka agenta:* když dojde zboží, jde dlaždici dočasně zašednout nebo skrýt, aby se omylem neprodávala?
 **Rozhodl Dan (21. 12. 2026):** volba **Vyprodáno** v kontextové nabídce (tedy pod PINem). *Návrh agenta:* dlaždice zašedne a ťuknutí na ni nic nenamarkuje.
 **Zrušení a export (rozhodl Dan):** volba je **přepínač Vyprodáno / Na skladě** v kontextové nabídce. **Do exportu se vyprodání nezapisuje.**
 
-### 🔵 v diskusi — Oblíbené položky (hvězdička)
+### 🟠 ke kontrole — Oblíbené položky (hvězdička)
+
+**Hotovo, když:** Hvězdička u grogu během rozpracované objednávky → dlaždice se přeskládají až po zaplacení. Na telefonu jsou oblíbené mezi prvními pěti.
 
 *Přišlo z návrhu vzhledu (22. 12. 2026), Dan chce zapsat.* Položka může být **oblíbená**: označí se hvězdičkou v administraci nebo volbou *Oblíbená / Zrušit oblíbenou* v kontextové nabídce (pod PINem).
 - Oblíbené stojí **na začátku své skupiny** a nikdy se neschovají pod šipku, když se dlaždice nevejdou.
@@ -191,12 +224,17 @@ Pravidlo *Celkem zamyká* platí stejně pro akční ceny i varianty (rozhodl Da
 - Administrace ukazuje, kolik oblíbených se na displej vejde; při přebytku varuje.
 **Telefon (rozhodl Dan 22. 12. 2026):** pět míst dostanou **napřed oblíbené**, zbylá se doplní **podle četnosti** prodeje; pak dlaždice *Další položky*. *Návrh agenta:* pořadí se přepočítá jen po zaplacení; při víc než pěti oblíbených rozhoduje pořadí v administraci.
 
-### 🔵 v diskusi — Počet prodaných kusů v administraci
+### 🟠 ke kontrole — Počet prodaných kusů v administraci
+
+**Hotovo, když:** Po prodeji 2 topinek, z toho jedné poloviční, je u topinky *Prodáno 2×*; po zrušení jedné *1×*.
+**Zvolil agent, ať se dá stavět (Dan opraví):** U položky je součet všech variant, po variantách je to v exportu. Zrušené kusy se odečítají.
 
 *Přišlo z návrhu vzhledu (22. 12. 2026), Dan chce zapsat.* U každé položky v administraci je **„Prodáno N×“** (z prodejů aktuální akce). Souhrn v administraci ukazuje i tržbu celkem, z toho hotově / QR, vydáno zdarma (ks), výběry a vklady, **V kase má být** a tři nejprodávanější.
 **Otevřené:** počítají se varianty u položky dohromady, nebo zvlášť (ve statistice jsou zvlášť)? Odečtou se zrušené kusy z hada (návrh je odečítá)?
 
-### 🔵 v diskusi — Další chování, které přinesl návrh vzhledu
+### 🟠 ke kontrole — Další chování, které přinesl návrh vzhledu
+
+**Hotovo, když:** Chování 1–8 funguje na běžící aplikaci tak, jak je popsané.
 
 *Agent vytáhl z návrhu ([docs/design/](design/README.md)) 22. 12. 2026. Nic z toho není rozhodnuté; Dan potvrdí, nebo škrtne. Co patří k jinému bodu, je zapsané tam jako „K potvrzení (z návrhu)“.*
 1. **Přetékání dlaždic:** co se nevejde, schová se na konec skupiny pod úzkou dlaždici se šipkou *+N*; rozvinutá skupina zůstane otevřená do zaplacení.

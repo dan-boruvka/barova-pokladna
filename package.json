@@ -1,0 +1,30 @@
+{
+  "name": "barova-pokladna",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Barová pokladna: offline pokladna pro bar na akcích (PWA)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "test": "vitest run",
+    "typy": "tsc --noEmit",
+    "build": "tsc --noEmit && vitest run && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/barlow-semi-condensed": "^5.3.1",
+    "fflate": "^0.8.4",
+    "preact": "^11.3.0",
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "@types/node": "^26.6.12",
+    "fake-indexeddb": "^6.2.9",
+    "jsdom": "^31.3.0",
+    "jsqr": "^1.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}

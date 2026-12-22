@@ -1,6 +1,6 @@
 # Barová pokladna: přehled vlastností (funkční část)
 
-Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](../design/README.md)). Výtah z [docs/rozpracovano.md](../rozpracovano.md), nic nového se tu nerozhoduje. Všechny body jsou zatím 🔵 v diskusi, nic se nestaví. Vzhled a podoba obrazovek jsou zvlášť v [design.md](design.md).
+Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](../design/README.md)). Výtah z [docs/rozpracovano.md](../rozpracovano.md), nic nového se tu nerozhoduje. První verze je postavená, všechny body jsou 🟠 ke kontrole; co u otevřených otázek zvolil agent, je v rozpracovano.md na řádku *Zvolil agent*. Vzhled a podoba obrazovek jsou zvlášť v [design.md](design.md).
 
 **Značky ve sloupci „Stav“:** ✅ rozhodl Dan · 💡 návrh agenta (čeká na potvrzení) · 🎨 přišlo z návrhu vzhledu (čeká na potvrzení) · ❓ otevřená otázka · ⚠️ návrh si odporuje s domluveným
 
