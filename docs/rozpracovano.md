@@ -20,7 +20,7 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 
 ## K ověření
 
-- 📍 Zkušební QR kód na 1 Kč naskenovat ve skutečné bankovní aplikaci: sedí účet a příjemce (bod *Platba*)?
+- ✅ **Prošlo 22. 12. 2026:** platba QR se skutečnou bankovní aplikací (bod *Platba*).
 - 📍 Zkouška PWA offline na skutečném **iPadu** i tabletu s **Androidem**: instalace na plochu, spuštění bez internetu, data přežijí zavření a restart (bod *Technika*).
   - **Prošlo 22. 12. 2026** na Danově tabletu s **Androidem**: instalace, spuštění bez internetu, prodej zůstal v hadovi. **Zbývá iPad.**
 
@@ -89,6 +89,8 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 
 ### 🟠 ke kontrole — Import sortimentu
 
+*Dan ověřil 23. 12. 2026: export z tabletu se načetl na počítači a sortiment sedí.*
+
 **Hotovo, když:** Export z jednoho tabletu se načte na druhém → stejné skupiny, barvy, položky, varianty, ceny a hvězdičky; prodeje, PIN ani účet se nepřenesou. Soubor s písmeny místo ceny se odmítne celý a pokladna řekne, na kterém řádku je chyba. Po prvním prodeji import nejde.
 
 **Rozhodl Dan (22. 12. 2026):** kromě exportu je i **import**. Příští rok si jiný barman na jiném tabletu načte loňský sortiment ze souboru, ať ho nemusí znovu ťukat.
@@ -113,7 +115,15 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 **Rozhodl Dan (22. 12. 2026):** aplikace nemá být na začátku prázdná.
 *Důsledky (agent):* položky jdou upravit i smazat jako každé jiné a import je nahradí. V tabletu, kde už pokladna běží, se samy neobjeví. *Smazat i sortiment* dál nechá jen skupiny.
 
-### 🟠 ke kontrole — Rychlé ťukání
+### 🟠 ke kontrole — Psaní na připojené klávesnici
+
+**Hotovo, když:** na kartě *Zadej PIN* napíšu PIN na klávesnici → otevře se administrace. Po *Celkem* napíšu 200 → ukáže se, kolik vrátit, a Enter udělá *Zaplaceno*.
+**Rozhodl Dan (23. 12. 2026):** PIN a částka od zákazníka jdou psát i na klávesnici připojené k tabletu nebo počítači, ať je to rychlejší.
+**Zvolil agent (Dan opraví):** platí to pro všechny částky na číselníku (akční cena, varianta, nová cena, výběr a vklad). Číslice horní řady fungují i na české klávesnici bez Shiftu. *Backspace* maže, *Esc* zavře kartu, *Enter* potvrdí částku. *Enter* zaplatí jen hotovost a jen se zadanou částkou. *Proč:* dvojí Enter omylem by zapsal nezaplacený prodej a u QR musí obsluha napřed vidět telefon zákazníka.
+
+### 🟢 hotovo — Rychlé ťukání
+
+*Dan ověřil na Androidu 22. 12. 2026 („je skvěle rychlé“).*
 
 **Hotovo, když:** tři rychlá ťuknutí na *Rum* (jedním prstem i střídavě dvěma palci) → v objednávce jsou 3 rumy; rychle zadaný PIN se zapíše celý.
 **Rozhodl Dan (22. 12. 2026):** animace nesmí zdržovat, žádné ťuknutí se nesmí ztratit.
@@ -143,7 +153,9 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 
 **Rozhodl Dan:** zapíná se volbou, **jen na tabletu**. Malý pruh obrazovky otočený o 180° k zákazníkovi přes pult. Po ťuknutí na položku ukáže její cenu (šedě); po stisku součtu (*Celkem*) celková částka **zezelená**, i pro obsluhu: jasná indikace částky k zaplacení. Podoba se doladí.
 
-### 🟠 ke kontrole — Platba: hotovost a QR
+### 🟢 hotovo — Platba: hotovost a QR
+
+*Dan ověřil 22. 12. 2026 na tabletu: platba QR proběhla v pořádku. QR ťuknutím na zákaznický displej i návrat tlačítkem Hotovost fungují.*
 
 **Hotovo, když:** Po *Celkem* ťuknutí na zákaznický displej ukáže QR; bankovní aplikace z něj přečte správný účet i částku. Prodej se zapíše jako QR až po *Zaplaceno QR*. Bez platného účtu se QR nikde nenabízí.
 
@@ -156,6 +168,8 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 - V administraci (pod PINem) se zadá číslo účtu nebo IBAN, jméno příjemce, variabilní symbol a zpráva. Pokladna zkontroluje číslo účtu a ukáže **zkušební QR kód na 1 Kč** k naskenování. Bez platného účtu QR platba nejde.
 
 ### 🟠 ke kontrole — Evidence a statistika
+
+*Dan ověřil 22. 12. 2026 na Androidu: export do Excelu jde a tržba sedí.*
 
 **Hotovo, když:** Po prodeji 2 svařáků hotově a 1 čaje QR je v exportu na listu *Prodeje* tři řádky a *Souhrn* sedí na korunu s administrací.
 **Zvolil agent, ať se dá stavět (Dan opraví):** Export jde udělat kdykoli, i během akce. Zrušené prodeje jsou na zvláštním listu, do součtů se nepočítají.

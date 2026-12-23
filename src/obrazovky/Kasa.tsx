@@ -9,6 +9,7 @@ import { PlochaDlazdic } from './Dlazdice';
 import { Ikona } from './Ikony';
 import { KartaPrekryv } from './Karta';
 import { Klavesnice } from './Klavesnice';
+import { useKlavesy } from './klavesy';
 import { usePodrzeni } from './podrzeni';
 
 const VYSKA_DISPLEJE = 88;
@@ -230,13 +231,17 @@ function Panel({ p, m }: { p: Pokladna; m: Miry }) {
 }
 
 let celkemV = 0;
+/** Dvojité ťuknutí na Celkem nesmí rovnou zaplatit. */
+const zaplat = (p: Pokladna) => {
+  if (Date.now() - celkemV > 500) p.zaplaceno();
+};
 function HlavniTlacitko({ p, nejde, pismo }: { p: Pokladna; nejde: boolean; pismo: number }) {
   const { rezim } = p.obraz;
   const tuk = () => {
     if (rezim === 'markovani') {
       celkemV = Date.now();
       p.celkem();
-    } else if (Date.now() - celkemV > 500) p.zaplaceno(); // dvojité ťuknutí na Celkem nesmí rovnou zaplatit
+    } else zaplat(p);
   };
   return (
     <button class={nejde ? 'plochy' : ''} onClick={tuk} style={{ flex: 1, borderRadius: 12, backgroundColor: nejde ? '#D5DCE3' : '#16202B', color: nejde ? 'var(--seda)' : '#fff', fontSize: pismo, fontWeight: 700, padding: '0 8px' }}>
@@ -284,6 +289,7 @@ function Zacatek({ p }: { p: Pokladna }) {
 
 export function Kasa({ p, W, H }: { p: Pokladna; W: number; H: number }) {
   const { obraz, stav } = p;
+  useKlavesy(p, () => zaplat(p));
   const markovani = obraz.rezim === 'markovani';
   const m = miry(W, H, stav.zakaznickyDisplej, markovani);
   const listy = [
