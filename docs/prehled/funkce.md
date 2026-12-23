@@ -92,6 +92,7 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 | Tisk účtenky zatím ne | ✅ |
 | Telefon: na vyžádání položky podle četnosti (5 nejčastějších, zbytek rozbalit) | ✅ (až s telefonem), upřesněno v bodu 12 |
 | Oprava před zaplacením: **obojí**, ťuknutí na řádek objednávky ubere 1 kus, *Zpět* ubere naposledy přidaný | 🎨 (řeší dřívější ❓) |
+| Nápověda: otazník na hlavní obrazovce → dotaz (sám zmizí po 5 s, *Ne*) → část *U pultu*; v administraci část *Příprava akce* | ✅ |
 | Připojená klávesnice: PIN a částky jdou psát, *Enter* potvrdí, *Esc* zavře kartu; platbu potvrdí jen u hotovosti | ✅ |
 | Rychlé ťukání: každý prst se počítá zvlášť, i když se dotyky překryjí nebo prst ujede; animace nezdržují | ✅ |
 | Dlaždice ukazuje počet kusů v rozpracované objednávce (*2×*) | 🎨 |

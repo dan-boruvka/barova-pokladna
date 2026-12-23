@@ -13,6 +13,10 @@ import type { Zmena } from './uloziste';
 export const NECINNOST_MS = 15_000;
 /** Za jak dlouho se podržená položka sama přidá k objednávce. */
 export const PRODLEVA_NABIDKY_MS = 5_000;
+/** Za jak dlouho sám zmizí dotaz, jestli zobrazit nápovědu (rozhodl Dan). */
+export const DOTAZ_NAPOVEDY_MS = 5_000;
+
+export type CastNapovedy = 'pult' | 'priprava';
 
 /** Co se má stát po zadání PINu. */
 export type ZaPinem =
@@ -33,10 +37,13 @@ export type Karta =
   | { typ: 'uzavrena' }
   | { typ: 'had'; prodej: string }
   | { typ: 'hadObjednavka'; zakaznik: number }
-  | { typ: 'vysledek'; vratit: number };
+  | { typ: 'vysledek'; vratit: number }
+  | { typ: 'dotazNapovedy' };
 
 export interface Obraz {
-  pohled: 'kasa' | 'administrace' | 'cenik';
+  pohled: 'kasa' | 'administrace' | 'cenik' | 'napoveda';
+  /** Která část nápovědy je vidět a kam se z ní vrací. */
+  napoveda: { cast: CastNapovedy; zpet: 'kasa' | 'administrace' };
   rezim: 'markovani' | 'placeni' | 'qr';
   objednavka: Radek[];
   posledniKlic: string | null;
@@ -60,6 +67,7 @@ export interface Obraz {
 
 const prazdnyObraz = (): Obraz => ({
   pohled: 'kasa',
+  napoveda: { cast: 'pult', zpet: 'kasa' },
   rezim: 'markovani',
   objednavka: [],
   posledniKlic: null,
@@ -371,6 +379,21 @@ export class Pokladna {
   }
   otevriVarianty(id: string): void {
     this.zmen({ karta: { typ: 'varianty', polozka: id } });
+  }
+  /** Otazník na hlavní obrazovce: napřed dotaz, ten sám zmizí, kdyby se ťuklo omylem. */
+  otevriDotazNapovedy(): void {
+    clearTimeout(this.nabidkaCasovac);
+    this.zmen({ karta: { typ: 'dotazNapovedy' } });
+    this.nabidkaCasovac = setTimeout(() => this.zavriKartu(), DOTAZ_NAPOVEDY_MS);
+  }
+  /** Nápověda nic nemění: rozdělaná objednávka i otevřená administrace na ni počkají. */
+  ukazNapovedu(cast: CastNapovedy): void {
+    clearTimeout(this.nabidkaCasovac);
+    const zpet = this.obraz.pohled === 'napoveda' ? this.obraz.napoveda.zpet : this.obraz.pohled === 'administrace' ? 'administrace' : 'kasa';
+    this.zmen({ pohled: 'napoveda', napoveda: { cast, zpet }, karta: null });
+  }
+  zavriNapovedu(): void {
+    this.zmen({ pohled: this.obraz.napoveda.zpet });
   }
   otevriKasu(): void {
     if (!A.platnyPin(this.stav.akce.pin)) return this.blikni('Nejdřív nastav PIN v administraci', 2000);

@@ -115,6 +115,21 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 **Rozhodl Dan (22. 12. 2026):** aplikace nemá být na začátku prázdná.
 *Důsledky (agent):* položky jdou upravit i smazat jako každé jiné a import je nahradí. V tabletu, kde už pokladna běží, se samy neobjeví. *Smazat i sortiment* dál nechá jen skupiny.
 
+### 🟠 ke kontrole — Nápověda k aplikaci
+
+**Návrh Dana (23. 12. 2026):** na hlavní obrazovce je tlačítko s otazníkem. Ťuknutí na něj zeptá *Zobrazit nápovědu?*. Dotaz sám zmizí asi po 5 s a jde zavřít i tlačítkem *Ne*, kdyby se ťuklo omylem.
+*Postřehy agenta:*
+- Nápověda musí být **v aplikaci**, ne odkaz na web. Pokladna běží bez internetu.
+- Otazník bere místo dlaždicím. Nejméně překáží v pruhu s nadpisem *Objednávka*, kde je teď tlačítko *Administrace*. Na telefonu tam ale místo skoro není.
+- Dotaz s odpočtem se chová stejně jako *Přidat k objednávce* po dlouhém stisku. Obsluha ho tedy už zná.
+**Kdo ji čte (Dan 23. 12. 2026):** obojí, brigádník u pultu i ten, kdo akci chystá.
+**Rozhodl Dan (23. 12. 2026), podle návrhu agenta:** jedna nápověda ve dvou částech, obě jde číst bez PINu (čtení nic nezmění).
+- **U pultu:** jedna obrazovka bez posouvání, krátké věty: namarkovat, zaplatit hotově / QR, opravit před zaplacením (řádek objednávky, *Zpět*), opravit po zaplacení (had), co znamená pruh *Odemčeno* a *Akce je uzavřená*. Otevře ji otazník na hlavní obrazovce.
+- **Příprava akce:** delší, posouvá se: PIN, sortiment a import, účet pro QR a zkušební kód, počáteční stav kasy, export, uzavření a nová akce, loňská data, aktualizace. Otevře ji otazník v administraci, z části *U pultu* se na ni dá přepnout.
+- Zavírá se tlačítkem *Zavřít*, nic se neodpočítává. Rozdělanou objednávku nechá.
+*Stavba (agent):* otazník je v pruhu *Objednávka*, v administraci tlačítko *Nápověda* (bez dotazu, tam se omylem neťuká). Odpočet dotazu běží na volbě *Ne*. Texty jsou v `src/obrazovky/Napoveda.tsx`; když se změní chování, musí se změnit i tam. Na telefonu se část *U pultu* posouvá.
+**Hotovo, když:** brigádník ťukne na otazník → *Zobrazit nápovědu?* → bez ťuknutí za 5 s zmizí; *Ano* ukáže část *U pultu* a po *Zavřít* je objednávka beze změny. V administraci otazník ukáže *Příprava akce*.
+
 ### 🟠 ke kontrole — Psaní na připojené klávesnici
 
 **Hotovo, když:** na kartě *Zadej PIN* napíšu PIN na klávesnici → otevře se administrace. Po *Celkem* napíšu 200 → ukáže se, kolik vrátit, a Enter udělá *Zaplaceno*.

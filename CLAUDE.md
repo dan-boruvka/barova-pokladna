@@ -32,7 +32,7 @@
 - `src/logika/`: čisté funkce bez obrazovky. `typy.ts` je datový model, `evidence.ts` prodeje, had a kasa, `akce.ts` životní cyklus akce, `rozlozeni.ts` dlaždice.
 - `src/stav/pokladna.ts`: třída `Pokladna`, jediné místo, kde se mění stav. `stav` a `prodeje` se ukládají, `obraz` je jen to, co je zrovna na obrazovce. Trvalá data mění jen metoda `zapis`.
 - `src/stav/uloziste.ts`: IndexedDB, stav jako jeden záznam, prodeje po kusech, vše v jedné transakci.
-- `src/obrazovky/`: `Kasa.tsx` (pokladna), `Karta.tsx` (nabídky, PIN, číselník), `Administrace.tsx`. Dotyky na pokladně vyhodnocuje `tuknuti.ts` (každý prst zvlášť), ne prohlížeč; oblast, která se posouvá, musí mít `data-posuv`. Připojenou klávesnici obsluhuje `klavesy.ts`.
+- `src/obrazovky/`: `Kasa.tsx` (pokladna), `Karta.tsx` (nabídky, PIN, číselník), `Administrace.tsx`. Dotyky na pokladně vyhodnocuje `tuknuti.ts` (každý prst zvlášť), ne prohlížeč; oblast, která se posouvá, musí mít `data-posuv`. Připojenou klávesnici obsluhuje `klavesy.ts`. Texty nápovědy jsou v `Napoveda.tsx`: změna chování znamená i změnu nápovědy.
 
 ## Pravidla kódu
 

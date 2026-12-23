@@ -75,6 +75,12 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 4px solid 
 .had button { height: 100%; padding: 0 12px; border-radius: 10px; background: #fff; font-size: 20px; font-weight: 600; white-space: nowrap; }
 .had .soucet { height: calc(100% - 8px); min-width: 72px; margin-left: 4px; border-radius: 8px; background: var(--klavesa); font-weight: 700; }
 
+/* Nápověda */
+.napoveda-mrizka { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.napoveda-sloupec { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.napoveda-blok { background: var(--svetla); border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; font-size: 20px; line-height: 1.25; }
+.napoveda-blok h2 { font-size: 22px; }
+
 /* Administrace */
 .pole { display: flex; flex-direction: column; gap: 6px; font-size: 20px; font-weight: 600; min-width: 0; }
 .pole.male { gap: 0; font-size: 16px; color: var(--seda); }

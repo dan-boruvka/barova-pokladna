@@ -4,7 +4,7 @@ import { platne } from '../logika/evidence';
 import { kc } from '../logika/format';
 import { novyRadek } from '../logika/objednavka';
 import { platnaCena } from '../logika/sortiment';
-import { PRODLEVA_NABIDKY_MS, type Pokladna, type ZaPinem } from '../stav/pokladna';
+import { DOTAZ_NAPOVEDY_MS, PRODLEVA_NABIDKY_MS, type Pokladna, type ZaPinem } from '../stav/pokladna';
 import { Ikona } from './Ikony';
 import { Klavesnice } from './Klavesnice';
 
@@ -12,7 +12,8 @@ interface Volba {
   nazev: string;
   poznamka?: string;
   hlavni?: boolean;
-  odpocet?: boolean;
+  /** Kolik ms zbývá, než se volba stane sama. */
+  odpocet?: number;
   vyska: number;
   tuk: () => void;
 }
@@ -29,7 +30,7 @@ function obsah(p: Pokladna): { titul: string; barva?: number; volby: Volba[] } {
       if (!polozka) break;
       const pin = p.obraz.odemceno ? '' : 'PIN';
       const sPinem = (co: Extract<ZaPinem, { polozka: string }>['co'], nazev: string) => volby.push({ nazev, poznamka: pin, vyska: 68, tuk: () => p.sPinem({ co, polozka: polozka.id }) });
-      if (!polozka.vyprodano) volby.push({ nazev: 'Přidat k objednávce', poznamka: kc(platnaCena(polozka)), odpocet: true, hlavni: true, vyska: 88, tuk: () => p.markuj(polozka.id) });
+      if (!polozka.vyprodano) volby.push({ nazev: 'Přidat k objednávce', poznamka: kc(platnaCena(polozka)), odpocet: PRODLEVA_NABIDKY_MS, hlavni: true, vyska: 88, tuk: () => p.markuj(polozka.id) });
       if (polozka.akcniCena !== undefined) sPinem('zrusAkcni', 'Zrušit akční cenu');
       else sPinem('akcni', 'Akční cena');
       sPinem('varianta', 'Přidat variantu');
@@ -73,6 +74,11 @@ function obsah(p: Pokladna): { titul: string; barva?: number; volby: Volba[] } {
       volby.push({ nazev: 'Zrušit celou objednávku', poznamka: 'vrátit ' + castka, hlavni: true, vyska: 104, tuk: () => p.zrusObjednavku(k.zakaznik) });
       break;
     }
+    case 'dotazNapovedy':
+      titul = 'Nápověda';
+      volby.push({ nazev: 'Zobrazit nápovědu', hlavni: true, vyska: 104, tuk: () => p.ukazNapovedu('pult') });
+      volby.push({ nazev: 'Ne', odpocet: DOTAZ_NAPOVEDY_MS, vyska: 88, tuk: () => p.zavriKartu() });
+      break;
     case 'vysledek':
       titul = 'Oprava po zaplacení';
   }
@@ -124,7 +130,7 @@ export function KartaPrekryv({ p, sirka, celkem, vyska, okraj, oblast, telefon }
               <button key={v.nazev} class="volba" onClick={v.tuk} style={{ minHeight: Math.max(44, Math.floor(v.vyska * zmenseni)), backgroundColor: v.hlavni ? '#16202B' : '#E1E7ED', color: v.hlavni ? '#fff' : undefined }}>
                 <span>{v.nazev}</span>
                 <small>{v.poznamka}</small>
-                {v.odpocet && <span class="odpocet" style={{ animationDuration: PRODLEVA_NABIDKY_MS + 'ms' }} />}
+                {v.odpocet && <span class="odpocet" style={{ animationDuration: v.odpocet + 'ms', background: v.hlavni ? '#fff' : 'var(--tma)' }} />}
               </button>
             ))}
           </div>

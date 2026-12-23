@@ -175,7 +175,10 @@ function Panel({ p, m }: { p: Pokladna; m: Miry }) {
       {!(T && (!markovani || dalsiPolozky)) && (
         <div style={{ flex: '1 1 0', minWidth: 0, minHeight: T ? (m.nizky ? 112 : 172) : 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
           <div style={{ flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, minHeight: 48 }}>
-            <h1 style={{ fontSize: 22 }}>Objednávka</h1>
+            <h1 style={{ fontSize: 22, marginRight: 'auto' }}>Objednávka</h1>
+            <button class="plochy" onClick={() => p.otevriDotazNapovedy()} aria-label="Nápověda" style={{ flex: 'none', width: 48, height: 48, borderRadius: 24, background: 'var(--klavesa)', color: 'var(--seda)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}>
+              <Ikona jaka="otaznik" velikost={30} tloustka={2.8} />
+            </button>
             {prazdna && (
               <button {...administrace} class="plochy" style={{ minHeight: 48, padding: '0 12px', borderRadius: 10, background: '#fff', color: 'var(--seda)', fontSize: 18, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 8 }}>
                 <Ikona jaka="zamek" velikost={18} tloustka={2.6} />

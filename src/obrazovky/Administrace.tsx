@@ -497,7 +497,8 @@ export function Administrace({ p, W, H }: { p: Pokladna; W: number; H: number })
   return (
     <div style={{ height: '100%', display: 'flex', flexDirection: 'column', background: '#fff' }}>
       <div style={{ flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: `12px ${okraj}px`, background: 'var(--tma)', color: '#fff' }}>
-        <h1 style={{ fontSize: 30 }}>Administrace</h1>
+        <h1 style={{ fontSize: 30, marginRight: 'auto' }}>Administrace</h1>
+        <button class="tl" onClick={() => p.ukazNapovedu('priprava')} style={{ backgroundColor: '#3D4854', color: '#fff' }}>Nápověda</button>
         <button class="tl bily" onClick={() => setUkazChyby(!p.ulozAdministraci())} style={{ padding: '0 36px', fontSize: 26 }}>Uložit</button>
       </div>
       {chyby.length > 0 && (

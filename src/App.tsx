@@ -4,6 +4,7 @@ import { Administrace } from './obrazovky/Administrace';
 import { Cenik } from './obrazovky/Cenik';
 import { Instalace, jeNainstalovana } from './obrazovky/Instalace';
 import { Kasa } from './obrazovky/Kasa';
+import { Napoveda } from './obrazovky/Napoveda';
 import { nactiPismo } from './obrazovky/mereni';
 import { pripravOffline, type StavOffline } from './stav/offline';
 import { Pokladna } from './stav/pokladna';
@@ -82,7 +83,7 @@ function Obrazovka({ p }: { p: Pokladna }) {
   const { pohled } = p.obraz;
   return (
     <div class="plocha" ref={plocha}>
-      {W > 0 && (pohled === 'kasa' ? <Kasa p={p} W={W} H={H} /> : pohled === 'cenik' ? <Cenik p={p} W={W} /> : <Administrace p={p} W={W} H={H} />)}
+      {W > 0 && (pohled === 'kasa' ? <Kasa p={p} W={W} H={H} /> : pohled === 'cenik' ? <Cenik p={p} W={W} /> : pohled === 'napoveda' ? <Napoveda p={p} W={W} /> : <Administrace p={p} W={W} H={H} />)}
     </div>
   );
 }
