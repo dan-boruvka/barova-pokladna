@@ -22,7 +22,7 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 
 - ✅ **Prošlo 22. 12. 2026:** platba QR se skutečnou bankovní aplikací (bod *Platba*).
 - 📍 Zkouška PWA offline na skutečném **iPadu** i tabletu s **Androidem**: instalace na plochu, spuštění bez internetu, data přežijí zavření a restart (bod *Technika*).
-  - **Prošlo 22. 12. 2026** na Danově tabletu s **Androidem**: instalace, spuštění bez internetu, prodej zůstal v hadovi. **Zbývá iPad.**
+  - **Prošlo 22. 12. 2026** na Danově tabletu s **Androidem**: instalace, spuštění bez internetu, prodej zůstal v hadovi. **Zbývá iPad**, Dan ho bude mít nejspíš 25. 12. 2026.
 
 ---
 
@@ -61,6 +61,8 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 **Aktualizace (agent):** prohlížeč by novou verzi sám spustil při dalším otevření, tedy i uprostřed akce. Pokladna si proto drží staženou verzi sama a novou stáhne až na ťuknutí v administraci.
 
 ### 🟠 ke kontrole — Sortiment: skupiny, položky, ceny
+
+*Dan ověřil 23. 12. 2026 na Androidu: akční cena, varianta přes podržení, vyprodáno.*
 
 **Hotovo, když:** Obsluha podrží topinku, dá *Akční cena*, PIN, 25 → další topinka stojí 25 Kč a v exportu je označená jako akční. Ťuknutí na šipku u topinky nabídne celou a poloviční.
 **Zvolil agent, ať se dá stavět (Dan opraví):** Prodleva kontextové nabídky je 5 s. Akční cena platí u položky s variantami jen pro výchozí variantu. Hromadné přepnutí na akční ceny se nestaví. Akční ceny a vyprodáno se samy zruší při začátku další akce.
@@ -233,9 +235,11 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 - Jdou po uzavření ještě opravovat starší prodeje v hadovi? (V návrhu ano a mění to evidenci uzavřené akce.)
 - Jak se začne další akce (nový PIN, název, datum)?
 
-### 🟠 ke kontrole — Pokladní hotovost: počáteční stav kasy
+### 🟢 hotovo — Pokladní hotovost: počáteční stav kasy
 
-*Dan ověřil 23. 12. 2026: počáteční stav, prodej a vratky v kase sedí. Zbývá vyzkoušet: Beru z kasy / Přidávám do kasy.*
+*Dan ověřil 23. 12. 2026 na Androidu i Beru z kasy.*
+
+*Dan ověřil 23. 12. 2026: počáteční stav, prodej a vratky v kase sedí.*
 
 **Hotovo, když:** Počátek 2 000, prodej 140 hotově, *Beru z kasy* 500 → *V kase má být 1 640 Kč*.
 
@@ -245,9 +249,11 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 Výběr i vklad **chtějí PIN** (rozhodl Dan).
 **K potvrzení (z návrhu):** počáteční stav se zadává v administraci a jde kdykoli přepsat. Výběr a vklad jdou zapsat i přímo v administraci.
 
-### 🟠 ke kontrole — Položka zdarma
+### 🟢 hotovo — Položka zdarma
 
-*Dan ověřil 23. 12. 2026 na Androidu: zdarma, zamykání, akční cena i vyprodáno se chovají správně. Z toho vzešlo 15 s a zamykání pruhem, to zbývá vyzkoušet.*
+*Dan ověřil 23. 12. 2026 na Androidu i zamknutí ťuknutím na pruh.*
+
+*Dan ověřil 23. 12. 2026 na Androidu: zdarma, zamykání, akční cena i vyprodáno se chovají správně. Z toho vzešlo 15 s a zamykání pruhem.*
 
 **Hotovo, když:** Projdou čtyři scénáře zamykání níž; po zadání PINu ťuknu na pruh s odpočtem → blikne „Zamknuto“ a další volba chce PIN znovu; svařák zdarma je v exportu jako kus za 0 Kč.
 
@@ -278,6 +284,8 @@ Pravidlo *Celkem zamyká* platí stejně pro akční ceny i varianty (rozhodl Da
 
 ### 🟠 ke kontrole — Oblíbené položky (hvězdička)
 
+*Dan ověřil 23. 12. 2026 na tabletu: přeskládání až po zaplacení. Zbývá telefon.*
+
 **Hotovo, když:** Hvězdička u grogu během rozpracované objednávky → dlaždice se přeskládají až po zaplacení. Na telefonu jsou oblíbené mezi prvními pěti.
 
 *Přišlo z návrhu vzhledu (22. 12. 2026), Dan chce zapsat.* Položka může být **oblíbená**: označí se hvězdičkou v administraci nebo volbou *Oblíbená / Zrušit oblíbenou* v kontextové nabídce (pod PINem).
@@ -286,7 +294,9 @@ Pravidlo *Celkem zamyká* platí stejně pro akční ceny i varianty (rozhodl Da
 - Administrace ukazuje, kolik oblíbených se na displej vejde; při přebytku varuje.
 **Telefon (rozhodl Dan 22. 12. 2026):** pět míst dostanou **napřed oblíbené**, zbylá se doplní **podle četnosti** prodeje; pak dlaždice *Další položky*. *Návrh agenta:* pořadí se přepočítá jen po zaplacení; při víc než pěti oblíbených rozhoduje pořadí v administraci.
 
-### 🟠 ke kontrole — Počet prodaných kusů v administraci
+### 🟢 hotovo — Počet prodaných kusů v administraci
+
+*Dan ověřil 23. 12. 2026 na Androidu.*
 
 **Hotovo, když:** Po prodeji 2 topinek, z toho jedné poloviční, je u topinky *Prodáno 2×*; po zrušení jedné *1×*.
 **Zvolil agent, ať se dá stavět (Dan opraví):** U položky je součet všech variant, po variantách je to v exportu. Zrušené kusy se odečítají.
