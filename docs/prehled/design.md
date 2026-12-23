@@ -111,7 +111,7 @@ Zóny obrazovky (rozhodnuto, rozmístění k návrhu):
 4. **Položka zdarma**
 5. **Vyprodáno** / **Na skladě** (přepínač)
 
-Volby 2 až 5 chtějí **PIN**. Po zadání je pokladna v **malém administračním režimu**: další položky už PIN nechtějí. Zamkne se tlačítkem *Celkem* nebo po zhruba 10 s nečinnosti; na displeji krátce **blikne „Zamknuto“**.
+Volby 2 až 5 chtějí **PIN**. Po zadání je pokladna v **malém administračním režimu**: další položky už PIN nechtějí. Zamkne se tlačítkem *Celkem* ťuknutím na pruh s odpočtem nebo po 15 s nečinnosti; na displeji krátce **blikne „Zamknuto“**.
 
 **K návrhu:** podoba nabídky (vyskakovací panel u dlaždice?), ukazatel odpočtu prodlevy u volby 1, zadání PINu (číselník), jak je vidět, že je pokladna odemčená, a bliknutí „Zamknuto“.
 

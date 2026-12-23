@@ -10,7 +10,7 @@ import type { Akce, Platba, Polozka, Prodej, Radek, Sortiment, Stav } from '../l
 import type { Zmena } from './uloziste';
 
 /** Malý administrační režim se zamkne po takové nečinnosti (rozhodl Dan, doladí se na tabletu). */
-export const NECINNOST_MS = 10_000;
+export const NECINNOST_MS = 15_000;
 /** Za jak dlouho se podržená položka sama přidá k objednávce. */
 export const PRODLEVA_NABIDKY_MS = 5_000;
 
@@ -195,7 +195,7 @@ export class Pokladna {
     }, 1000);
   }
 
-  private zamkni(): void {
+  zamkni(): void {
     clearInterval(this.zamekCasovac);
     this.zmen({ odemceno: false });
     this.blikni('Zamknuto');

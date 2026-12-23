@@ -14,8 +14,8 @@ Slovník projektu: co které slovo znamená a jak se bude jmenovat v kódu. Výz
 | **zrcadlový displej** *(návrh)* | Malý pruh obrazovky otočený o 180° k zákazníkovi, ukazuje cenu. Zapíná se volbou, jen na tabletu. | — |
 | **varianta** *(návrh)* | Odrůda položky s vlastní cenou, např. topinka celá / poloviční. Přidává se dlouhým stiskem dlaždice. | — |
 | **administrace** *(potvrdil Dan)* | Dříve *Editace akce*. Menu chráněné PINem: přidávání a úprava položek, uzavření akce. Zamkne se až potvrzením *Uložit* (bez časového limitu). Dan jí říká i „velká administrace“ / „plný admin režim“; v textu a kódu jen *administrace*. | — |
-| **PIN** *(návrh)* | Kód akce, nastaví se před prvním prodejem, do uzavření akce nejde změnit. Chrání administraci, kontextovou nabídku (kromě Přidat k objednávce) a výběr / vklad do kasy. Po zadání platí do nejbližšího Celkem nebo 10 s nečinnosti; v administraci do Uložit. | — |
-| **malý administrační režim** *(návrh)* | Odemčení PINem pro volby kontextové nabídky. Končí tlačítkem Celkem nebo po 10 s nečinnosti („Zamknuto“). Liší se od *administrace* (celé menu). | — |
+| **PIN** *(návrh)* | Kód akce, nastaví se před prvním prodejem, do uzavření akce nejde změnit. Chrání administraci, kontextovou nabídku (kromě Přidat k objednávce) a výběr / vklad do kasy. Po zadání platí do nejbližšího Celkem nebo 15 s nečinnosti; v administraci do Uložit. | — |
+| **malý administrační režim** *(návrh)* | Odemčení PINem pro volby kontextové nabídky. Končí tlačítkem Celkem, ťuknutím na pruh s odpočtem nebo po 15 s nečinnosti („Zamknuto“). Liší se od *administrace* (celé menu). | — |
 | **kontextová nabídka** *(návrh)* | Volby po dlouhém stisku dlaždice: Přidat k objednávce (i sama po prodlevě), Akční cena, Zrušit akční cenu, Přidat variantu, Oblíbená / Zrušit oblíbenou, Položka zdarma, Vyprodáno / Na skladě (přepínač). | — |
 | **oblíbená položka** *(návrh)* | Položka označená hvězdičkou: stojí na začátku skupiny a neschová se pod šipku. Nastaví se v administraci nebo v kontextové nabídce (PIN). | — |
 | **akční cena** *(návrh)* | Snížená cena vyhlášená těsně před koncem akce, aby se doprodalo. | — |

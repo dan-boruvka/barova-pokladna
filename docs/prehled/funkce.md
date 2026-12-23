@@ -18,7 +18,7 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 | 6 | Zrcadlový displej | cena otočená k zákazníkovi | — (podoba se doladí) |
 | 7 | Platba | hotovost a QR, bez karty | — (návrh: tlačítko Hotovost) |
 | 8 | Evidence a export | prodej po položkách, statistika, Excel | export i průběžně? |
-| 9 | PIN a zamykání | administrace, malý administrační režim, zamyká Celkem / 10 s / Uložit | — |
+| 9 | PIN a zamykání | administrace, malý administrační režim, zamyká Celkem / pruh s odpočtem / 15 s / Uložit | — |
 | 10 | Kasa | počáteční stav, výběr a vklad, očekávaný stav na konci | — |
 | 11 | Konec akce | uzavření v administraci, data zůstávají, mazání jen po exportu | jak se začne další akce |
 | 12 | Oblíbené položky | hvězdička, oblíbené na začátku skupiny a nikdy pod šipkou | — |
@@ -166,15 +166,15 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 | Pod PINem: administrace, volby kontextové nabídky (kromě Přidat k objednávce), výběr / vklad do kasy | ✅ |
 | Bez PINu: markování, oprava v hadovi | ✅ |
 | Export jen v administraci, tedy pod PINem | ✅ |
-| **Malý administrační režim:** PIN jednou, další položky ho nechtějí; zamyká **Celkem** nebo **10 s nečinnosti** (blikne „Zamknuto“), změny zůstávají | ✅ (10 s orientačně) |
+| **Malý administrační režim:** PIN jednou, další položky ho nechtějí; zamyká **Celkem** nebo **15 s nečinnosti** (blikne „Zamknuto“), změny zůstávají | ✅ |
 | Celkem bez placené položky (prázdná nebo jen zdarma) → blikne „Zamknuto“ | ✅ |
 | **Administrace:** bez časového limitu, zamkne se až **Uložit** | ✅ |
-| Lišta *Odemčeno, zamkne se za X s* (bez tlačítka *Zamknout*) | 🎨 |
-| Odpočet 10 s se obnoví po každé akci, i po namarkování; během otevřené karty stojí | 🎨 |
+| Pruh *Odemčeno, zamkne se za X s*; ťuknutí na něj zamkne hned | ✅ |
+| Odpočet 15 s se obnoví po každé akci, i po namarkování; během otevřené karty stojí | 🎨 |
 | Prodleva kontextové nabídky 5 s (proužek odpočtu na *Přidat k objednávce*) | 🎨 |
 | Administrace (i výběr / vklad do kasy) jde otevřít jen při prázdné objednávce | 🎨 |
 | PIN je v administraci po prvním prodeji jen ke čtení (návrh ho nechával přepsat) | ✅ |
-| Zamyká se jen *Celkem* u prázdné objednávky (blikne „Zamknuto“); tlačítko *Zamknout* z návrhu ne | ✅ |
+| Ručně se zamyká *Celkem* u prázdné objednávky nebo ťuknutím na pruh s odpočtem (blikne „Zamknuto“) | ✅ |
 | Objednávka jen ze zdarma položek (0 Kč): *Celkem* ji rovnou uzavře a blikne „Zamknuto“, bez obrazovky placení | ✅ |
 
 ## 10. Kasa

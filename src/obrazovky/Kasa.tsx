@@ -299,9 +299,9 @@ export function Kasa({ p, W, H }: { p: Pokladna; W: number; H: number }) {
       </button>
     ),
     obraz.odemceno && (
-      <div key="odemceno" class="lista" style={{ color: '#fff', padding: '0 8px' }}>
-        Odemčeno, zamkne se za {obraz.zbyva} s<small>Zamknout: Celkem</small>
-      </div>
+      <button key="odemceno" class="lista plochy" onClick={() => p.zamkni()} style={{ background: '#3D4854', color: '#fff' }}>
+        Odemčeno, zamkne se za {obraz.zbyva} s<small>Zamknout</small>
+      </button>
     ),
     stav.akce.uzavrena && (
       <button key="uzavrena" class="lista plochy" onClick={() => p.sPinem({ co: 'pripsat' })} style={{ background: 'var(--varovani)' }}>

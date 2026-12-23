@@ -1,7 +1,7 @@
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
 import { exportJeAktualni, vychoziStav } from '../src/logika/akce';
 import { had } from '../src/logika/evidence';
-import { Pokladna } from '../src/stav/pokladna';
+import { NECINNOST_MS, Pokladna } from '../src/stav/pokladna';
 import type { Zmena } from '../src/stav/uloziste';
 import { ukazka } from './ukazka';
 
@@ -65,14 +65,22 @@ describe('PIN a zamykání', () => {
     expect(p.obraz.karta).toMatchObject({ typ: 'pin', spatne: true });
     expect(p.obraz.objednavka).toHaveLength(0);
   });
-  it('po 10 s nečinnosti se zamkne, markování odpočet obnoví, otevřená karta ho zastaví', () => {
+  it('po nečinnosti se zamkne, markování odpočet obnoví, otevřená karta ho zastaví', () => {
     p.sPinem({ co: 'sklad', polozka: 'grog' }); pin('1234');
-    vi.advanceTimersByTime(9000); p.markuj('svarak');
-    vi.advanceTimersByTime(9000); expect(p.obraz.odemceno).toBe(true);
+    vi.advanceTimersByTime(NECINNOST_MS - 1000); p.markuj('svarak');
+    vi.advanceTimersByTime(NECINNOST_MS - 1000); expect(p.obraz.odemceno).toBe(true);
     p.otevriVarianty('top'); vi.advanceTimersByTime(30000); expect(p.obraz.odemceno).toBe(true);
     p.zavriKartu(); vi.advanceTimersByTime(1000);
     expect(p.obraz).toMatchObject({ odemceno: false, hlaska: 'Zamknuto' });
     expect(p.polozka('grog')!.vyprodano).toBe(true);
+  });
+  it('ruční zamknutí nechá rozpracovanou objednávku a další volba chce PIN znovu', () => {
+    p.sPinem({ co: 'zdarma', polozka: 'grog' }); pin('1234');
+    p.zamkni();
+    expect(p.obraz).toMatchObject({ odemceno: false, hlaska: 'Zamknuto' });
+    expect(p.obraz.objednavka).toHaveLength(1);
+    p.sPinem({ co: 'zdarma', polozka: 'grog' });
+    expect(p.obraz.karta).toMatchObject({ typ: 'pin' });
   });
   it('prázdná objednávka a Celkem jen zamkne', () => {
     p.sPinem({ co: 'sklad', polozka: 'grog' }); pin('1234'); p.celkem();

@@ -75,7 +75,7 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 **Varianta** *(nový pojem, návrh)*: odrůda položky, např. *Topinka celá / poloviční*.
 **Kontextová nabídka a PIN (rozhodl Dan 21. 12. 2026):**
 1. **První volba je „Přidat k objednávce“.** Kontextová nabídka má **časovou prodlevu**: když obsluha nic nevybere, položka se po chvíli sama přidá k objednávce. Omylem podržená dlaždice tedy funguje jako obyčejné namarkování.
-2. Všechny ostatní volby chtějí PIN. PIN se zadá u první editované položky, **další položky už PIN nechtějí**. **Zamyká až tlačítko Celkem** nebo 10 s nečinnosti (jednotné pravidlo, rozhodl Dan 21. 12. 2026; nahrazuje dřívější „zamkne se prvním namarkováním“). Scénáře viz bod *Položka zdarma*.
+2. Všechny ostatní volby chtějí PIN. PIN se zadá u první editované položky, **další položky už PIN nechtějí**. **Zamyká až tlačítko Celkem** nebo 15 s nečinnosti (jednotné pravidlo, rozhodl Dan 21. 12. 2026; nahrazuje dřívější „zamkne se prvním namarkováním“). Scénáře viz bod *Položka zdarma*.
 3. Kontextová nabídka **pracuje vždy jen s tou jednou položkou**, do celkové konfigurace (administrace) neleze.
 *Proč:* obsluha může před koncem akce rychle projít několik položek a dát jim akční cenu bez opakovaného PINu, a pokladna se zamkne s nejbližším Celkem.
 **Varianta na dlaždici (rozhodl Dan 21. 12. 2026):** dlaždice s variantami je **dělené tlačítko se šipkou na konci**. Ťuknutí na dlaždici namarkuje **výchozí variantu** (např. celá topinka), ťuknutí na šipku nabídne všechny (celá, poloviční).
@@ -130,13 +130,17 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 *Příčina (agent, zopakováno v Chromiu s dotykem):* prohlížeč zahodí ťuknutí, když druhý prst dopadne dřív, než se první zvedne, nebo když prst po skle kousek ujede. Animace sama ťuknutí neblokovala. Pokladna proto dotyk vyhodnocuje sama pro každý prst (`src/obrazovky/tuknuti.ts`) a animace jsou zkrácené na desetinu sekundy a míň.
 *Důsledky (agent):* prst smí tlačítko při zvednutí přesáhnout o 20 px; v seznamech, které se posouvají (had, objednávka), je pohyb nad 10 px posunutí. Zvětšování obrazovky dvěma prsty na pokladně nefunguje. Administrace se chová po staru.
 
-### 🟠 ke kontrole — Zrušení celé objednávky z hada
+### 🟢 hotovo — Zrušení celé objednávky z hada
+
+*Dan ověřil 23. 12. 2026 na Androidu: všechny vrácené částky i stav kasy seděly.*
 
 **Hotovo, když:** zaplacené 2 svařáky a topinka, v hadovi ťuknutí na *140 Kč* → *Zrušit celou objednávku* → *Vrátit 140 Kč*; objednávka z hada zmizí, ve statistice ani v kase po ní nic nezůstane, v exportu jsou tři kusy na listu *Zrušené*.
 **Rozhodl Dan (22. 12. 2026):** ťuknutí na cenu v hadovi zruší příslušnou objednávku celou.
 **Zvolil agent (Dan opraví):** mezi ťuknutím a zrušením je jedno potvrzení, stejně jako u položky. *Proč:* zrušení nejde vrátit a had je hned vedle dlaždic. Zruší se i kusy s upravenou cenou, které v hadovi vidět nejsou, a vrátí se to, co za ně zákazník opravdu zaplatil. U QR jde vratka z kasy, po uzavření akce zrušit nejde.
 
-### 🟠 ke kontrole — Had posledních položek: oprava po zaplacení
+### 🟢 hotovo — Had posledních položek: oprava po zaplacení
+
+*Dan ověřil 23. 12. 2026 na Androidu: všechny vrácené částky i stav kasy seděly.*
 
 **Hotovo, když:** Zaplacené 3 svařáky, v hadovi *Zrušit položku* → *Vrátit 50 Kč*, ve statistice jsou 2. *Upravit cenu* na 30 → *Vrátit 20 Kč*, prodej zůstane s cenou 30 a příznakem, z hada zmizí.
 **Zvolil agent, ať se dá stavět (Dan opraví):** Had drží posledních 20 zákazníků, starší objednávka se opravit nedá.
@@ -189,7 +193,9 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 **Co PIN zamyká (rozhodl Dan):** administraci, volby kontextové nabídky (kromě *Přidat k objednávce*), výběr / vklad do kasy a *Připsat k uzavřené akci*. **Bez PINu** (pro každého) zůstává oprava chybného markování v hadovi.
 **Export (rozhodl Dan 22. 12. 2026):** jen v administraci, tedy **pod PINem**. Nahrazuje dřívější „export bez PINu“.
 
-### 🟠 ke kontrole — Konec akce: co s daty po exportu
+### 🟢 hotovo — Konec akce: co s daty po exportu
+
+*Dan ověřil 23. 12. 2026 na Androidu: prodej po uzavření se nezapíše, Připsat akci po dalším prodeji znovu otevře. Smazat loňská data šlo až po potvrzeném exportu.*
 
 **Hotovo, když:** Uzavřená akce: prodej se spočítá, ale nezapíše. Indikátor → PIN → *Připsat* → po dalším prodeji „Akce je znovu otevřená“. Smazat loňská data bez aktuálního exportu nejde, ani když po exportu přibyl prodej.
 **Zvolil agent, ať se dá stavět (Dan opraví):** Uzavřená akce jde exportovat znovu. Opravy v hadovi po uzavření nejdou (napřed *Připsat*), ať se hotová evidence nemění bez PINu. Další akce začíná tlačítkem *Začít novou akci* u uzavřené akce: sortiment zůstane, zadá se nový název, PIN a stav kasy, stará akce se přesune do *Loňských dat*. *Smazat i sortiment?* se nabídne jen dokud nová akce nemá prodej. Po exportu se pokladna zeptá, jestli soubor v tabletu opravdu je; teprve potom platí jako pořízený.
@@ -214,6 +220,8 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 
 ### 🟠 ke kontrole — Pokladní hotovost: počáteční stav kasy
 
+*Dan ověřil 23. 12. 2026: počáteční stav, prodej a vratky v kase sedí. Zbývá vyzkoušet: Beru z kasy / Přidávám do kasy.*
+
 **Hotovo, když:** Počátek 2 000, prodej 140 hotově, *Beru z kasy* 500 → *V kase má být 1 640 Kč*.
 
 *Otázka agenta:* zadává se na začátku, kolik je v kase drobných, aby šlo na konci porovnat hotovostní tržbu se skutečným obsahem kasy?
@@ -224,7 +232,9 @@ Výběr i vklad **chtějí PIN** (rozhodl Dan).
 
 ### 🟠 ke kontrole — Položka zdarma
 
-**Hotovo, když:** Projdou čtyři scénáře zamykání níž; svařák zdarma je v exportu jako kus za 0 Kč.
+*Dan ověřil 23. 12. 2026 na Androidu: zdarma, zamykání, akční cena i vyprodáno se chovají správně. Z toho vzešlo 15 s a zamykání pruhem, to zbývá vyzkoušet.*
+
+**Hotovo, když:** Projdou čtyři scénáře zamykání níž; po zadání PINu ťuknu na pruh s odpočtem → blikne „Zamknuto“ a další volba chce PIN znovu; svařák zdarma je v exportu jako kus za 0 Kč.
 
 *Otázka agenta:* jak zapsat svařák pro pomocníka nebo ochutnávku: položka za 0 Kč (počítá se do kusů), nebo se neeviduje vůbec?
 **Rozhodl Dan (21. 12. 2026):** v kontextové nabídce (dlouhý stisk dlaždice) je volba **Položka zdarma**, chce **PIN**. Odemčení platí pro rozpracovanou objednávku; **po stisku Součet (*Celkem*) se znovu zamkne**.
@@ -232,16 +242,18 @@ Výběr i vklad **chtějí PIN** (rozhodl Dan).
 **Zamykání PINem (rozhodl Dan 21. 12. 2026), scénáře:**
 1. Svařák → dlouhý stisk → *Položka zdarma* → PIN. K tomu topinka → *Položka zdarma* → **PIN už nechce** (odemčeno).
 2. Objednávka jen ze zdarma položek (0 Kč) → **Celkem** → výdej se rovnou zapíše **bez obrazovky placení** a **blikne „Zamknuto“** (potvrzeno 22. 12. 2026).
-3. Nic nenamarkováno → **Celkem** → **blikne „Zamknuto“** (ruční zamknutí, jediná cesta; zvláštní tlačítko *Zamknout* nebude, 22. 12. 2026).
+3. Nic nenamarkováno → **Celkem** → **blikne „Zamknuto“** (ruční zamknutí). Totéž udělá **ťuknutí na pruh s odpočtem**, i když je objednávka rozpracovaná; ta zůstane (rozhodl Dan 23. 12. 2026, mění rozhodnutí z 22. 12., že jediná cesta je *Celkem*).
 4. Namarkováno cokoli za peníze → **Celkem** ukončuje objednávku jako obvykle (a zamyká).
 Tlačítko se jmenuje **Celkem**.
 Pravidlo *Celkem zamyká* platí stejně pro akční ceny i varianty (rozhodl Dan).
-**Malý administrační režim (rozhodl Dan 21. 12. 2026):** stav po odemčení PINem pro volby kontextové nabídky (zdarma, akční cena, varianta). Kromě *Celkem* se ukončí i **po 10 s nečinnosti** (číslo orientační, doladí se na tabletu): na displeji blikne „Zamknuto“. Co už bylo změněné, zůstává; nic se nevrací.
-*Scénář:* změním akční cenu, 10 s nic nedělám → blikne „Zamknuto“, akční cena platí.
-*Důsledek (agent):* kdo dá svařák zdarma a pak 10 s hledá topinku, zadá PIN znovu.
+**Malý administrační režim (rozhodl Dan 21. 12. 2026):** stav po odemčení PINem pro volby kontextové nabídky (zdarma, akční cena, varianta). Kromě *Celkem* se ukončí i **po 15 s nečinnosti** (původně 10 s, po zkoušce na tabletu upravil Dan 23. 12. 2026): na displeji blikne „Zamknuto“. Co už bylo změněné, zůstává; nic se nevrací.
+*Scénář:* změním akční cenu, 15 s nic nedělám → blikne „Zamknuto“, akční cena platí.
+*Důsledek (agent):* kdo dá svařák zdarma a pak 15 s hledá topinku, zadá PIN znovu.
 **Administrace a zamykání (rozhodl Dan):** v (velké) administraci se nad věcmi přemýšlí, proto **žádný časový limit**; zamkne se až potvrzením **Uložit**.
 
-### 🟠 ke kontrole — Vyprodáno
+### 🟢 hotovo — Vyprodáno
+
+*Dan ověřil 23. 12. 2026 na Androidu.*
 
 **Hotovo, když:** Obsluha dá klobásu *Vyprodáno* → dlaždice zašedne a ťuknutí nic nenamarkuje; *Na skladě* to vrátí.
 
