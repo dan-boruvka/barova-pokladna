@@ -24,6 +24,8 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 - 📍 Zkouška PWA offline na skutečném **iPadu** i tabletu s **Androidem**: instalace na plochu, spuštění bez internetu, data přežijí zavření a restart (bod *Technika*).
   - **Prošlo 22. 12. 2026** na Danově tabletu s **Androidem**: instalace, spuštění bez internetu, prodej zůstal v hadovi. **Zbývá iPad**, Dan ho bude mít nejspíš 25. 12. 2026.
 
+- 📍 **iPad a Android:** po psaní v administraci nezůstane stránka posunutá (čtyři scénáře v bodu *Technika*, *Oprava: posunutá administrace na iPadu*).
+
 ---
 
 ### 🟠 ke kontrole — Průběh akce: od sortimentu po export
@@ -59,6 +61,18 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 *Proč ne čisté HTML a JavaScript:* jedna změna se musí projevit na dlaždici, v součtu, v hadovi, na zrcadlovém displeji i v kase; ručně hlídané překreslování je zdroj tichých chyb. *Cena:* mezi kódem a stránkou je krok sestavení navíc.
 **Rozhodl Dan (22. 12. 2026):** technologie podle návrhu, repozitář veřejný.
 **Aktualizace (agent):** prohlížeč by novou verzi sám spustil při dalším otevření, tedy i uprostřed akce. Pokladna si proto drží staženou verzi sama a novou stáhne až na ťuknutí v administraci.
+
+**Oprava: posunutá administrace na iPadu** (Dan chybu zopakoval 25. 12. 2026, nainstalovaná PWA na šířku, verze fbdd0f5)
+- **Postup:** administrace → ťuknout do pole *Zpráva pro příjemce* → něco napsat → schovat klávesnici. **Má se stát:** administrace vypadá stejně jako před psaním. **Stane se:** celá stránka zůstane posunutá nahoru, chybí lišta s *Nápovědou* a *Uložit*, dole je tmavý pruh. Jedno až dvě dvojitá ťuknutí ji vrátí.
+- **Příčina (hypotéza, na iPadu neověřená):** iPad při psaní posune celé okno, aby pole bylo nad klávesnicí, a po jejím schování ho nevrátí. Rozložení je v pořádku, visí jen posun.
+- **Řešení:** `src/obrazovky/posun.ts` po schování klávesnice vrátí okno na začátek. Nevrací ho, dokud se píše (tedy ani při přechodu z pole do pole), a když je stránka zvětšená prsty. Kde posun nezůstal (Android), neudělá nic.
+- **`#app` se přes `position: fixed` neukotvuje** (zvolil agent, Dan opraví): iPadOS 26 má hlášené chyby, kdy se po schování klávesnice posunou právě ukotvené prvky, a ukotvení by zasáhlo i Android a tisk ceníku. Zůstává jako další krok, kdyby vrácení okna nestačilo.
+- **Hotovo, když:**
+  1. Po stejném postupu je lišta vidět a tmavý pruh není.
+  2. Totéž platí na výšku a u pole *Částka* v horní části administrace.
+  3. Při přechodu z pole do pole zůstane pole, do kterého se píše, vidět nad klávesnicí.
+  4. Na Androidu se psaní v administraci chová jako dosud.
+- Emulace v počítači klávesnici iPadu neukáže, ověří to Dan na iPadu.
 
 ### 🟠 ke kontrole — Sortiment: skupiny, položky, ceny
 
