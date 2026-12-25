@@ -73,49 +73,20 @@ export function hlidejPosun(okno: Window = window, prekresli: () => void = prekr
     prekresli();
     if (posledni) kPrekresleni = false;
   };
-  const naplanuj = (proc: string) => {
+  const naplanuj = () => {
     casovace.forEach(clearTimeout);
-    casovace = POKUSY_MS.map((ms, i) =>
-      setTimeout(() => {
-        if (apple) zapisMereni(`${proc} +${ms}`);
-        vrat(i);
-        if (apple) zapisMereni('  po opravě');
-      }, ms),
-    );
+    casovace = POKUSY_MS.map((ms, i) => setTimeout(() => vrat(i), ms));
   };
 
-  okno.document.addEventListener('focusin', () => naplanuj('pole'));
+  okno.document.addEventListener('focusin', naplanuj);
   okno.document.addEventListener('focusout', () => {
     kPrekresleni = apple;
-    naplanuj('konec psaní');
+    naplanuj();
   });
   okno.addEventListener('orientationchange', () => {
     kPrekresleni = otoceno = apple;
-    naplanuj('otočení');
+    naplanuj();
   });
-  vyrez.addEventListener('resize', () => naplanuj('výřez'));
-  vyrez.addEventListener('scroll', () => naplanuj('posun'));
-}
-
-// DOČASNÉ: výpis pro iPad v administraci u verze pokladny. Až bude chyba opravená, smazat i s `MereniOkna`.
-export const mereni: string[] = [];
-
-export function zmerOkno(): string {
-  const v = window.visualViewport!;
-  const r = document.getElementById('app')?.getBoundingClientRect();
-  const n = Math.round;
-  return [
-    `okno ${window.innerWidth}×${window.innerHeight} posun ${n(window.scrollY)}`,
-    `výřez ${n(v.width)}×${n(v.height)} posun ${n(v.offsetTop)}/${n(v.pageTop)} zvětšení ${v.scale.toFixed(2)}`,
-    `stránka ${document.documentElement.clientWidth}×${document.documentElement.clientHeight}`,
-    r ? `pokladna ${n(r.width)}×${n(r.height)} od ${n(r.top)}` : '',
-    `displej ${screen.width}×${screen.height} ${matchMedia('(orientation: portrait)').matches ? 'výška' : 'šířka'}`,
-    document.activeElement?.tagName === 'INPUT' ? 'v poli' : '',
-  ].filter(Boolean).join(' | ');
-}
-
-function zapisMereni(proc: string): void {
-  if (typeof document === 'undefined') return;
-  mereni.push(`${new Date().toLocaleTimeString('cs-CZ')} ${proc}: ${zmerOkno()}`);
-  mereni.splice(0, mereni.length - 24);
+  vyrez.addEventListener('resize', naplanuj);
+  vyrez.addEventListener('scroll', naplanuj);
 }

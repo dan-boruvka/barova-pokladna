@@ -11,7 +11,6 @@ import type { Pokladna } from '../stav/pokladna';
 import { predejSoubor } from '../stav/soubor';
 import { Ikona } from './Ikony';
 import { mistNaDlazdice } from './Kasa';
-import { jeApple, mereni, zmerOkno } from './posun';
 
 const cislice = (v: string, delka: number): string => v.replace(/\D/g, '').slice(0, delka);
 
@@ -456,22 +455,6 @@ function LonskaData({ p }: { p: Pokladna }) {
   );
 }
 
-/** DOČASNÉ: výpis, podle kterého se na iPadu pozná, co po klávesnici nebo otočení zůstalo viset. */
-function MereniOkna() {
-  const [, prekresli] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => prekresli((n) => n + 1), 500);
-    return () => clearInterval(t);
-  }, []);
-  return (
-    <div style={{ fontSize: 14, lineHeight: 1.4, overflowWrap: 'anywhere' }}>
-      <b>Měření pro opravu na iPadu (dočasné)</b>
-      <div>teď: {zmerOkno()}</div>
-      {mereni.toReversed().map((r, i) => <div key={i}>{r}</div>)}
-    </div>
-  );
-}
-
 function Verze({ p }: { p: Pokladna }) {
   const [nova, setNova] = useState(false);
   const [stav, setStav] = useState<'' | 'stahuje' | 'chyba'>('');
@@ -490,7 +473,6 @@ function Verze({ p }: { p: Pokladna }) {
         </button>
       )}
       {stav === 'chyba' && <div class="chyba" role="alert">Aktualizace se nestáhla, pokladna běží dál na dosavadní verzi.</div>}
-      {jeApple() && <MereniOkna />}
     </div>
   );
 }
