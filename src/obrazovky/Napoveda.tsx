@@ -38,7 +38,7 @@ function UPultu() {
         <p>Pokladna řekne, kolik vrátit.</p>
       </Blok>
       <Blok nadpis="Podržení a PIN">
-        <p>Podržená dlaždice nabídne zdarma, akční cenu, variantu a vyprodáno. Chce PIN.</p>
+        <p>Podržená dlaždice nabídne zdarma, akční cenu, variantu a vyprodáno. Chce PIN. Bez výběru ji zavři křížkem.</p>
         <p>
           Po PINu je <b>Odemčeno</b>. Zamkne se po {sekund} s, tlačítkem Celkem nebo ťuknutím na pruh.
         </p>

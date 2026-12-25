@@ -4,7 +4,7 @@ import { platne } from '../logika/evidence';
 import { kc } from '../logika/format';
 import { novyRadek } from '../logika/objednavka';
 import { platnaCena } from '../logika/sortiment';
-import { DOTAZ_NAPOVEDY_MS, PRODLEVA_NABIDKY_MS, type Pokladna, type ZaPinem } from '../stav/pokladna';
+import { DOTAZ_NAPOVEDY_MS, type Pokladna, type ZaPinem } from '../stav/pokladna';
 import { Ikona } from './Ikony';
 import { Klavesnice } from './Klavesnice';
 
@@ -30,7 +30,7 @@ function obsah(p: Pokladna): { titul: string; barva?: number; volby: Volba[] } {
       if (!polozka) break;
       const pin = p.obraz.odemceno ? '' : 'PIN';
       const sPinem = (co: Extract<ZaPinem, { polozka: string }>['co'], nazev: string) => volby.push({ nazev, poznamka: pin, vyska: 68, tuk: () => p.sPinem({ co, polozka: polozka.id }) });
-      if (!polozka.vyprodano) volby.push({ nazev: 'Přidat k objednávce', poznamka: kc(platnaCena(polozka)), odpocet: PRODLEVA_NABIDKY_MS, hlavni: true, vyska: 88, tuk: () => p.markuj(polozka.id) });
+      if (!polozka.vyprodano) volby.push({ nazev: 'Přidat k objednávce', poznamka: kc(platnaCena(polozka)), hlavni: true, vyska: 88, tuk: () => p.markuj(polozka.id) });
       if (polozka.akcniCena !== undefined) sPinem('zrusAkcni', 'Zrušit akční cenu');
       else sPinem('akcni', 'Akční cena');
       sPinem('varianta', 'Přidat variantu');

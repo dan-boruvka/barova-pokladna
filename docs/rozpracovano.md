@@ -79,7 +79,7 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 *Dan ověřil 23. 12. 2026 na Androidu: akční cena, varianta přes podržení, vyprodáno.*
 
 **Hotovo, když:** Obsluha podrží topinku, dá *Akční cena*, PIN, 25 → další topinka stojí 25 Kč a v exportu je označená jako akční. Ťuknutí na šipku u topinky nabídne celou a poloviční.
-**Zvolil agent, ať se dá stavět (Dan opraví):** Prodleva kontextové nabídky je 5 s. Akční cena platí u položky s variantami jen pro výchozí variantu. Hromadné přepnutí na akční ceny se nestaví. Akční ceny a vyprodáno se samy zruší při začátku další akce.
+**Zvolil agent, ať se dá stavět (Dan opraví):** Akční cena platí u položky s variantami jen pro výchozí variantu. Hromadné přepnutí na akční ceny se nestaví. Akční ceny a vyprodáno se samy zruší při začátku další akce.
 
 **Rozhodl Dan:**
 - **Editor skupin a položek.** Položka dostane skupinu a cenu. Skupina má barvu, kterou jde vybrat (kvůli barvoslepým). Ikony ne, zabíraly by místo.
@@ -90,7 +90,7 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 **Ovládání na dlaždici (rozhodl Dan 21. 12. 2026):** **krátký stisk** dlaždice položku jen namarkuje. **Dlouhý stisk** vyvolá kontextovou nabídku s volbami **Akční cena**, **Zrušit akční cenu**, **Přidat variantu**, **Oblíbená / Zrušit oblíbenou**, **Položka zdarma**, **Vyprodáno / Na skladě**. Akční cena se tedy nastavuje **po položkách**.
 **Varianta** *(nový pojem, návrh)*: odrůda položky, např. *Topinka celá / poloviční*.
 **Kontextová nabídka a PIN (rozhodl Dan 21. 12. 2026):**
-1. **První volba je „Přidat k objednávce“.** Kontextová nabídka má **časovou prodlevu**: když obsluha nic nevybere, položka se po chvíli sama přidá k objednávce. Omylem podržená dlaždice tedy funguje jako obyčejné namarkování.
+1. **První volba je „Přidat k objednávce“.** Nabídka **nemá časovač**: zůstane otevřená, dokud obsluha nevybere volbu nebo ji nezavře křížkem (rozhodl Dan 25. 12. 2026 po konzultaci s číšníkem; ruší dřívější přidání samo po 5 s). Viz bod *Podržení položky bez časovače*.
 2. Všechny ostatní volby chtějí PIN. PIN se zadá u první editované položky, **další položky už PIN nechtějí**. **Zamyká až tlačítko Celkem** nebo 15 s nečinnosti (jednotné pravidlo, rozhodl Dan 21. 12. 2026; nahrazuje dřívější „zamkne se prvním namarkováním“). Scénáře viz bod *Položka zdarma*.
 3. Kontextová nabídka **pracuje vždy jen s tou jednou položkou**, do celkové konfigurace (administrace) neleze.
 *Proč:* obsluha může před koncem akce rychle projít několik položek a dát jim akční cenu bez opakovaného PINu, a pokladna se zamkne s nejbližším Celkem.
@@ -98,10 +98,29 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 *Riziko (agent):* šipka je menší cíl; ve spěchu hrozí ťuknutí vedle a namarkování výchozí varianty místo poloviční. Oprava jde přes hada, velikost šipky ověřit na tabletu.
 **Varianta ve statistice (rozhodl Dan):** **zvlášť** (*Topinka celá 40, Topinka ½ 30*). *Návrh agenta:* v listu *Souhrn* k tomu mezisoučet za položku (*Topinka 70*), ať jde odhadnout nákup.
 **Otevřené:**
-- Délka prodlevy kontextové nabídky (návrh má 5 s, doladí se na tabletu).
 - Akční cena a varianty: v návrhu má každá varianta svou cenu, ale akční cena platí jen pro výchozí variantu. Stačí to?
 - Hromadné přepnutí všech na akční ceny naráz ještě potřeba je, nebo stačí po položkách?
 - Vrátit se po akci na původní ceny?
+
+### 🟠 ke kontrole — Podržení položky bez časovače
+
+**Hotovo, když:**
+1. Obsluha podrží svařák, pustí ho a 10 s nic nedělá → nabídka je pořád otevřená a objednávka prázdná. Ťukne *Přidat k objednávce* → svařák přibude jednou.
+2. Na iPadu podrží dlaždici desetkrát po sobě, různě dlouho a i dvěma prsty → nabídka po puštění nikdy nezmizí a nic se samo nenamarkuje.
+3. Omylem podržená dlaždice → křížek nabídku zavře a objednávka se nezmění.
+4. Odemčená pokladna → podržet dlaždici, zavřít nabídku křížkem → odpočet na pruhu běží dál a po něm blikne „Zamknuto“.
+
+**Rozhodl Dan (25. 12. 2026, po konzultaci s číšníkem):** časovač při podržení položky se ruší, další akce je jen výběrem z nabídky. Platí i pro vyprodanou položku (její nabídka se po 5 s sama zavírala). Dotaz *Zobrazit nápovědu?* odpočet má dál.
+
+**Chyba: nabídka na iPadu někdy po puštění položky zmizí** (nahlásil Dan 25. 12. 2026)
+- **Zopakováno v prohlížeči na počítači (agent), pokaždé:** (a) dlaždici drží dva prsty a postupně se zvednou; (b) prohlížeč po zvednutí prstu pošle ještě vlastní ťuknutí; (c) prst drží déle než 5 s, tedy starý časovač. Ve všech případech nabídka zmizela a položka se **namarkovala**.
+- **Příčina:** `usePodrzeni` po dlouhém stisku ignoroval jen první ťuknutí, druhé už vzal jako běžné namarkování. U (b) mohlo ťuknutí trefit i volbu, která se pod prstem právě objevila.
+- **Která z cest nastává na iPadu, ověřené není** (počítač dotyky iPadu neumí napodobit). Oprava zavírá všechny tři.
+- **Řešení:** `src/obrazovky/podrzeni.ts`: po dlouhém stisku se ignorují všechna ťuknutí, dokud se obrazovky nedotkne nový prst. Platí i pro podržení tlačítka *Administrace* (kasa).
+
+**Zamykání (rozhodl Dan 25. 12. 2026):** po zavření nabídky odpočet zamčení běží dál, zmizet mělo jen automatické namarkování. Dokud je nabídka otevřená, odpočet stojí jako u každé karty; po zavření pokračuje tam, kde se zastavil.
+**Citlivá volba (rozhodl Dan 25. 12. 2026):** buď obsluha zadá PIN a po zavření karty běží odpočet, nebo PIN nezadá a pokladna je pořád zamčená. Třetí stav není.
+*Důsledek (agent):* nabídka, kterou nikdo nezavře, nechá už odemčenou pokladnu odemčenou; Dan o tom ví.
 
 ### 🟠 ke kontrole — Import sortimentu
 
@@ -137,7 +156,6 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 *Postřehy agenta:*
 - Nápověda musí být **v aplikaci**, ne odkaz na web. Pokladna běží bez internetu.
 - Otazník bere místo dlaždicím. Nejméně překáží v pruhu s nadpisem *Objednávka*, kde je teď tlačítko *Administrace*. Na telefonu tam ale místo skoro není.
-- Dotaz s odpočtem se chová stejně jako *Přidat k objednávce* po dlouhém stisku. Obsluha ho tedy už zná.
 **Kdo ji čte (Dan 23. 12. 2026):** obojí, brigádník u pultu i ten, kdo akci chystá.
 **Rozhodl Dan (23. 12. 2026), podle návrhu agenta:** jedna nápověda ve dvou částech, obě jde číst bez PINu (čtení nic nezmění).
 - **U pultu:** jedna obrazovka bez posouvání, krátké věty: namarkovat, zaplatit hotově / QR, opravit před zaplacením (řádek objednávky, *Zpět*), opravit po zaplacení (had), co znamená pruh *Odemčeno* a *Akce je uzavřená*. Otevře ji otazník na hlavní obrazovce.

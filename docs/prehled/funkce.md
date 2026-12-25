@@ -66,7 +66,7 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 | Tisk ceníku ze sortimentu | ✅ |
 | Akční ceny těsně před koncem, aby se doprodalo | ✅ |
 | Nový sortiment vzniká z loňského (stejné názvy, ať jdou roky porovnat) | ✅ |
-| Dlouhý stisk dlaždice → kontextová nabídka: Přidat k objednávce (sama po prodlevě), Akční cena, Zrušit akční cenu, Přidat variantu, Položka zdarma, Vyprodáno | ✅ |
+| Dlouhý stisk dlaždice → kontextová nabídka: Přidat k objednávce, Akční cena, Zrušit akční cenu, Přidat variantu, Položka zdarma, Vyprodáno | ✅ |
 | Akční cena se nastavuje po položkách | ✅ |
 | Varianty (topinka celá / poloviční, panák velký / malý): dělená dlaždice, ťuknutí = výchozí varianta, šipka = výběr | ✅ |
 | Varianty ve statistice zvlášť | ✅ |
@@ -172,7 +172,7 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 | **Administrace:** bez časového limitu, zamkne se až **Uložit** | ✅ |
 | Pruh *Odemčeno, zamkne se za X s*; ťuknutí na něj zamkne hned | ✅ |
 | Odpočet 15 s se obnoví po každé akci, i po namarkování; během otevřené karty stojí | 🎨 |
-| Prodleva kontextové nabídky 5 s (proužek odpočtu na *Přidat k objednávce*) | 🎨 |
+| Kontextová nabídka nemá časovač, zavře ji jen volba nebo křížek | ✅ |
 | Administrace (i výběr / vklad do kasy) jde otevřít jen při prázdné objednávce | 🎨 |
 | PIN je v administraci po prvním prodeji jen ke čtení (návrh ho nechával přepsat) | ✅ |
 | Ručně se zamyká *Celkem* u prázdné objednávky nebo ťuknutím na pruh s odpočtem (blikne „Zamknuto“) | ✅ |

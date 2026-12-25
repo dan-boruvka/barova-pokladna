@@ -74,6 +74,25 @@ describe('PIN a zamykání', () => {
     expect(p.obraz).toMatchObject({ odemceno: false, hlaska: 'Zamknuto' });
     expect(p.polozka('grog')!.vyprodano).toBe(true);
   });
+  it('otevřená nabídka odpočet zamčení zastaví, po zavření doběhne', () => {
+    p.sPinem({ co: 'sklad', polozka: 'grog' }); pin('1234');
+    vi.advanceTimersByTime(5000);
+    p.otevriNabidku('svarak'); vi.advanceTimersByTime(60000);
+    expect(p.obraz.odemceno).toBe(true);
+    p.zavriKartu(); vi.advanceTimersByTime(NECINNOST_MS - 6000);
+    expect(p.obraz.odemceno).toBe(true);
+    vi.advanceTimersByTime(1000);
+    expect(p.obraz).toMatchObject({ odemceno: false, hlaska: 'Zamknuto', objednavka: [] });
+  });
+  it('citlivá volba: bez PINu zůstane zamčeno, s PINem běží po zavření karty celý odpočet', () => {
+    p.otevriNabidku('svarak'); p.sPinem({ co: 'akcni', polozka: 'svarak' }); p.stiskni('1'); p.zavriKartu();
+    expect(p.obraz).toMatchObject({ odemceno: false, karta: null });
+    p.otevriNabidku('svarak'); p.sPinem({ co: 'akcni', polozka: 'svarak' }); pin('1234');
+    expect(p.obraz.karta).toMatchObject({ typ: 'castka', ucel: 'akcni' });
+    vi.advanceTimersByTime(60000); p.zavriKartu();
+    vi.advanceTimersByTime(NECINNOST_MS - 1000); expect(p.obraz.odemceno).toBe(true);
+    vi.advanceTimersByTime(1000); expect(p.obraz).toMatchObject({ odemceno: false, hlaska: 'Zamknuto' });
+  });
   it('ruční zamknutí nechá rozpracovanou objednávku a další volba chce PIN znovu', () => {
     p.sPinem({ co: 'zdarma', polozka: 'grog' }); pin('1234');
     p.zamkni();
@@ -91,13 +110,16 @@ describe('PIN a zamykání', () => {
     p.otevriAdministraci(); expect(p.obraz.pohled).toBe('kasa');
     p.sPinem({ co: 'vyber' }); expect(p.obraz.karta).toMatchObject({ typ: 'pin' });
   });
-  it('podržená dlaždice se po prodlevě sama namarkuje, vyprodaná ne', () => {
-    p.otevriNabidku('svarak'); vi.advanceTimersByTime(5000);
+  it('nabídka podržené dlaždice čeká na volbu, sama nic nenamarkuje ani se nezavře', () => {
+    p.otevriNabidku('svarak'); vi.advanceTimersByTime(60000);
+    expect(p.obraz).toMatchObject({ karta: { typ: 'nabidka', polozka: 'svarak' }, objednavka: [] });
+    p.markuj('svarak');
+    expect(p.obraz.karta).toBeNull();
     expect(p.soucet).toBe(50);
     p.zmenSortiment({ ...p.stav.sortiment, polozky: p.stav.sortiment.polozky.map((x) => ({ ...x, vyprodano: true })) });
-    p.otevriNabidku('grog'); vi.advanceTimersByTime(5000);
+    p.otevriNabidku('grog'); vi.advanceTimersByTime(60000);
     expect(p.soucet).toBe(50);
-    expect(p.obraz.karta).toBeNull();
+    expect(p.obraz.karta).toMatchObject({ typ: 'nabidka', polozka: 'grog' });
   });
   it('PIN jde změnit před prvním prodejem a po uzavření, jinak ne', () => {
     p.zmenPin('1111'); expect(p.stav.akce.pin).toBe('1111');

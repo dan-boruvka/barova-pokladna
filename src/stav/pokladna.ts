@@ -11,8 +11,6 @@ import type { Zmena } from './uloziste';
 
 /** Malý administrační režim se zamkne po takové nečinnosti (rozhodl Dan, doladí se na tabletu). */
 export const NECINNOST_MS = 15_000;
-/** Za jak dlouho se podržená položka sama přidá k objednávce. */
-export const PRODLEVA_NABIDKY_MS = 5_000;
 /** Za jak dlouho sám zmizí dotaz, jestli zobrazit nápovědu (rozhodl Dan). */
 export const DOTAZ_NAPOVEDY_MS = 5_000;
 
@@ -90,7 +88,7 @@ export class Pokladna {
   obraz: Obraz = prazdnyObraz();
   private posluchaci = new Set<() => void>();
   private hlaskaCasovac?: ReturnType<typeof setTimeout>;
-  private nabidkaCasovac?: ReturnType<typeof setTimeout>;
+  private dotazCasovac?: ReturnType<typeof setTimeout>;
   private zamekCasovac?: ReturnType<typeof setInterval>;
   /** Akce byla právě znovu otevřená; ohlásí se až po prvním připsaném prodeji. */
   private ohlasitOtevreni = false;
@@ -212,7 +210,7 @@ export class Pokladna {
   // --- Markování ---
 
   private vloz(r: Radek): void {
-    clearTimeout(this.nabidkaCasovac);
+    clearTimeout(this.dotazCasovac);
     this.zmen({
       objednavka: O.pridej(this.obraz.objednavka, r),
       posledniKlic: r.klic,
@@ -366,29 +364,28 @@ export class Pokladna {
   // --- Karty, PIN a kontextová nabídka ---
 
   zavriKartu(): void {
-    clearTimeout(this.nabidkaCasovac);
+    clearTimeout(this.dotazCasovac);
     this.zmen({ karta: null, zadani: '', nazevVarianty: '' });
   }
 
+  /** Nemá časovač: zavře ji jen volba nebo křížek (rozhodl Dan). */
   otevriNabidku(id: string): void {
-    const p = this.polozka(id);
-    if (!p) return;
-    clearTimeout(this.nabidkaCasovac);
+    if (!this.polozka(id)) return;
+    clearTimeout(this.dotazCasovac);
     this.zmen({ karta: { typ: 'nabidka', polozka: id } });
-    this.nabidkaCasovac = setTimeout(() => (p.vyprodano ? this.zavriKartu() : this.markuj(id)), PRODLEVA_NABIDKY_MS);
   }
   otevriVarianty(id: string): void {
     this.zmen({ karta: { typ: 'varianty', polozka: id } });
   }
   /** Otazník na hlavní obrazovce: napřed dotaz, ten sám zmizí, kdyby se ťuklo omylem. */
   otevriDotazNapovedy(): void {
-    clearTimeout(this.nabidkaCasovac);
+    clearTimeout(this.dotazCasovac);
     this.zmen({ karta: { typ: 'dotazNapovedy' } });
-    this.nabidkaCasovac = setTimeout(() => this.zavriKartu(), DOTAZ_NAPOVEDY_MS);
+    this.dotazCasovac = setTimeout(() => this.zavriKartu(), DOTAZ_NAPOVEDY_MS);
   }
   /** Nápověda nic nemění: rozdělaná objednávka i otevřená administrace na ni počkají. */
   ukazNapovedu(cast: CastNapovedy): void {
-    clearTimeout(this.nabidkaCasovac);
+    clearTimeout(this.dotazCasovac);
     const zpet = this.obraz.pohled === 'napoveda' ? this.obraz.napoveda.zpet : this.obraz.pohled === 'administrace' ? 'administrace' : 'kasa';
     this.zmen({ pohled: 'napoveda', napoveda: { cast, zpet }, karta: null });
   }
@@ -407,7 +404,7 @@ export class Pokladna {
   }
 
   sPinem(pak: ZaPinem): void {
-    clearTimeout(this.nabidkaCasovac);
+    clearTimeout(this.dotazCasovac);
     if (this.obraz.odemceno && 'polozka' in pak) return this.proved(pak);
     this.zmen({ karta: { typ: 'pin', pak, spatne: false }, zadani: '' });
   }

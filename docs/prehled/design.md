@@ -105,7 +105,7 @@ Zóny obrazovky (rozhodnuto, rozmístění k návrhu):
 ### I. Kontextová nabídka na dlaždici (dlouhý stisk)
 
 **Rozhodnuto:** podržení dlaždice otevře nabídku jen pro tuto položku:
-1. **Přidat k objednávce** (první volba; když obsluha nic nevybere, po chvíli se položka přidá sama, takže omylem podržená dlaždice nic nezkazí)
+1. **Přidat k objednávce** (první volba; nabídka nemá časovač, zavře ji jen volba nebo křížek)
 2. **Akční cena** / **Zrušit akční cenu**
 3. **Přidat variantu**
 4. **Položka zdarma**
@@ -113,7 +113,7 @@ Zóny obrazovky (rozhodnuto, rozmístění k návrhu):
 
 Volby 2 až 5 chtějí **PIN**. Po zadání je pokladna v **malém administračním režimu**: další položky už PIN nechtějí. Zamkne se tlačítkem *Celkem* ťuknutím na pruh s odpočtem nebo po 15 s nečinnosti; na displeji krátce **blikne „Zamknuto“**.
 
-**K návrhu:** podoba nabídky (vyskakovací panel u dlaždice?), ukazatel odpočtu prodlevy u volby 1, zadání PINu (číselník), jak je vidět, že je pokladna odemčená, a bliknutí „Zamknuto“.
+**K návrhu:** podoba nabídky (vyskakovací panel u dlaždice?), zadání PINu (číselník), jak je vidět, že je pokladna odemčená, a bliknutí „Zamknuto“.
 
 ### J. Administrace
 
