@@ -4,18 +4,18 @@ import { hlidejPosun } from '../src/obrazovky/posun';
 /** Náhrada okna iPadu: výška 800, klávesnice zabere 400 a okno se kvůli ní posune o 300. */
 function tablet(apple = true) {
   const vyrez = Object.assign(new EventTarget(), { height: 800, offsetTop: 0, scale: 1 });
-  const document = Object.assign(new EventTarget(), { activeElement: null as { tagName: string } | null });
+  const document = Object.assign(new EventTarget(), { activeElement: null as { tagName: string; blur?: () => void } | null });
   const prekresli = vi.fn();
   const zmensi = vi.fn();
   const okno = Object.assign(new EventTarget(), { navigator: apple ? { standalone: true } : {}, innerHeight: 800, scrollY: 0, visualViewport: vyrez, document, scrollTo: vi.fn(() => void (okno.scrollY = vyrez.offsetTop = 0)) });
   hlidejPosun(okno as unknown as Window, prekresli, zmensi);
-  return {
+  const t = {
     okno,
     vyrez,
     prekresli,
     zmensi,
     pis() {
-      document.activeElement = { tagName: 'INPUT' };
+      document.activeElement = { tagName: 'INPUT', blur: () => t.opust() };
       vyrez.height = 400;
       okno.scrollY = 300;
       vyrez.dispatchEvent(new Event('resize'));
@@ -29,6 +29,7 @@ function tablet(apple = true) {
       vyrez.dispatchEvent(new Event('resize'));
     },
   };
+  return t;
 }
 
 beforeEach(() => void vi.useFakeTimers());
@@ -129,5 +130,36 @@ describe('posun okna po klávesnici tabletu', () => {
     t.okno.dispatchEvent(new Event('orientationchange'));
     vi.runAllTimers();
     expect(t.zmensi).not.toHaveBeenCalled();
+  });
+  it('když iPad po schování klávesnice nechá pole vybrané, opustí ho a stránku překreslí', () => {
+    const t = tablet();
+    t.pis();
+    vi.runAllTimers();
+    t.schovej();
+    vi.runAllTimers();
+    expect(t.okno.document.activeElement?.tagName).toBe('BODY');
+    expect(t.prekresli).toHaveBeenCalled();
+  });
+  it('klávesnici, která jen problikne, nebere jako schovanou', () => {
+    const t = tablet();
+    t.pis();
+    vi.runAllTimers();
+    t.schovej();
+    vi.advanceTimersByTime(200);
+    t.pis();
+    vi.runAllTimers();
+    expect(t.okno.document.activeElement?.tagName).toBe('INPUT');
+    expect(t.prekresli).not.toHaveBeenCalled();
+  });
+  it('s připojenou klávesnicí a na Androidu zůstane pole vybrané', () => {
+    const pripojena = tablet();
+    pripojena.okno.document.activeElement = { tagName: 'INPUT' };
+    pripojena.okno.document.dispatchEvent(new Event('focusin'));
+    const android = tablet(false);
+    android.pis();
+    vi.runAllTimers();
+    android.schovej();
+    vi.runAllTimers();
+    for (const t of [pripojena, android]) expect(t.okno.document.activeElement?.tagName).toBe('INPUT');
   });
 });

@@ -46,17 +46,29 @@ export function hlidejPosun(okno: Window = window, prekresli: () => void = prekr
   let casovace: ReturnType<typeof setTimeout>[] = [];
   let kPrekresleni = false;
   let otoceno = false;
+  let psaloSe = false;
   if (apple) zmensi();
 
-  const vrat = (posledni: boolean) => {
-    const vPoli = okno.document.activeElement?.tagName === 'INPUT';
+  const vrat = (pokus: number) => {
+    const posledni = pokus === POKUSY_MS.length - 1;
+    const pole = okno.document.activeElement as HTMLElement | null;
+    const vPoli = pole?.tagName === 'INPUT';
     if (vyrez.scale > 1.01) {
       if (otoceno) zmensi();
       return; // zvětšeno prsty, posun je záměr; po zmenšení přijde událost výřezu a kontrola se zopakuje
     }
     if (posledni) otoceno = false;
-    if (vPoli && vyrez.height < okno.innerHeight - KLAVESNICE_PX) return; // píše se
+    if (vPoli && vyrez.height < okno.innerHeight - KLAVESNICE_PX) {
+      psaloSe = true;
+      return;
+    }
     if (okno.scrollY > 0 || vyrez.offsetTop > 0) okno.scrollTo(0, 0);
+    // iPad po schování klávesnice nechá pole vybrané. Opuštění pole (focusout) spustí překreslení.
+    // Až od druhého pokusu, ať se klávesnice, která jen problikne, nebere jako schovaná.
+    if (apple && psaloSe && pokus > 0) {
+      psaloSe = false;
+      if (vPoli) return pole!.blur();
+    }
     if (!kPrekresleni || vPoli) return; // překreslení by poli vzalo kurzor
     prekresli();
     if (posledni) kPrekresleni = false;
@@ -66,7 +78,7 @@ export function hlidejPosun(okno: Window = window, prekresli: () => void = prekr
     casovace = POKUSY_MS.map((ms, i) =>
       setTimeout(() => {
         if (apple) zapisMereni(`${proc} +${ms}`);
-        vrat(i === POKUSY_MS.length - 1);
+        vrat(i);
         if (apple) zapisMereni('  po opravě');
       }, ms),
     );
