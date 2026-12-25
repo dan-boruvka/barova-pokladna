@@ -38,9 +38,9 @@ function UPultu() {
         <p>Pokladna řekne, kolik vrátit.</p>
       </Blok>
       <Blok nadpis="Podržení a PIN">
-        <p>Podržená dlaždice nabídne zdarma, akční cenu, variantu a vyprodáno. Chce PIN. Bez výběru ji zavři křížkem.</p>
+        <p>Podržená dlaždice nabídne na PIN akční cenu, variantu, oblíbenou, zdarma a vyprodáno. Nabídku zavře křížek.</p>
         <p>
-          Po PINu je <b>Odemčeno</b>. Zamkne se po {sekund} s, tlačítkem Celkem nebo ťuknutím na pruh.
+          Po PINu je <b>Odemčeno</b>. Zamkne se po {sekund}&nbsp;s nečinnosti, tlačítkem Celkem nebo ťuknutím na pruh.
         </p>
       </Blok>
       <Blok nadpis="Kasa a administrace">
@@ -66,6 +66,7 @@ function PripravaAkce() {
       <Blok nadpis="2. PIN a akce">
         <p>V části <b>Akce</b> nastav název, PIN ze 4 číslic a počáteční stav kasy. Bez PINu se neprodává.</p>
         <p>Po prvním prodeji jde PIN změnit až po uzavření akce. Předej ho někomu, kdo zůstane do konce. Zapomenutý PIN obnovit nejde.</p>
+        <p>Na iPadu pole po schování klávesnice ztratí zvýraznění, napsaný text zůstane. Zbude-li na okraji tmavý pruh, otoč tablet a zase zpátky.</p>
       </Blok>
       <Blok nadpis="3. Sortiment">
         <p>Skupiny mají vlastní barvu, položky cenu. Varianty mají vlastní cenu, třeba topinka celá a poloviční.</p>
