@@ -6,12 +6,14 @@ function tablet(apple = true) {
   const vyrez = Object.assign(new EventTarget(), { height: 800, offsetTop: 0, scale: 1 });
   const document = Object.assign(new EventTarget(), { activeElement: null as { tagName: string } | null });
   const prekresli = vi.fn();
+  const zmensi = vi.fn();
   const okno = Object.assign(new EventTarget(), { navigator: apple ? { standalone: true } : {}, innerHeight: 800, scrollY: 0, visualViewport: vyrez, document, scrollTo: vi.fn(() => void (okno.scrollY = vyrez.offsetTop = 0)) });
-  hlidejPosun(okno as unknown as Window, prekresli);
+  hlidejPosun(okno as unknown as Window, prekresli, zmensi);
   return {
     okno,
     vyrez,
     prekresli,
+    zmensi,
     pis() {
       document.activeElement = { tagName: 'INPUT' };
       vyrez.height = 400;
@@ -109,5 +111,23 @@ describe('posun okna po klávesnici tabletu', () => {
     t.okno.dispatchEvent(new Event('orientationchange'));
     vi.runAllTimers();
     expect(t.prekresli).not.toHaveBeenCalled();
+  });
+  it('přiblížení, které zůstane po otočení, iPad zruší i s vybraným polem', () => {
+    const t = tablet();
+    t.pis();
+    t.schovej();
+    vi.runAllTimers();
+    t.zmensi.mockClear();
+    t.vyrez.scale = 1.34;
+    t.okno.dispatchEvent(new Event('orientationchange'));
+    vi.runAllTimers();
+    expect(t.zmensi).toHaveBeenCalled();
+  });
+  it('Android zvětšení nemění', () => {
+    const t = tablet(false);
+    t.vyrez.scale = 1.34;
+    t.okno.dispatchEvent(new Event('orientationchange'));
+    vi.runAllTimers();
+    expect(t.zmensi).not.toHaveBeenCalled();
   });
 });

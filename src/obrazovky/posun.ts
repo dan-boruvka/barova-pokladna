@@ -30,16 +30,31 @@ export function prekresliStranku(): void {
   html.style.height = '';
 }
 
-export function hlidejPosun(okno: Window = window, prekresli: () => void = prekresliStranku): void {
+const VIEWPORT = 'width=device-width, initial-scale=1, maximum-scale=';
+
+/** iPad po otočení nechá stránku přiblíženou a pravý okraj uřízne. Změna hranice ho donutí zvětšení přepočítat. */
+export function zrusZvetseni(): void {
+  const meta = document.querySelector<HTMLMetaElement>('meta[name=viewport]')!;
+  meta.content = VIEWPORT + '1.01';
+  requestAnimationFrame(() => (meta.content = VIEWPORT + '1'));
+}
+
+export function hlidejPosun(okno: Window = window, prekresli: () => void = prekresliStranku, zmensi: () => void = zrusZvetseni): void {
   const vyrez = okno.visualViewport;
   if (!vyrez) return;
   const apple = jeApple(okno);
   let casovace: ReturnType<typeof setTimeout>[] = [];
   let kPrekresleni = false;
+  let otoceno = false;
+  if (apple) zmensi();
 
   const vrat = (posledni: boolean) => {
     const vPoli = okno.document.activeElement?.tagName === 'INPUT';
-    if (vyrez.scale > 1.01) return; // zvětšeno prsty, posun je záměr
+    if (vyrez.scale > 1.01) {
+      if (otoceno) zmensi();
+      return; // zvětšeno prsty, posun je záměr; po zmenšení přijde událost výřezu a kontrola se zopakuje
+    }
+    if (posledni) otoceno = false;
     if (vPoli && vyrez.height < okno.innerHeight - KLAVESNICE_PX) return; // píše se
     if (okno.scrollY > 0 || vyrez.offsetTop > 0) okno.scrollTo(0, 0);
     if (!kPrekresleni || vPoli) return; // překreslení by poli vzalo kurzor
@@ -63,7 +78,7 @@ export function hlidejPosun(okno: Window = window, prekresli: () => void = prekr
     naplanuj('konec psaní');
   });
   okno.addEventListener('orientationchange', () => {
-    kPrekresleni = apple;
+    kPrekresleni = otoceno = apple;
     naplanuj('otočení');
   });
   vyrez.addEventListener('resize', () => naplanuj('výřez'));

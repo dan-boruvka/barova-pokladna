@@ -77,8 +77,10 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 - **Nepřeskládané rozložení, zopakováno na počítači:** psát v administraci → otočit tablet s otevřenou klávesnicí → schovat ji tak, že pole zůstane vybrané → *Uložit*. Pokladna na výšku zůstala rozložená pro nízkou obrazovku. *Příčina:* aplikace při psaní změnu výšky schválně ignoruje a po psaní ji nedohnala. *Oprava:* `App.tsx` plochu přeměří po opuštění pole a při přechodu na jinou obrazovku. Jestli Dan na iPadu narazil právě na tohle, ověřené není.
 - **Pruh, druhý pokus (na počítači zopakovat nejde):** WebKit má pro instalované aplikace na iPadu otevřenou chybu [254861](https://bugs.webkit.org/show_bug.cgi?id=254861): nové rozměry po schování klávesnice hlásí se zpožděním. `posun.ts` proto kontroluje okno třikrát během první sekundy a po psaní i po otočení stránku na iPadu překreslí (Danův návrh). Dokud je vybrané pole, nepřekresluje, zmizel by kurzor. Android nepřekresluje.
 - **Dočasný výpis pro iPad:** v administraci pod *Verze pokladny* je měření okna (`mereni` v `posun.ts`, `MereniOkna` v `Administrace.tsx`). Když pruh zůstane, Dan ho vyfotí a oprava se udělá podle čísel. **Až bude chyba opravená, výpis smazat.** Pokud nepomůže ani tohle, třetí oprava patří do nového sezení i s výpisem.
+- **Zkouška 25. 12. 2026 (Dan, verze 291a417):** **pruh se na iPadu už neobjevuje.** Po otočení se ale administrace nevejde na obrazovku, vpravo je uříznutá, na výšku i na šířku.
+- **Přiblížení po otočení (změřeno na iPadu):** po otočení na šířku má stránka i pokladna správných 1112×814, ale zvětšení je 1,34 a vidět je jen 829×607. Rozložení je tedy v pořádku, iPad jen nechal stránku přiblíženou. Při měření bylo vybrané pole. *Oprava:* `posun.ts` na iPadu nastaví stránce nejvyšší zvětšení 1 a po otočení zbylé přiblížení zruší. *Důsledek:* v pokladně na iPadu nejspíš nepůjde stránku zvětšit prsty (zvolil agent, Dan opraví). Android se nemění.
 - **Hotovo, když, navíc:**
-  5. Po otočení tabletu, i během psaní a těsně po něm, se administrace i pokladna přeskládají podle nové orientace.
+  5. Po otočení tabletu, i během psaní a těsně po něm, se administrace i pokladna přeskládají podle nové orientace a vejdou se celé na obrazovku.
 
 ### 🟠 ke kontrole — Sortiment: skupiny, položky, ceny
 
