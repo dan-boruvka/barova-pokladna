@@ -1,6 +1,6 @@
 # Barová pokladna: přehled vlastností (funkční část)
 
-Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](../design/README.md)). Výtah z [docs/rozpracovano.md](../rozpracovano.md), nic nového se tu nerozhoduje. První verze je postavená, všechny body jsou 🟠 ke kontrole; co u otevřených otázek zvolil agent, je v rozpracovano.md na řádku *Zvolil agent*. Vzhled a podoba obrazovek jsou zvlášť v [design.md](design.md).
+Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](../design/README.md)). Výtah z [docs/rozpracovano.md](../rozpracovano.md), nic nového se tu nerozhoduje. První verze je postavená, body jsou 🟠 ke kontrole; hotová pravidla s důvody jsou v [chovani.md](../chovani.md); co u otevřených otázek zvolil agent, je v rozpracovano.md na řádku *Zvolil agent*. Vzhled a podoba obrazovek jsou zvlášť v [design.md](design.md).
 
 **Značky ve sloupci „Stav“:** ✅ rozhodl Dan · 💡 návrh agenta (čeká na potvrzení) · 🎨 přišlo z návrhu vzhledu (čeká na potvrzení) · ❓ otevřená otázka · ⚠️ návrh si odporuje s domluveným
 
@@ -45,7 +45,8 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 | Funguje offline | ✅ |
 | Tablet iPad i Android; telefon možná později | ✅ |
 | Instalace na plochu jako PWA (celá obrazovka bez lišty prohlížeče) | ✅ |
-| Na výšku i na šířku | ✅ |
+| Na výšku i na šířku; po otočení, i během psaní, se obrazovka přeskládá a vejde celá ([K4, K5](../chovani.md)) | ✅ |
+| Po schování klávesnice na obrazovce se stránka vrátí na místo; na iPadu se přitom zruší výběr pole ([K1 až K3](../chovani.md)) | ✅ |
 | Data v prohlížeči (IndexedDB / localStorage), do souboru se jen exportuje | 💡 |
 | Stránka na webu, jednou otevřená online a nainstalovaná; pak běží offline | 💡 |
 | Hostování GitHub Pages (HTTPS zdarma, nová verze po každém pushi) | 💡 |

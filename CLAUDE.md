@@ -7,6 +7,7 @@
 | navazuješ na práci („pokračuj“) | [docs/rozpracovano.md](docs/rozpracovano.md) | — |
 | diskuse o podobě aplikace | [docs/rozpracovano.md](docs/rozpracovano.md), slovník níž | kód: dokud není podoba domluvená, nic se nestaví |
 | stavba bodu 🟡 | bod v [docs/rozpracovano.md](docs/rozpracovano.md) a jeho řádek „Hotovo, když:“, pak `src/stav/pokladna.ts` | body bez štítku 🟡 |
+| podržení položky, klávesnice na obrazovce, otáčení tabletu | [docs/chovani.md](docs/chovani.md) (pravidla P a K) | chování iPadu neopravuj odhadem, ověří ho jen skutečný iPad |
 | výpočty, evidence, export, import | `src/logika/` a `testy/` | názvy listů a sloupců exportu: čte je import i loňské soubory |
 | vzhled | `src/obrazovky/`, předloha je v [docs/design/](docs/design/README.md) | — |
 | provoz bez internetu, aktualizace | `src/stav/offline.ts`, `public/sw.js` | `sw.js` nemá sám nic stahovat ani vyměňovat |
@@ -32,7 +33,7 @@
 - `src/logika/`: čisté funkce bez obrazovky. `typy.ts` je datový model, `evidence.ts` prodeje, had a kasa, `akce.ts` životní cyklus akce, `rozlozeni.ts` dlaždice.
 - `src/stav/pokladna.ts`: třída `Pokladna`, jediné místo, kde se mění stav. `stav` a `prodeje` se ukládají, `obraz` je jen to, co je zrovna na obrazovce. Trvalá data mění jen metoda `zapis`.
 - `src/stav/uloziste.ts`: IndexedDB, stav jako jeden záznam, prodeje po kusech, vše v jedné transakci.
-- `src/obrazovky/`: `Kasa.tsx` (pokladna), `Karta.tsx` (nabídky, PIN, číselník), `Administrace.tsx`. Dotyky na pokladně vyhodnocuje `tuknuti.ts` (každý prst zvlášť), ne prohlížeč; oblast, která se posouvá, musí mít `data-posuv`. Připojenou klávesnici obsluhuje `klavesy.ts`. Posun okna, který na iPadu zůstane po klávesnici na obrazovce, vrací `posun.ts`. Texty nápovědy jsou v `Napoveda.tsx`: změna chování znamená i změnu nápovědy.
+- `src/obrazovky/`: `Kasa.tsx` (pokladna), `Karta.tsx` (nabídky, PIN, číselník), `Administrace.tsx`. Dotyky na pokladně vyhodnocuje `tuknuti.ts` (každý prst zvlášť), ne prohlížeč; oblast, která se posouvá, musí mít `data-posuv`. Připojenou klávesnici obsluhuje `klavesy.ts`. Posun a přiblížení okna, které na iPadu zůstane po klávesnici na obrazovce a po otočení, ruší `posun.ts` (pravidla K v `docs/chovani.md`). Texty nápovědy jsou v `Napoveda.tsx`: změna chování znamená i změnu nápovědy.
 
 ## Pravidla kódu
 

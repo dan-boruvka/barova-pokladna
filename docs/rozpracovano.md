@@ -12,7 +12,7 @@ Co se probírá, co se rozhodlo a co čeká na koho. Každý bod (nadpis `###`) 
 
 ## Kde to stojí (22. 12. 2026)
 
-**Dan dal pokyn stavět** („může být veřejný, commit, push a můžeš začít stavět“), první verze je postavená a všechny body jsou 🟠 ke kontrole. Co bylo v bodech ještě *Otevřené*, má na začátku bodu řádek *Zvolil agent*; otázky zůstaly níž v bodě, ať je vidět, z čeho se vybíralo.
+**Dan dal pokyn stavět** („může být veřejný, commit, push a můžeš začít stavět“), první verze je postavená, body se zkoušejí postupně (stav je na štítku u bodu). Hotové body se přesouvají do [chovani.md](chovani.md). Co bylo v bodech ještě *Otevřené*, má na začátku bodu řádek *Zvolil agent*; otázky zůstaly níž v bodě, ať je vidět, z čeho se vybíralo.
 
 Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejný (rozhodl Dan 22. 12. 2026). Běží na https://dan-boruvka.github.io/barova-pokladna/, zveřejněno 22. 12. 2026. *Proč ne dva:* dokumentace se nerozejde s kódem a Dan se stará o jednu věc. *Cena:* zápisy z diskuzí i historie změn jsou veřejné.
 
@@ -23,8 +23,6 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 - ✅ **Prošlo 22. 12. 2026:** platba QR se skutečnou bankovní aplikací (bod *Platba*).
 - 📍 Zkouška PWA offline na skutečném **iPadu** i tabletu s **Androidem**: instalace na plochu, spuštění bez internetu, data přežijí zavření a restart (bod *Technika*).
   - **Prošlo 22. 12. 2026** na Danově tabletu s **Androidem**: instalace, spuštění bez internetu, prodej zůstal v hadovi. **Zbývá iPad**, Dan ho bude mít nejspíš 25. 12. 2026.
-
-- 📍 **iPad a Android:** po psaní v administraci nezůstane stránka posunutá (pět scénářů v bodu *Technika*, *Oprava: posunutá administrace na iPadu*).
 
 ---
 
@@ -62,33 +60,7 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 **Rozhodl Dan (22. 12. 2026):** technologie podle návrhu, repozitář veřejný.
 **Aktualizace (agent):** prohlížeč by novou verzi sám spustil při dalším otevření, tedy i uprostřed akce. Pokladna si proto drží staženou verzi sama a novou stáhne až na ťuknutí v administraci.
 
-**Oprava: posunutá administrace na iPadu** (Dan chybu zopakoval 25. 12. 2026, nainstalovaná PWA na šířku, verze fbdd0f5)
-- **Postup:** administrace → ťuknout do pole *Zpráva pro příjemce* → něco napsat → schovat klávesnici. **Má se stát:** administrace vypadá stejně jako před psaním. **Stane se:** celá stránka zůstane posunutá nahoru, chybí lišta s *Nápovědou* a *Uložit*, dole je tmavý pruh. Jedno až dvě dvojitá ťuknutí ji vrátí.
-- **Příčina (hypotéza, na iPadu neověřená):** iPad při psaní posune celé okno, aby pole bylo nad klávesnicí, a po jejím schování ho nevrátí. Rozložení je v pořádku, visí jen posun.
-- **Řešení:** `src/obrazovky/posun.ts` po schování klávesnice vrátí okno na začátek. Nevrací ho, dokud se píše (tedy ani při přechodu z pole do pole), a když je stránka zvětšená prsty. Kde posun nezůstal (Android), neudělá nic.
-- **`#app` se přes `position: fixed` neukotvuje** (zvolil agent, Dan opraví): iPadOS 26 má hlášené chyby, kdy se po schování klávesnice posunou právě ukotvené prvky, a ukotvení by zasáhlo i Android a tisk ceníku. Zůstává jako další krok, kdyby vrácení okna nestačilo.
-- **Hotovo, když:**
-  1. Po stejném postupu je lišta vidět a tmavý pruh není.
-  2. Totéž platí na výšku a u pole *Částka* v horní části administrace.
-  3. Při přechodu z pole do pole zůstane pole, do kterého se píše, vidět nad klávesnicí.
-  4. Na Androidu se psaní v administraci chová jako dosud.
-- Emulace v počítači klávesnici iPadu neukáže, ověří to Dan na iPadu.
-- **Zkouška 25. 12. 2026 (Dan):** po opravě 836a600 pruh na šířku trvá. Navíc se **po otočení displeje rozložení nepřeskládá**. Dan navrhl stránku překreslit podle orientace, i po skrytí klávesnice.
-- **Nepřeskládané rozložení, zopakováno na počítači:** psát v administraci → otočit tablet s otevřenou klávesnicí → schovat ji tak, že pole zůstane vybrané → *Uložit*. Pokladna na výšku zůstala rozložená pro nízkou obrazovku. *Příčina:* aplikace při psaní změnu výšky schválně ignoruje a po psaní ji nedohnala. *Oprava:* `App.tsx` plochu přeměří po opuštění pole a při přechodu na jinou obrazovku. Jestli Dan na iPadu narazil právě na tohle, ověřené není.
-- **Pruh, druhý pokus (na počítači zopakovat nejde):** WebKit má pro instalované aplikace na iPadu otevřenou chybu [254861](https://bugs.webkit.org/show_bug.cgi?id=254861): nové rozměry po schování klávesnice hlásí se zpožděním. `posun.ts` proto kontroluje okno třikrát během první sekundy a po psaní i po otočení stránku na iPadu překreslí (Danův návrh). Dokud je vybrané pole, nepřekresluje, zmizel by kurzor. Android nepřekresluje.
-- **Dočasný výpis pro iPad** (měření okna pod *Verze pokladny*) je po zkouškách smazaný. Kdyby byl znovu potřeba, je v commitu 7ca2b62: `mereni` v `posun.ts` a `MereniOkna` v `Administrace.tsx`.
-- **Zkouška 25. 12. 2026 (Dan, verze 291a417):** **pruh se na iPadu už neobjevuje.** Po otočení se ale administrace nevejde na obrazovku, vpravo je uříznutá, na výšku i na šířku.
-- **Přiblížení po otočení (změřeno na iPadu):** po otočení na šířku má stránka i pokladna správných 1112×814, ale zvětšení je 1,34 a vidět je jen 829×607. Rozložení je tedy v pořádku, iPad jen nechal stránku přiblíženou. Při měření bylo vybrané pole. *Oprava:* `posun.ts` na iPadu nastaví stránce nejvyšší zvětšení 1 a po otočení zbylé přiblížení zruší. *Důsledek:* v pokladně na iPadu nejspíš nepůjde stránku zvětšit prsty (zvolil agent, Dan opraví). Android se nemění.
-- **Zkouška 25. 12. 2026 (Dan, verze 7b9db25):** **otáčení je bez problémů** (scénář 5 prošel). Po schování klávesnice se **občas objeví kousek pruhu**, otočení ho opraví. Android po těchto opravách Dan zatím nepotvrdil.
-- **Zbytek pruhu, co se zatím ví a co nefungovalo** (třetí oprava téže věci; Dan 25. 12. 2026 rozhodl opravit ji ve stejném sezení):
-  - *Změřeno na iPadu:* s klávesnicí je okno posunuté o 177 a výřez vysoký 406 z 814. Po schování klávesnice jsou všechna čísla v pořádku (posun 0, 1112×814) už při první kontrole po 100 ms, tedy bez zásahu `posun.ts`. Byl-li pruh vidět právě tehdy (Dan to nenapsal), čísla ho neprozradí a jde nejspíš o nepřekreslenou plochu.
-  - *Díra v opravě 291a417:* **iPad po schování klávesnice nechá pole vybrané** (ve výpisu všude „v poli“). `vrat()` ale s vybraným polem nepřekresluje, takže se stránka po klávesnici nepřekreslila nikdy, překreslení proběhne až po ťuknutí jinam. Ani po otočení s vybraným polem se `prekresliStranku()` nevolá; tam pruh opraví otočení samo.
-  - *Nefungovalo nebo nestačilo:* samotné vrácení okna na začátek (836a600); překreslení až po opuštění pole (291a417).
-  - *Postaveno, ke kontrole na iPadu:* když na iPadu klávesnice byla vidět a zmizela, `posun.ts` zruší výběr pole (`blur`) a tím spustí překreslení. Při přechodu z pole do pole klávesnice zůstává, toho se to nedotkne. *Cena:* s připojenou klávesnicí může být po jejím připojení uprostřed psaní potřeba ťuknout do pole znovu.
-  - *Hotovo, když:* na šířku i na výšku desetkrát po sobě psát do *Zpráva pro příjemce* a schovat klávesnici → pruh se neobjeví ani jednou.
-- **Zkouška 25. 12. 2026 (Dan, verze 7ca2b62):** na šířku se pruh ukázal jen při prvním schování klávesnice, pak už ne. Čím se první pokus liší, z kódu neplyne a ve výpisu už nebyl (držel jen posledních 24 řádků). Na výšku a na Androidu Dan zatím nepotvrdil. **Rozhodl Dan (25. 12. 2026):** zbytek nechat být. *Proč:* hrozí jen po psaní v administraci, u pultu nevadí a otočení ho opraví.
-- **Hotovo, když, navíc:**
-  5. Po otočení tabletu, i během psaní a těsně po něm, se administrace i pokladna přeskládají podle nové orientace a vejdou se celé na obrazovku.
+**Klávesnice na obrazovce a otáčení tabletu:** hotovo, Dan ověřil 25. 12. 2026; pravidla K1 až K6 v [chovani.md](chovani.md).
 
 ### 🟠 ke kontrole — Sortiment: skupiny, položky, ceny
 
@@ -106,7 +78,7 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 **Ovládání na dlaždici (rozhodl Dan 21. 12. 2026):** **krátký stisk** dlaždice položku jen namarkuje. **Dlouhý stisk** vyvolá kontextovou nabídku s volbami **Akční cena**, **Zrušit akční cenu**, **Přidat variantu**, **Oblíbená / Zrušit oblíbenou**, **Položka zdarma**, **Vyprodáno / Na skladě**. Akční cena se tedy nastavuje **po položkách**.
 **Varianta** *(nový pojem, návrh)*: odrůda položky, např. *Topinka celá / poloviční*.
 **Kontextová nabídka a PIN (rozhodl Dan 21. 12. 2026):**
-1. **První volba je „Přidat k objednávce“.** Nabídka **nemá časovač**: zůstane otevřená, dokud obsluha nevybere volbu nebo ji nezavře křížkem (rozhodl Dan 25. 12. 2026 po konzultaci s číšníkem; ruší dřívější přidání samo po 5 s). Viz bod *Podržení položky bez časovače*.
+1. **První volba je „Přidat k objednávce“.** Nabídka **nemá časovač**: zůstane otevřená, dokud obsluha nevybere volbu nebo ji nezavře křížkem (rozhodl Dan 25. 12. 2026 po konzultaci s číšníkem; ruší dřívější přidání samo po 5 s). Hotovo, pravidla P1 až P5 v [chovani.md](chovani.md).
 2. Všechny ostatní volby chtějí PIN. PIN se zadá u první editované položky, **další položky už PIN nechtějí**. **Zamyká až tlačítko Celkem** nebo 15 s nečinnosti (jednotné pravidlo, rozhodl Dan 21. 12. 2026; nahrazuje dřívější „zamkne se prvním namarkováním“). Scénáře viz bod *Položka zdarma*.
 3. Kontextová nabídka **pracuje vždy jen s tou jednou položkou**, do celkové konfigurace (administrace) neleze.
 *Proč:* obsluha může před koncem akce rychle projít několik položek a dát jim akční cenu bez opakovaného PINu, a pokladna se zamkne s nejbližším Celkem.
@@ -117,28 +89,6 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 - Akční cena a varianty: v návrhu má každá varianta svou cenu, ale akční cena platí jen pro výchozí variantu. Stačí to?
 - Hromadné přepnutí všech na akční ceny naráz ještě potřeba je, nebo stačí po položkách?
 - Vrátit se po akci na původní ceny?
-
-### 🟢 hotovo — Podržení položky bez časovače
-
-*Dan ověřil 25. 12. 2026 na iPadu.*
-
-**Hotovo, když:**
-1. Obsluha podrží svařák, pustí ho a 10 s nic nedělá → nabídka je pořád otevřená a objednávka prázdná. Ťukne *Přidat k objednávce* → svařák přibude jednou.
-2. Na iPadu podrží dlaždici desetkrát po sobě, různě dlouho a i dvěma prsty → nabídka po puštění nikdy nezmizí a nic se samo nenamarkuje.
-3. Omylem podržená dlaždice → křížek nabídku zavře a objednávka se nezmění.
-4. Odemčená pokladna → podržet dlaždici, zavřít nabídku křížkem → odpočet na pruhu běží dál a po něm blikne „Zamknuto“.
-
-**Rozhodl Dan (25. 12. 2026, po konzultaci s číšníkem):** časovač při podržení položky se ruší, další akce je jen výběrem z nabídky. Platí i pro vyprodanou položku (její nabídka se po 5 s sama zavírala). Dotaz *Zobrazit nápovědu?* odpočet má dál.
-
-**Chyba: nabídka na iPadu někdy po puštění položky zmizí** (nahlásil Dan 25. 12. 2026)
-- **Zopakováno v prohlížeči na počítači (agent), pokaždé:** (a) dlaždici drží dva prsty a postupně se zvednou; (b) prohlížeč po zvednutí prstu pošle ještě vlastní ťuknutí; (c) prst drží déle než 5 s, tedy starý časovač. Ve všech případech nabídka zmizela a položka se **namarkovala**.
-- **Příčina:** `usePodrzeni` po dlouhém stisku ignoroval jen první ťuknutí, druhé už vzal jako běžné namarkování. U (b) mohlo ťuknutí trefit i volbu, která se pod prstem právě objevila.
-- **Která z cest nastává na iPadu, ověřené není** (počítač dotyky iPadu neumí napodobit). Oprava zavírá všechny tři.
-- **Řešení:** `src/obrazovky/podrzeni.ts`: po dlouhém stisku se ignorují všechna ťuknutí, dokud se obrazovky nedotkne nový prst. Platí i pro podržení tlačítka *Administrace* (kasa).
-
-**Zamykání (rozhodl Dan 25. 12. 2026):** po zavření nabídky odpočet zamčení běží dál, zmizet mělo jen automatické namarkování. Dokud je nabídka otevřená, odpočet stojí jako u každé karty; po zavření pokračuje tam, kde se zastavil.
-**Citlivá volba (rozhodl Dan 25. 12. 2026):** buď obsluha zadá PIN a po zavření karty běží odpočet, nebo PIN nezadá a pokladna je pořád zamčená. Třetí stav není.
-*Důsledek (agent):* nabídka, kterou nikdo nezavře, nechá už odemčenou pokladnu odemčenou; Dan o tom ví.
 
 ### 🟠 ke kontrole — Import sortimentu
 
