@@ -68,19 +68,26 @@ function Obrazovka({ p }: { p: Pokladna }) {
   const [, prekresli] = useState(0);
   useEffect(() => p.odebirej(() => prekresli((n) => n + 1)), [p]);
   useEffect(() => void nactiPismo().then(() => prekresli((n) => n + 1), () => {}), []);
+  const { pohled } = p.obraz;
   useLayoutEffect(() => {
     const el = plocha.current!;
     const zmer = () => {
       // Klávesnice tabletu při psaní plochu zmenší; rozložení se kvůli ní měnit nemá.
       if (document.activeElement instanceof HTMLInputElement && el.clientWidth === rozmer.W) return;
-      setRozmer({ W: el.clientWidth, H: el.clientHeight });
+      setRozmer((r) => (r.W === el.clientWidth && r.H === el.clientHeight ? r : { W: el.clientWidth, H: el.clientHeight }));
     };
+    // Změna, která přišla během psaní, se dožene po opuštění pole a při přechodu na jinou obrazovku.
+    const poPsani = () => void requestAnimationFrame(zmer);
+    zmer();
     const o = new ResizeObserver(zmer);
     o.observe(el);
-    return () => o.disconnect();
-  }, [rozmer.W]);
+    document.addEventListener('focusout', poPsani);
+    return () => {
+      o.disconnect();
+      document.removeEventListener('focusout', poPsani);
+    };
+  }, [rozmer.W, pohled]);
   const { W, H } = rozmer;
-  const { pohled } = p.obraz;
   return (
     <div class="plocha" ref={plocha}>
       {W > 0 && (pohled === 'kasa' ? <Kasa p={p} W={W} H={H} /> : pohled === 'cenik' ? <Cenik p={p} W={W} /> : pohled === 'napoveda' ? <Napoveda p={p} W={W} /> : <Administrace p={p} W={W} H={H} />)}

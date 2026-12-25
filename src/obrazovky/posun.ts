@@ -1,28 +1,94 @@
 // iPad při psaní posune celé okno, aby bylo pole vidět nad klávesnicí, a po jejím schování ho někdy
 // nevrátí: nahoře chybí lišta, dole zůstane pruh. Stránka se jako celek nikdy neposouvá (posouvají se
 // jen seznamy uvnitř), takže každý posun okna bez klávesnice je zbytek po psaní.
+// Známá chyba instalovaných aplikací na iPadu: https://bugs.webkit.org/show_bug.cgi?id=254861
 
-/** Klávesnice se schovává postupně a při přechodu z pole do pole je chvíli bez vybraného pole. */
-const USTALENI_MS = 100;
+/** iPad hlásí nové rozměry se zpožděním a po poslední změně už nemusí poslat žádnou událost, proto víc pokusů. */
+const POKUSY_MS = [100, 400, 1000];
+/** O tolik musí být výřez nižší než okno, aby to byla klávesnice a ne jen lišta nebo nepřesný rozměr. */
+const KLAVESNICE_PX = 120;
 
-export function hlidejPosun(okno: Window = window): void {
+/** `navigator.standalone` mají jen iPad a iPhone. */
+export const jeApple = (okno: Window = window): boolean => 'standalone' in okno.navigator;
+
+/** Donutí iPad znovu spočítat stránku. Proběhne naráz, takže neblikne; posuny seznamů zůstanou. */
+export function prekresliStranku(): void {
+  const app = document.getElementById('app')!;
+  const html = document.documentElement;
+  const posunute = [...app.querySelectorAll('*')].filter((e) => e.scrollTop > 0 || e.scrollLeft > 0).map((e) => [e, e.scrollTop, e.scrollLeft] as const);
+  app.style.display = 'none';
+  void html.offsetHeight;
+  app.style.display = '';
+  for (const [e, y, x] of posunute) {
+    e.scrollTop = y;
+    e.scrollLeft = x;
+  }
+  // Skok na začátek prohlížeč vynechá, když si myslí, že tam už je. Proto napřed o kousek dolů.
+  html.style.height = 'calc(100% + 2px)';
+  window.scrollTo(0, 1);
+  window.scrollTo(0, 0);
+  html.style.height = '';
+}
+
+export function hlidejPosun(okno: Window = window, prekresli: () => void = prekresliStranku): void {
   const vyrez = okno.visualViewport;
   if (!vyrez) return;
-  let casovac: ReturnType<typeof setTimeout> | undefined;
+  const apple = jeApple(okno);
+  let casovace: ReturnType<typeof setTimeout>[] = [];
+  let kPrekresleni = false;
 
-  const vrat = () => {
+  const vrat = (posledni: boolean) => {
+    const vPoli = okno.document.activeElement?.tagName === 'INPUT';
     if (vyrez.scale > 1.01) return; // zvětšeno prsty, posun je záměr
-    // Klávesnice jde schovat i tak, že pole zůstane vybrané; pozná se podle výšky výřezu.
-    const klavesnice = vyrez.height < okno.innerHeight - 1;
-    if (klavesnice && okno.document.activeElement?.tagName === 'INPUT') return;
+    if (vPoli && vyrez.height < okno.innerHeight - KLAVESNICE_PX) return; // píše se
     if (okno.scrollY > 0 || vyrez.offsetTop > 0) okno.scrollTo(0, 0);
+    if (!kPrekresleni || vPoli) return; // překreslení by poli vzalo kurzor
+    prekresli();
+    if (posledni) kPrekresleni = false;
   };
-  const naplanuj = () => {
-    clearTimeout(casovac);
-    casovac = setTimeout(vrat, USTALENI_MS);
+  const naplanuj = (proc: string) => {
+    casovace.forEach(clearTimeout);
+    casovace = POKUSY_MS.map((ms, i) =>
+      setTimeout(() => {
+        if (apple) zapisMereni(`${proc} +${ms}`);
+        vrat(i === POKUSY_MS.length - 1);
+        if (apple) zapisMereni('  po opravě');
+      }, ms),
+    );
   };
 
-  okno.document.addEventListener('focusout', naplanuj);
-  vyrez.addEventListener('resize', naplanuj);
-  vyrez.addEventListener('scroll', naplanuj);
+  okno.document.addEventListener('focusin', () => naplanuj('pole'));
+  okno.document.addEventListener('focusout', () => {
+    kPrekresleni = apple;
+    naplanuj('konec psaní');
+  });
+  okno.addEventListener('orientationchange', () => {
+    kPrekresleni = apple;
+    naplanuj('otočení');
+  });
+  vyrez.addEventListener('resize', () => naplanuj('výřez'));
+  vyrez.addEventListener('scroll', () => naplanuj('posun'));
+}
+
+// DOČASNÉ: výpis pro iPad v administraci u verze pokladny. Až bude chyba opravená, smazat i s `MereniOkna`.
+export const mereni: string[] = [];
+
+export function zmerOkno(): string {
+  const v = window.visualViewport!;
+  const r = document.getElementById('app')?.getBoundingClientRect();
+  const n = Math.round;
+  return [
+    `okno ${window.innerWidth}×${window.innerHeight} posun ${n(window.scrollY)}`,
+    `výřez ${n(v.width)}×${n(v.height)} posun ${n(v.offsetTop)}/${n(v.pageTop)} zvětšení ${v.scale.toFixed(2)}`,
+    `stránka ${document.documentElement.clientWidth}×${document.documentElement.clientHeight}`,
+    r ? `pokladna ${n(r.width)}×${n(r.height)} od ${n(r.top)}` : '',
+    `displej ${screen.width}×${screen.height} ${matchMedia('(orientation: portrait)').matches ? 'výška' : 'šířka'}`,
+    document.activeElement?.tagName === 'INPUT' ? 'v poli' : '',
+  ].filter(Boolean).join(' | ');
+}
+
+function zapisMereni(proc: string): void {
+  if (typeof document === 'undefined') return;
+  mereni.push(`${new Date().toLocaleTimeString('cs-CZ')} ${proc}: ${zmerOkno()}`);
+  mereni.splice(0, mereni.length - 24);
 }

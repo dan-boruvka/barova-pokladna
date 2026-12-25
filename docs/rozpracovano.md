@@ -24,7 +24,7 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 - 📍 Zkouška PWA offline na skutečném **iPadu** i tabletu s **Androidem**: instalace na plochu, spuštění bez internetu, data přežijí zavření a restart (bod *Technika*).
   - **Prošlo 22. 12. 2026** na Danově tabletu s **Androidem**: instalace, spuštění bez internetu, prodej zůstal v hadovi. **Zbývá iPad**, Dan ho bude mít nejspíš 25. 12. 2026.
 
-- 📍 **iPad a Android:** po psaní v administraci nezůstane stránka posunutá (čtyři scénáře v bodu *Technika*, *Oprava: posunutá administrace na iPadu*).
+- 📍 **iPad a Android:** po psaní v administraci nezůstane stránka posunutá (pět scénářů v bodu *Technika*, *Oprava: posunutá administrace na iPadu*).
 
 ---
 
@@ -73,6 +73,12 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
   3. Při přechodu z pole do pole zůstane pole, do kterého se píše, vidět nad klávesnicí.
   4. Na Androidu se psaní v administraci chová jako dosud.
 - Emulace v počítači klávesnici iPadu neukáže, ověří to Dan na iPadu.
+- **Zkouška 25. 12. 2026 (Dan):** po opravě 836a600 pruh na šířku trvá. Navíc se **po otočení displeje rozložení nepřeskládá**. Dan navrhl stránku překreslit podle orientace, i po skrytí klávesnice.
+- **Nepřeskládané rozložení, zopakováno na počítači:** psát v administraci → otočit tablet s otevřenou klávesnicí → schovat ji tak, že pole zůstane vybrané → *Uložit*. Pokladna na výšku zůstala rozložená pro nízkou obrazovku. *Příčina:* aplikace při psaní změnu výšky schválně ignoruje a po psaní ji nedohnala. *Oprava:* `App.tsx` plochu přeměří po opuštění pole a při přechodu na jinou obrazovku. Jestli Dan na iPadu narazil právě na tohle, ověřené není.
+- **Pruh, druhý pokus (na počítači zopakovat nejde):** WebKit má pro instalované aplikace na iPadu otevřenou chybu [254861](https://bugs.webkit.org/show_bug.cgi?id=254861): nové rozměry po schování klávesnice hlásí se zpožděním. `posun.ts` proto kontroluje okno třikrát během první sekundy a po psaní i po otočení stránku na iPadu překreslí (Danův návrh). Dokud je vybrané pole, nepřekresluje, zmizel by kurzor. Android nepřekresluje.
+- **Dočasný výpis pro iPad:** v administraci pod *Verze pokladny* je měření okna (`mereni` v `posun.ts`, `MereniOkna` v `Administrace.tsx`). Když pruh zůstane, Dan ho vyfotí a oprava se udělá podle čísel. **Až bude chyba opravená, výpis smazat.** Pokud nepomůže ani tohle, třetí oprava patří do nového sezení i s výpisem.
+- **Hotovo, když, navíc:**
+  5. Po otočení tabletu, i během psaní a těsně po něm, se administrace i pokladna přeskládají podle nové orientace.
 
 ### 🟠 ke kontrole — Sortiment: skupiny, položky, ceny
 
@@ -102,7 +108,9 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 - Hromadné přepnutí všech na akční ceny naráz ještě potřeba je, nebo stačí po položkách?
 - Vrátit se po akci na původní ceny?
 
-### 🟠 ke kontrole — Podržení položky bez časovače
+### 🟢 hotovo — Podržení položky bez časovače
+
+*Dan ověřil 25. 12. 2026 na iPadu.*
 
 **Hotovo, když:**
 1. Obsluha podrží svařák, pustí ho a 10 s nic nedělá → nabídka je pořád otevřená a objednávka prázdná. Ťukne *Přidat k objednávce* → svařák přibude jednou.
