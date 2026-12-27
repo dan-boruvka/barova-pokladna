@@ -1,6 +1,6 @@
 # Barová pokladna: zadání podoby (designová část)
 
-Stav k 21. 12. 2026 odpoledne. Tenhle text je samostatné zadání pro návrh vzhledu; dá se vložit celý. Funkční popis je zvlášť v [funkce.md](funkce.md). Co je tu označené **rozhodnuto**, se nemění; co je **k návrhu**, navrhni, klidně ve dvou až třech variantách.
+Stav k 21. 12. 2026 odpoledne, zamítnuté směry doplněné 27. 12. 2026. Tenhle text je samostatné zadání pro návrh vzhledu; dá se vložit celý. Funkční popis je zvlášť v [funkce.md](funkce.md). Co je tu označené **rozhodnuto**, se nemění; co je **k návrhu**, navrhni, klidně ve dvou až třech variantách.
 
 ---
 
@@ -133,6 +133,19 @@ Volby 2 až 5 chtějí **PIN**. Po zadání je pokladna v **malém administračn
 - Platba kartou, tisk účtenky.
 - Víc pokladen naráz, přihlašování obsluhy.
 - Telefonní verze (později; tam by se položky řadily podle četnosti: 5 nejčastějších hned, zbytek po rozbalení).
+
+## Zamítnuté směry vzhledu
+
+**Průsvitné sklo (Liquid Glass, vzhled Apple z roku 2025).** Dan ho zamítl 27. 12. 2026: *„koncept skla opustíme. nebyla to dobrá cesta“*. Znovu ho nenavrhovat. Do aplikace se nedostal, zkoušel se jen ve studii z 23. 12. 2026 ve dvou variantách: sklo jen na panelech, nebo všude včetně dlaždic.
+
+Co proti němu ukázala studie (zjištění agenta, ne Danova slova):
+
+- **Sklo na dlaždicích rozmaže barvy skupin.** Vínová a hnědá se k sobě přiblíží víc než dvakrát, žlutá, oranžová a růžová skoro splynou. Jde to proti zásadě 3 výš.
+- **Sklo umí přebít stavovou barvu.** Zelený zákaznický displej při placení ve studii zbělal. Hlídat by se musel každý barevný stav (placení, *Odemčeno*, *Prodeje se neukládají*, *Akce je uzavřená*) při každé další změně vzhledu.
+- **Plynulost na levném tabletu není ověřená.** Rozmazání počítá grafický čip u každého snímku a na skutečném tabletu se neměřilo.
+- **Pod lampami a venku ztrácejí průsvitné plochy kontrast dřív než plné** (úvaha, neměřeno) a okraje plovoucích panelů ubraly dlaždicím asi 10 px z každé strany.
+
+Studie se snímky a kódem je mimo repozitář, v souborech projektu na claude.ai (složka `liquid-glass`).
 
 ## Ukázkový sortiment pro návrh
 
