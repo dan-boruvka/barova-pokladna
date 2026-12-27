@@ -1,6 +1,7 @@
 import { PALETA } from '../logika/barvy';
 import { had } from '../logika/evidence';
 import { kc } from '../logika/format';
+import { MIMO_CENIK } from '../logika/objednavka';
 import { nakresliQr, textPlatby } from '../logika/qr';
 import { rozlozDlazdice, rozlozSeznam, rozlozTelefon } from '../logika/rozlozeni';
 import { serazene } from '../logika/sortiment';
@@ -59,10 +60,10 @@ function rozlozeni(p: Pokladna, m: Miry, listy: number) {
   const polozky = serazene(p.stav.sortiment, p.oblibene);
   const plna = { sirka: (m.tvar === 'sirka' ? m.W - m.panel : m.W) - 2 * m.okraj, vyskaBezList: m.zona - 2 * m.okraj, mezera: m.mezera };
   const plocha = { ...plna, vyska: plna.vyskaBezList - listy };
-  if (m.tvar !== 'telefon') return rozlozDlazdice(polozky, p.oblibene, plocha, obraz.rozvinutaSkupina);
+  if (m.tvar !== 'telefon') return rozlozDlazdice(polozky, p.oblibene, plocha, obraz.vybranaSkupina);
   if (!obraz.dalsiPolozky) return rozlozTelefon(polozky, p.oblibene, p.prehled.kusy, plocha);
   // Seznam zabere i místo po řádcích objednávky, které se v něm neukazují.
-  return rozlozSeznam(polozky, { ...plocha, vyska: plocha.vyska + (m.nizky ? 122 : 182) - VYSKA_LISTY - m.mezera });
+  return rozlozSeznam(polozky, { ...plocha, vyska: plocha.vyska + (m.nizky ? 122 : 182) - VYSKA_LISTY - m.mezera }, obraz.vybranaSkupina);
 }
 
 function ZakaznickyDisplej({ p }: { p: Pokladna }) {
@@ -255,7 +256,7 @@ function HlavniTlacitko({ p, nejde, pismo }: { p: Pokladna; nejde: boolean; pism
 
 function Had({ p, m }: { p: Pokladna; m: Miry }) {
   const zakaznici = had(p.prodejeAkce);
-  const barva = (id: string) => PALETA[p.stav.sortiment.skupiny.find((g) => g.id === id)?.barva ?? 0].podklad;
+  const barva = (id: string) => (id === MIMO_CENIK ? 'var(--seda)' : PALETA[p.stav.sortiment.skupiny.find((g) => g.id === id)?.barva ?? 0].podklad);
   return (
     <div class="had" data-posuv style={{ gridArea: m.tvar === 'sirka' ? '3 / 1 / 4 / 2' : '4 / 1 / 5 / 2', padding: `0 ${m.okraj}px` }}>
       {zakaznici.length === 0 && <span style={{ marginRight: 'auto', fontSize: 20, fontWeight: 500, color: '#3D4854' }}>Zaplacené položky se objeví tady, ťuknutím je opravíš.</span>}

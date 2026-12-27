@@ -1,4 +1,5 @@
 import { noveId } from './format';
+import { MIMO_CENIK, NAZEV_MIMO_CENIK } from './objednavka';
 import type { Akce, Platba, Pohyb, Prodej, Radek, Sortiment } from './typy';
 
 /** Objednávka se po zaplacení rozpadne na prodeje: jeden kus = jeden záznam. */
@@ -11,7 +12,7 @@ export function naProdeje(radky: Radek[], s: Sortiment, akce: string, platba: Pl
       cas,
       polozka: r.polozka,
       skupina: r.skupina,
-      nazevSkupiny: s.skupiny.find((g) => g.id === r.skupina)?.nazev ?? '',
+      nazevSkupiny: s.skupiny.find((g) => g.id === r.skupina)?.nazev ?? (r.skupina === MIMO_CENIK ? NAZEV_MIMO_CENIK : ''),
       nazev: r.nazev,
       varianta: r.varianta,
       cena: r.cena,

@@ -2,7 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { PALETA } from '../logika/barvy';
 import { platne } from '../logika/evidence';
 import { kc } from '../logika/format';
-import { novyRadek } from '../logika/objednavka';
+import { NAZEV_MIMO_CENIK, novyRadek } from '../logika/objednavka';
 import { platnaCena } from '../logika/sortiment';
 import { DOTAZ_NAPOVEDY_MS, type Pokladna, type ZaPinem } from '../stav/pokladna';
 import { Ikona } from './Ikony';
@@ -48,7 +48,7 @@ function obsah(p: Pokladna): { titul: string; barva?: number; volby: Volba[] } {
     case 'pin':
       return { titul: 'Zadej PIN', volby };
     case 'castka':
-      titul = { vyber: 'Beru z kasy', vklad: 'Přidávám do kasy', oprava: 'Nová cena', akcni: 'Akční cena: ' + titul, varianta: 'Nová varianta: ' + titul }[k.ucel];
+      titul = { vyber: 'Beru z kasy', vklad: 'Přidávám do kasy', oprava: 'Nová cena', mimoCenik: NAZEV_MIMO_CENIK, akcni: 'Akční cena: ' + titul, varianta: 'Nová varianta: ' + titul }[k.ucel];
       break;
     case 'kasa':
       titul = 'Kasa';
@@ -85,7 +85,7 @@ function obsah(p: Pokladna): { titul: string; barva?: number; volby: Volba[] } {
   return { titul, barva, volby };
 }
 
-const POTVRDIT = { vyber: 'Zapsat výběr', vklad: 'Zapsat vklad', oprava: 'Upravit cenu', akcni: 'Nastavit akční cenu', varianta: 'Přidat variantu' };
+const POTVRDIT = { vyber: 'Zapsat výběr', vklad: 'Zapsat vklad', oprava: 'Upravit cenu', mimoCenik: 'Přidat k objednávce', akcni: 'Nastavit akční cenu', varianta: 'Přidat variantu' };
 
 /** `vyska` je plocha nad dlaždicemi; když se karta nevejde, roztáhne se přes celou obrazovku. */
 export function KartaPrekryv({ p, sirka, celkem, vyska, okraj, oblast, telefon }: { p: Pokladna; sirka: number; celkem: number; vyska: number; okraj: number; oblast: string; telefon: boolean }) {

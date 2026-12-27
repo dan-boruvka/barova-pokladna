@@ -19,6 +19,8 @@ function UPultu() {
     <div class="napoveda-mrizka">
       <Blok nadpis="Prodej">
         <p>Ťukej na dlaždice, každé ťuknutí je jeden kus. Šipka na dlaždici nabídne variantu.</p>
+        <p>Když se všechno nevejde, tlačítko skupiny nahoře ukáže jen ji. Druhé ťuknutí vrátí vše.</p>
+        <p><b>Mimo ceník</b> je na dar nebo spropitné, zadáš jen cenu.</p>
         <p><b>Celkem</b> ukáže, kolik zaplatit.</p>
       </Blok>
       <Blok nadpis="Hotově">
@@ -70,7 +72,7 @@ function PripravaAkce() {
       </Blok>
       <Blok nadpis="3. Sortiment">
         <p>Skupiny mají vlastní barvu, položky cenu. Varianty mají vlastní cenu, třeba topinka celá a poloviční.</p>
-        <p>Položky s hvězdičkou jsou na začátku skupiny a neschovají se pod šipku. Pořadí se mění šipkami.</p>
+        <p>Položky s hvězdičkou jsou na začátku skupiny a zůstanou vidět, i když se sortiment nevejde celý. Pořadí se mění šipkami.</p>
         <p><b>Načíst sortiment ze souboru</b> převezme sortiment z loňského exportu. Jde jen před prvním prodejem a nahradí celý sortiment. Prodeje, PIN ani účet nepřenese.</p>
         <p><b>Vytisknout ceník</b> připraví ceník na papír. Sortiment jde měnit i během akce, už prodané kusy se nezmění.</p>
       </Blok>

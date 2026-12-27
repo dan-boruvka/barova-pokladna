@@ -27,6 +27,26 @@ export function novyRadek(p: Polozka, volba: { varianta?: string; zdarma?: boole
   };
 }
 
+/** Id položky i skupiny pro prodej mimo ceník; v sortimentu nejsou. */
+export const MIMO_CENIK = 'mimo-cenik';
+export const NAZEV_MIMO_CENIK = 'Mimo ceník';
+
+/** Řádek pro něco, co v ceníku není: známá je jen cena. */
+export function radekMimoCenik(cena: number): Radek {
+  return {
+    klic: [MIMO_CENIK, cena].join('|'),
+    polozka: MIMO_CENIK,
+    skupina: MIMO_CENIK,
+    popis: NAZEV_MIMO_CENIK,
+    nazev: NAZEV_MIMO_CENIK,
+    varianta: '',
+    cena,
+    akcni: false,
+    zdarma: false,
+    kusu: 1,
+  };
+}
+
 export function pridej(radky: Radek[], r: Radek): Radek[] {
   return radky.some((x) => x.klic === r.klic)
     ? radky.map((x) => (x.klic === r.klic ? { ...x, kusu: x.kusu + 1 } : x))

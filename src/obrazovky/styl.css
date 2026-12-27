@@ -49,7 +49,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 4px solid 
 .pocet.b { animation: pukB .1s ease-out; }
 @keyframes pukA { from { transform: scale(1.45); } }
 @keyframes pukB { from { transform: scale(1.45); } }
-.sipkaSkupiny { border-radius: 12px; padding: 0; box-shadow: inset 0 0 0 3px var(--tma), inset 0 -6px 0 var(--tma), 0 2px 4px rgba(12,22,34,.16) !important; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; line-height: 1; }
+.tlacitkaSkupin { flex: none; display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.tlacitkaSkupin button { flex: 1 0 auto; min-width: 88px; padding: 0 14px; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 22px; font-weight: 700; white-space: nowrap; }
 
 .lista { flex: none; min-height: 56px; padding: 0 16px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 22px; font-weight: 700; text-align: left; }
 .lista small { font-size: 20px; font-weight: 600; }
