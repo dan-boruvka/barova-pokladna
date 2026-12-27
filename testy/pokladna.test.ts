@@ -60,6 +60,14 @@ describe('PIN a zamykání', () => {
     expect(p.obraz).toMatchObject({ rezim: 'markovani', odemceno: false, hlaska: 'Zamknuto', objednavka: [] });
     expect(p.prehled).toMatchObject({ zdarma: 2, trzba: 0 });
   });
+  it('vyprodanou položku nejde vydat ani zdarma, na skladě zase ano', () => {
+    p.sPinem({ co: 'sklad', polozka: 'grog' }); pin('1234');
+    p.sPinem({ co: 'zdarma', polozka: 'grog' });
+    expect(p.obraz).toMatchObject({ objednavka: [], karta: null, hlaska: 'Vyprodáno' });
+    p.sPinem({ co: 'sklad', polozka: 'grog' });
+    p.sPinem({ co: 'zdarma', polozka: 'grog' });
+    expect(p.obraz.objednavka).toHaveLength(1);
+  });
   it('špatný PIN nic nepustí', () => {
     p.sPinem({ co: 'zdarma', polozka: 'svarak' }); pin('9999');
     expect(p.obraz.karta).toMatchObject({ typ: 'pin', spatne: true });

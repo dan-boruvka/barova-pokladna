@@ -449,6 +449,10 @@ export class Pokladna {
         if (this.obraz.objednavka.length) this.blikni('Přeskládá se po zaplacení');
         return;
       case 'zdarma':
+        if (p.vyprodano) {
+          this.zavriKartu();
+          return this.blikni('Vyprodáno');
+        }
         return this.vloz(O.novyRadek(p, { zdarma: true }));
     }
   }

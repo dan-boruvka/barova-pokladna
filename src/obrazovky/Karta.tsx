@@ -35,7 +35,7 @@ function obsah(p: Pokladna): { titul: string; barva?: number; volby: Volba[] } {
       else sPinem('akcni', 'Akční cena');
       sPinem('varianta', 'Přidat variantu');
       sPinem('oblibena', polozka.oblibena ? 'Zrušit oblíbenou' : 'Oblíbená');
-      sPinem('zdarma', 'Položka zdarma');
+      if (!polozka.vyprodano) sPinem('zdarma', 'Položka zdarma');
       sPinem('sklad', polozka.vyprodano ? 'Na skladě' : 'Vyprodáno');
       break;
     }
