@@ -28,7 +28,7 @@ export type Karta =
   | { typ: 'nabidka'; polozka: string }
   | { typ: 'varianty'; polozka: string }
   | { typ: 'pin'; pak: ZaPinem; spatne: boolean }
-  | { typ: 'castka'; ucel: 'vyber' | 'vklad' }
+  | { typ: 'castka'; ucel: 'vyber' | 'vklad' | 'mimoCenik' }
   | { typ: 'castka'; ucel: 'akcni' | 'varianta'; polozka: string }
   | { typ: 'castka'; ucel: 'oprava'; prodej: string }
   | { typ: 'kasa' }
@@ -56,7 +56,7 @@ export interface Obraz {
   hlaska: string;
   /** Kolik se vrátilo poslednímu zákazníkovi. */
   posledniVratit: number | null;
-  rozvinutaSkupina: string | null;
+  vybranaSkupina: string | null;
   dalsiPolozky: boolean;
   /** Pořadí dlaždic zmrazené po dobu rozpracované objednávky. */
   zmrazeneOblibene: Set<string> | null;
@@ -78,7 +78,7 @@ const prazdnyObraz = (): Obraz => ({
   zbyva: 0,
   hlaska: '',
   posledniVratit: null,
-  rozvinutaSkupina: null,
+  vybranaSkupina: null,
   dalsiPolozky: false,
   zmrazeneOblibene: null,
   chybaUlozeni: false,
@@ -231,6 +231,12 @@ export class Pokladna {
     this.vloz(r);
   }
 
+  /** Něco, co v ceníku není (dar, spropitné): zadá se jen cena, bez PINu. */
+  otevriMimoCenik(): void {
+    clearTimeout(this.dotazCasovac);
+    this.zmen({ karta: { typ: 'castka', ucel: 'mimoCenik' }, zadani: '' });
+  }
+
   uber(klic: string): void {
     const objednavka = O.uber(this.obraz.objednavka, klic);
     this.zmen({ objednavka, rezim: 'markovani', dal: '', ...(objednavka.length ? {} : { zmrazeneOblibene: null }) });
@@ -243,11 +249,12 @@ export class Pokladna {
     if (r) this.uber(r.klic);
   }
 
-  rozvin(skupina: string): void {
-    this.zmen({ rozvinutaSkupina: this.obraz.rozvinutaSkupina === skupina ? null : skupina });
+  /** Ukáže jen položky skupiny; ťuknutí na vybranou vrátí společné zobrazení. */
+  vyberSkupinu(skupina: string): void {
+    this.zmen({ vybranaSkupina: this.obraz.vybranaSkupina === skupina ? null : skupina });
   }
   ukazDalsi(dalsiPolozky: boolean): void {
-    this.zmen({ dalsiPolozky });
+    this.zmen({ dalsiPolozky, vybranaSkupina: null });
   }
 
   // --- Placení ---
@@ -314,7 +321,7 @@ export class Pokladna {
       posledniKlic: null,
       rezim: 'markovani',
       dal: '',
-      rozvinutaSkupina: null,
+      vybranaSkupina: null,
       dalsiPolozky: false,
       zmrazeneOblibene: null,
       posledniVratit,
@@ -469,6 +476,9 @@ export class Pokladna {
     switch (karta.ucel) {
       case 'oprava':
         return this.oprav(karta.prodej, (p) => E.upravCenu(p, n, Date.now()));
+      case 'mimoCenik':
+        if (!n) return;
+        return this.vloz(O.radekMimoCenik(n));
       case 'vyber':
       case 'vklad':
         if (!n) return;

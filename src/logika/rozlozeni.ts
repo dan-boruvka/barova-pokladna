@@ -1,19 +1,27 @@
 // Rozmístění dlaždic: jdou souvisle za sebou a zvětší se tak, aby zaplnily plochu.
-// Co se nevejde v pohodlné velikosti, schová se na konec své skupiny za úzkou šipku.
+// Co se nevejde v pohodlné velikosti, je dostupné přes tlačítka skupin nad dlaždicemi.
 import type { Polozka } from './typy';
 
-export type Dlazdice = { druh: 'polozka'; polozka: Polozka } | { druh: 'sipka'; skupina: string; skryto: number; otevrena: boolean } | { druh: 'dalsi' };
+export type Dlazdice = { druh: 'polozka'; polozka: Polozka } | { druh: 'mimoCenik' } | { druh: 'dalsi' };
 
 export interface Rozlozeni {
   rady: Dlazdice[][];
   sirka: number;
   vyska: number;
-  /** Kolik dlaždic se vejde v pohodlné velikosti. */
+  /** Celá šířka řádku; řádek s víc dlaždicemi než ostatní je má užší. */
+  plna: number;
+  /** Kolik položek se vejde v pohodlné velikosti, Mimo ceník se nepočítá. */
   mist: number;
   posouvat: boolean;
+  /** Skupiny, které mají nad dlaždicemi tlačítko; prázdné = vejde se všechno. */
+  skupiny: string[];
+  /** Skupina, která je zrovna vybraná; null = společné zobrazení. */
+  vybrana: string | null;
 }
 
-export const SIRKA_SIPKY = 60;
+/** Výška tlačítek skupin. */
+export const VYSKA_SKUPIN = 48;
+const POHODLNA = { sirka: 150, vyska: 130 };
 
 interface Plocha {
   sirka: number;
@@ -30,8 +38,53 @@ interface Skupina {
   videt: number;
 }
 
-export function rozlozDlazdice(polozky: Polozka[], oblibene: Set<string>, p: Plocha, otevrena: string | null): Rozlozeni {
-  const { sirka: W, vyska: H, vyskaBezList: H0, mezera } = p;
+/** Dlaždice položek a za nimi vždy Mimo ceník. */
+const dlazdice = (polozky: Polozka[]): Dlazdice[] => [...polozky.map((polozka): Dlazdice => ({ druh: 'polozka', polozka })), { druh: 'mimoCenik' }];
+const podTlacitky = (p: Plocha): Plocha => ({ ...p, vyska: p.vyska - VYSKA_SKUPIN - p.mezera, vyskaBezList: p.vyskaBezList - VYSKA_SKUPIN - p.mezera });
+const sloupcuNaPlose = (p: Plocha) => Math.max(1, Math.floor((p.sirka + p.mezera) / (POHODLNA.sirka + p.mezera)));
+const naPlochu = (p: Plocha) => sloupcuNaPlose(p) * Math.floor((p.vyskaBezList + p.mezera) / (POHODLNA.vyska + p.mezera));
+
+/** Výška řádku v posuvném seznamu: spodní řádek je vidět napůl, ať je poznat, že seznam pokračuje. */
+const vyskaPosuvneho = (vyska: number, mezera: number, nejmene: number) => Math.floor(vyska / (Math.max(1, Math.floor(vyska / (nejmene + mezera) - 0.5)) + 0.5) - mezera);
+
+function doRad(d: Dlazdice[], sloupcu: number): Dlazdice[][] {
+  const radku = Math.ceil(d.length / sloupcu);
+  const rady: Dlazdice[][] = [];
+  for (let k = 0, i = 0; k < radku; k++) {
+    const kolik = Math.ceil((d.length - i) / (radku - k));
+    rady.push(d.slice(i, i + kolik));
+    i += kolik;
+  }
+  return rady;
+}
+
+type Mrizka = Pick<Rozlozeni, 'rady' | 'sirka' | 'plna' | 'vyska' | 'posouvat'>;
+
+/** Zvolí počet sloupců tak, aby dlaždice byly co největší a zaplnily plochu. */
+function zaplnPlochu(d: Dlazdice[], { sirka: W, vyska: H, vyskaBezList: H0, mezera }: Plocha): Mrizka {
+  let nej: (Mrizka & { kvalita: number }) | null = null;
+  for (let sloupcu = 1; sloupcu <= 8; sloupcu++) {
+    const rady = doRad(d, sloupcu);
+    const radku = rady.length;
+    const nejvic = Math.max(...rady.map((r) => r.length));
+    const sirka = (W - mezera * (nejvic - 1)) / nejvic;
+    const vyska = (H - mezera * (radku - 1)) / radku;
+    const kvalita = Math.min(sirka / (sirka < 130 ? 1.6 : 1.2), (H0 - mezera * (radku - 1)) / radku);
+    if (!nej || kvalita > nej.kvalita) nej = { kvalita, sirka, plna: W, vyska, rady, posouvat: false };
+  }
+  return nej!;
+}
+
+/** Jen jedna skupina: všechny její položky, a když se nevejdou, posouvají se. */
+function jednaSkupina(polozky: Polozka[], p: Plocha): Mrizka {
+  const d = dlazdice(polozky);
+  if (d.length <= naPlochu(p)) return zaplnPlochu(d, p);
+  const rady = doRad(d, sloupcuNaPlose(p));
+  const nejvic = Math.max(...rady.map((r) => r.length));
+  return { rady, plna: p.sirka, sirka: (p.sirka - p.mezera * (nejvic - 1)) / nejvic, vyska: vyskaPosuvneho(p.vyska, p.mezera, POHODLNA.vyska), posouvat: true };
+}
+
+export function rozlozDlazdice(polozky: Polozka[], oblibene: Set<string>, cela: Plocha, vybrana: string | null): Rozlozeni {
   const skupiny: Skupina[] = [];
   for (const it of polozky) {
     let g = skupiny.find((x) => x.id === it.skupina);
@@ -39,94 +92,61 @@ export function rozlozDlazdice(polozky: Polozka[], oblibene: Set<string>, p: Plo
     g.polozky.push(it);
     if (oblibene.has(it.id)) g.oblibenych++;
   }
-  const naPlochu = (w: number, h: number) => Math.floor((W + mezera) / (w + mezera)) * Math.floor((H0 + mezera) / (h + mezera));
-  const mist = Math.max(12, skupiny.length, naPlochu(150, 130));
+  const mistNa = (p: Plocha) => Math.max(12, skupiny.length, naPlochu(p) - 1);
+  if (polozky.length <= mistNa(cela) + 2) return { ...zaplnPlochu(dlazdice(polozky), cela), mist: mistNa(cela), skupiny: [], vybrana: null };
 
-  if (polozky.length <= mist + 2) skupiny.forEach((g) => (g.videt = g.polozky.length));
-  else {
-    // Napřed aspoň jedna z každé skupiny, pak oblíbené, zbytek rovnoměrně.
-    let zbyva = mist;
-    const rozdej = (smi: (g: Skupina) => boolean) => {
-      while (zbyva > 0) {
-        const g = skupiny.filter(smi).sort((a, b) => a.videt - b.videt)[0];
-        if (!g) break;
-        g.videt++;
-        zbyva--;
-      }
-    };
-    rozdej((g) => g.videt < 1);
-    rozdej((g) => g.videt < g.oblibenych);
-    rozdej((g) => g.videt < g.polozky.length);
-  }
+  const plocha = podTlacitky(cela);
+  const mist = mistNa(plocha);
+  const spolecne = { mist, skupiny: skupiny.map((g) => g.id) };
+  const jen = skupiny.find((g) => g.id === vybrana);
+  if (jen) return { ...jednaSkupina(jen.polozky, plocha), ...spolecne, vybrana: jen.id };
 
-  // Na malém displeji ostatní skupiny při rozvinutí ustoupí.
-  const rozvinuta = skupiny.find((g) => g.id === otevrena && g.videt < g.polozky.length);
-  if (rozvinuta) {
-    const nejvic = naPlochu(112, 72);
-    const ostatni = skupiny.filter((g) => g !== rozvinuta);
-    let celkem = rozvinuta.polozky.length + ostatni.reduce((a, g) => a + g.videt, 0);
-    while (celkem > nejvic) {
-      const nejvetsi = (dolni: (g: Skupina) => number) => ostatni.filter((g) => g.videt > dolni(g)).sort((a, b) => b.videt - a.videt)[0];
-      const g = nejvetsi((x) => Math.max(2, x.oblibenych)) ?? nejvetsi(() => 2);
+  // Napřed aspoň jedna z každé skupiny, pak oblíbené, zbytek rovnoměrně.
+  let zbyva = mist;
+  const rozdej = (smi: (g: Skupina) => boolean) => {
+    while (zbyva > 0) {
+      const g = skupiny.filter(smi).sort((a, b) => a.videt - b.videt)[0];
       if (!g) break;
-      g.videt--;
-      celkem--;
+      g.videt++;
+      zbyva--;
     }
-  }
-
-  // Šipka se drží poslední dlaždice své skupiny, ať nezačíná řádek sama.
-  const bunky: Dlazdice[][] = [];
-  for (const g of skupiny) {
-    const otevreno = g === rozvinuta;
-    const skryto = g.polozky.length - g.videt;
-    (otevreno ? g.polozky : g.polozky.slice(0, g.videt)).forEach((polozka) => bunky.push([{ druh: 'polozka', polozka }]));
-    if (skryto > 0 && bunky.length) bunky[bunky.length - 1].push({ druh: 'sipka', skupina: g.id, skryto, otevrena: otevreno });
-  }
-  if (!bunky.length) return { rady: [], sirka: W, vyska: H, mist, posouvat: false };
-
-  let nej: { kvalita: number; sirka: number; vyska: number; rady: Dlazdice[][][] } | null = null;
-  for (let sloupcu = 1; sloupcu <= 8; sloupcu++) {
-    const radku = Math.ceil(bunky.length / sloupcu);
-    const rady: Dlazdice[][][] = [];
-    for (let k = 0, i = 0; k < radku; k++) {
-      const kolik = Math.ceil((bunky.length - i) / (radku - k));
-      rady.push(bunky.slice(i, i + kolik));
-      i += kolik;
-    }
-    const sirka = Math.min(
-      ...rady.map((r) => {
-        const sipek = r.filter((b) => b.length > 1).length;
-        return (W - mezera * (r.length + sipek - 1) - SIRKA_SIPKY * sipek) / r.length;
-      }),
-    );
-    const vyska = (H - mezera * (radku - 1)) / radku;
-    const kvalita = Math.min(sirka / (sirka < 130 ? 1.6 : 1.2), (H0 - mezera * (radku - 1)) / radku);
-    if (!nej || kvalita > nej.kvalita) nej = { kvalita, sirka, vyska, rady };
-  }
-  return { rady: nej!.rady.map((r) => r.flat()), sirka: nej!.sirka, vyska: nej!.vyska, mist, posouvat: false };
+  };
+  rozdej((g) => g.videt < 1);
+  rozdej((g) => g.videt < g.oblibenych);
+  rozdej((g) => g.videt < g.polozky.length);
+  return { ...zaplnPlochu(dlazdice(skupiny.flatMap((g) => g.polozky.slice(0, g.videt))), plocha), ...spolecne, vybrana: null };
 }
 
 export const MIST_NA_TELEFONU = 5;
 
-/** Telefon: napřed oblíbené, zbytek do pěti podle prodeje, pak „Další položky“. */
+/** Telefon: napřed oblíbené, zbytek do pěti podle prodeje, pak Mimo ceník a „Další položky“. */
 export function rozlozTelefon(polozky: Polozka[], oblibene: Set<string>, kusy: Map<string, number>, p: Plocha): Rozlozeni {
   const podleProdeje = polozky.filter((x) => !oblibene.has(x.id)).sort((a, b) => (kusy.get(b.id) ?? 0) - (kusy.get(a.id) ?? 0));
   const vyber = [...polozky.filter((x) => oblibene.has(x.id)), ...podleProdeje].slice(0, MIST_NA_TELEFONU);
-  const d: Dlazdice[] = vyber.map((polozka) => ({ druh: 'polozka', polozka }));
+  const d = dlazdice(vyber);
   if (polozky.length > MIST_NA_TELEFONU) d.push({ druh: 'dalsi' });
   const rady: Dlazdice[][] = [];
   for (let i = 0; i < d.length; i += 2) rady.push(d.slice(i, i + 2));
+  // Pátá položka, Mimo ceník a Další položky se vejdou vedle sebe, čtvrtý řádek by dlaždice zmenšil.
+  if (d.length === 7) rady.splice(2, 2, d.slice(4));
   const radku = Math.max(1, rady.length);
-  return { rady, sirka: (p.sirka - p.mezera) / 2, vyska: (p.vyska - (radku - 1) * p.mezera) / radku, mist: MIST_NA_TELEFONU, posouvat: false };
+  return { rady, plna: p.sirka, sirka: (p.sirka - p.mezera) / 2, vyska: (p.vyska - (radku - 1) * p.mezera) / radku, mist: MIST_NA_TELEFONU, posouvat: false, skupiny: [], vybrana: null };
 }
 
-/** Telefon, celý sortiment: spodní řádek je vidět napůl, ať je poznat, že seznam pokračuje. */
-export function rozlozSeznam(polozky: Polozka[], p: Plocha): Rozlozeni {
-  const rady: Dlazdice[][] = [];
-  for (let i = 0; i < polozky.length; i += 2) rady.push(polozky.slice(i, i + 2).map((polozka) => ({ druh: 'polozka', polozka })));
-  const n = Math.max(1, rady.length);
-  let vyska = Math.max(84, (p.vyska - p.mezera * (n - 1)) / n);
-  const posouvat = vyska * n + p.mezera * (n - 1) > p.vyska + 1;
-  if (posouvat) vyska = Math.floor(p.vyska / (Math.floor(p.vyska / (84 + p.mezera) - 0.5) + 0.5) - p.mezera);
-  return { rady, sirka: (p.sirka - p.mezera) / 2, vyska, mist: MIST_NA_TELEFONU, posouvat };
+/** Telefon, celý sortiment. Tlačítka skupin má, jen když se nevejde bez posouvání. */
+export function rozlozSeznam(polozky: Polozka[], cela: Plocha, vybrana: string | null): Rozlozeni {
+  const seznam = (polozek: Polozka[], p: Plocha): Mrizka => {
+    const co = dlazdice(polozek);
+    const rady: Dlazdice[][] = [];
+    for (let i = 0; i < co.length; i += 2) rady.push(co.slice(i, i + 2));
+    const n = Math.max(1, rady.length);
+    const vyska = Math.max(84, (p.vyska - p.mezera * (n - 1)) / n);
+    const posouvat = vyska * n + p.mezera * (n - 1) > p.vyska + 1;
+    return { rady, plna: p.sirka, sirka: (p.sirka - p.mezera) / 2, vyska: posouvat ? vyskaPosuvneho(p.vyska, p.mezera, 84) : vyska, posouvat };
+  };
+  const vse = seznam(polozky, cela);
+  if (!vse.posouvat) return { ...vse, mist: MIST_NA_TELEFONU, skupiny: [], vybrana: null };
+  const skupiny = [...new Set(polozky.map((x) => x.skupina))];
+  const jen = skupiny.find((id) => id === vybrana) ?? null;
+  return { ...seznam(jen ? polozky.filter((x) => x.skupina === jen) : polozky, podTlacitky(cela)), mist: MIST_NA_TELEFONU, skupiny, vybrana: jen };
 }

@@ -12,7 +12,7 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 |---|---|---|---|
 | 1 | Průběh akce | sortiment předem → prodej v tabletu → export na konci | kde se uchová loňský soubor |
 | 2 | Technika | PWA, offline, iPad i Android, otočení | souhlas s návrhem technologie |
-| 3 | Sortiment | skupiny s barvou, položky s cenou a variantami, úprava za běhu, ceník, akční ceny po položkách, přetékání pod šipku | hromadné akční ceny |
+| 3 | Sortiment | skupiny s barvou, položky s cenou a variantami, úprava za běhu, ceník, akční ceny po položkách, tlačítka skupin | hromadné akční ceny |
 | 4 | Markování | dlaždice, součet, kolik vrátit | — (návrh: Zpět i ťuknutí na řádek) |
 | 5 | Had | oprava a zrušení už zaplacené položky | jak dlouhá historie |
 | 6 | Zrcadlový displej | cena otočená k zákazníkovi | — (podoba se doladí) |
@@ -21,7 +21,7 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 | 9 | PIN a zamykání | administrace, malý administrační režim, zamyká Celkem / pruh s odpočtem / 15 s / Uložit | — |
 | 10 | Kasa | počáteční stav, výběr a vklad, očekávaný stav na konci | — |
 | 11 | Konec akce | uzavření v administraci, data zůstávají, mazání jen po exportu | jak se začne další akce |
-| 12 | Oblíbené položky | hvězdička, oblíbené na začátku skupiny a nikdy pod šipkou | — |
+| 12 | Oblíbené položky | hvězdička, oblíbené na začátku skupiny a vždy ve společném zobrazení | — |
 
 ---
 
@@ -78,7 +78,7 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 | Vyprodáno / Na skladě je přepínač; do exportu se nezapisuje | ✅ |
 | Vyprodanou dlaždici jde ťuknout, ale jen blikne „Vyprodáno“ a nic se nenamarkuje; šipka variant zmizí | 🎨 |
 | Akční cena platí jen pro výchozí variantu, ostatní varianty mají svou cenu | 🎨 (řeší ❓ výš) |
-| Co se na displej nevejde, schová se na konec skupiny pod dlaždici se šipkou *+N*; rozvinutá skupina zůstane otevřená do zaplacení | 🎨 |
+| Co se na displej nevejde, je dostupné přes tenká tlačítka skupin nad dlaždicemi; vybraná skupina se posouvá a zůstane do zaplacení | ✅ |
 | V administraci: pořadí položek šipkami nahoru / dolů, mazání položky s *Vrátit zpět*, přepínač *Vyprodáno / Na skladě* i tady | 🎨 |
 | Vrátit se po akci na původní ceny | ❓ |
 
@@ -96,6 +96,7 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 | Nápověda: otazník na hlavní obrazovce → dotaz (sám zmizí po 5 s, *Ne*) → část *U pultu*; v administraci část *Příprava akce* | ✅ |
 | Připojená klávesnice: PIN a částky jdou psát, *Enter* potvrdí, *Esc* zavře kartu; platbu potvrdí jen u hotovosti | ✅ |
 | Rychlé ťukání: každý prst se počítá zvlášť, i když se dotyky překryjí nebo prst ujede; animace nezdržují | ✅ |
+| Dlaždice *Mimo ceník*: naťuká se jen cena (dar, spropitné); bez PINu, v evidenci vlastní skupina | ✅ |
 | Dlaždice ukazuje počet kusů v rozpracované objednávce (*2×*) | 🎨 |
 | Placení: rychlá tlačítka 100 / 200 / 500 / 1000 / 2000 a *Přesně*; při nedoplatku *Chybí* a *Zaplaceno* nejde | 🎨 |
 | Po zaplacení zůstane na obrazovce *Poslední zákazník: vrátit X Kč* | 🎨 |
@@ -211,7 +212,7 @@ Stav k 22. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 | Vlastnost | Stav |
 |---|---|
 | Položku jde označit jako oblíbenou: hvězdička v administraci, nebo *Oblíbená / Zrušit oblíbenou* v kontextové nabídce (PIN) | 🎨 Dan chce zapsat |
-| Oblíbené stojí na začátku své skupiny a nikdy se neschovají pod šipku | 🎨 |
+| Oblíbené stojí na začátku své skupiny a zůstanou ve společném zobrazení | 🎨 |
 | Změna během rozpracované objednávky se projeví až po zaplacení („Přeskládá se po zaplacení“) | 🎨 |
 | Administrace ukáže, kolik oblíbených se vejde, a při přebytku varuje | 🎨 |
 | Telefon: 5 míst, napřed oblíbené, zbytek podle četnosti; pak *Další položky* | ✅ |

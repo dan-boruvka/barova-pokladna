@@ -26,6 +26,32 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 
 ---
 
+### 🟠 ke kontrole — Tlačítka skupin nad dlaždicemi
+
+*Agent ověřil 27. 12. 2026 v Chromiu s dotykem (tablet na šířku i na výšku, telefon), na tabletu zbývá. Kód: `src/logika/rozlozeni.ts`, `TlacitkaSkupin` v `src/obrazovky/Dlazdice.tsx`, testy `testy/rozlozeni.test.ts`.*
+
+**Hotovo, když:** sortiment se nevejde → nad dlaždicemi jsou tenká tlačítka skupin v jejich barvách. Ťuknutí na *Jídlo* ukáže jen jídlo, delší seznam se posouvá prstem. Obsluha namarkuje topinku, přepne na *Nealko*, přidá čaj a zaplatí → další zákazník začíná ve společném zobrazení. Sortiment, který se vejde celý, tlačítka nemá.
+**Rozhodl Dan (27. 12. 2026, po konzultaci se zkušeným číšníkem):** když je ve skupině víc položek, než se dá zobrazit, jsou nad dlaždicemi tenká tlačítka skupin v dané barvě. Ťuknutí ukáže jen položky té skupiny, při větším počtu se roluje. Do společného zobrazení se pokladna vrátí s novou objednávkou.
+**Zvolil agent, ať se dá stavět (Dan opraví):**
+- Tlačítka **nahrazují šipku *+N*** na konci skupiny. *Proč:* dvě cesty k témuž by mátly.
+- Jakmile se nevejde byť jediná skupina, mají tlačítko všechny skupiny, které mají položky. *Proč:* tlačítka se nemění podle toho, co se zrovna schovalo, a obsluha si zapamatuje jejich místo.
+- Vybraná skupina má na tlačítku křížek; druhé ťuknutí vrátí společné zobrazení i uprostřed objednávky.
+- „Nová objednávka“ nastane zaplacením. Když obsluha objednávku jen vyprázdní, vybraná skupina zůstane.
+- Oblíbené mají ve společném zobrazení přednost jako dosud.
+- Na telefonu jsou tlačítka nad seznamem *Další položky*, první obrazovka s pěti nejčastějšími zůstává. *Proč:* tlačítka by na ní ubrala místo dlaždicím.
+
+### 🟠 ke kontrole — Mimo ceník
+
+*Agent ověřil 27. 12. 2026 v Chromiu s dotykem (tablet na šířku i na výšku, telefon), na tabletu zbývá. Kód: `radekMimoCenik` v `src/logika/objednavka.ts`, `otevriMimoCenik` v `src/stav/pokladna.ts`, testy `testy/mimocenik.test.ts`.*
+
+**Hotovo, když:** objednávka za 140 Kč, zákazník dá 200 a řekne „to je dobrý“ → *Mimo ceník* → 60 → součet 200 Kč, vrátit 0. V exportu je řádek *Mimo ceník* s cenou 60, *V kase má být* sedí a v hadovi jde položka zrušit.
+**Rozhodl Dan (27. 12. 2026, po konzultaci se zkušeným číšníkem):** mezi dlaždicemi ve společném zobrazení i v každé skupině je jedno tlačítko **Mimo ceník**. Namarkuje položku, která v ceníku není; zadává se **jen cena**. Účel: sponzorský dar, spropitné apod. **Druh (dar, spropitné, jiné) se nerozlišuje.** *Důsledek (agent):* z exportu se nepozná, co z částky byly dary a co spropitné.
+**Zvolil agent, ať se dá stavět (Dan opraví):**
+- **Bez PINu.** *Proč:* spropitné přichází ve frontě a peníze do kasy přibývají, neubývají.
+- Dlaždice je bílá, vždy poslední; v dlouhé skupině je až na konci posuvného seznamu, ve společném zobrazení je vidět vždy. Na telefonu je i na první obrazovce vedle *Další položky*. Za 0 Kč namarkovat nejde.
+- V evidenci má **vlastní skupinu *Mimo ceník***, i když se na ni ťuklo ve skupině *Jídlo*. *Proč:* dar by jinak zkreslil tržbu za jídlo.
+- Počítá se do tržby i do *V kase má být*, jde zaplatit QR a opravit v hadovi jako každá jiná položka. Do sortimentu, ceníku, importu ani mezi nejprodávanější nepatří.
+
 ### 🟠 ke kontrole — Průběh akce: od sortimentu po export
 
 **Hotovo, když:** Barman na prázdném tabletu načte sortiment, nastaví PIN, prodá svařák a v administraci udělá export; soubor má v tabletu.
@@ -289,7 +315,7 @@ Pravidlo *Celkem zamyká* platí stejně pro akční ceny i varianty (rozhodl Da
 **Hotovo, když:** Hvězdička u grogu během rozpracované objednávky → dlaždice se přeskládají až po zaplacení. Na telefonu jsou oblíbené mezi prvními pěti.
 
 *Přišlo z návrhu vzhledu (22. 12. 2026), Dan chce zapsat.* Položka může být **oblíbená**: označí se hvězdičkou v administraci nebo volbou *Oblíbená / Zrušit oblíbenou* v kontextové nabídce (pod PINem).
-- Oblíbené stojí **na začátku své skupiny** a nikdy se neschovají pod šipku, když se dlaždice nevejdou.
+- Oblíbené stojí **na začátku své skupiny** a zůstanou ve společném zobrazení, i když se dlaždice nevejdou.
 - Když se oblíbenost změní během rozpracované objednávky, dlaždice se **přeskládají až po zaplacení** (blikne „Přeskládá se po zaplacení“), ať obsluze neuskočí pod prstem.
 - Administrace ukazuje, kolik oblíbených se na displej vejde; při přebytku varuje.
 **Telefon (rozhodl Dan 22. 12. 2026):** pět míst dostanou **napřed oblíbené**, zbylá se doplní **podle četnosti** prodeje; pak dlaždice *Další položky*. *Návrh agenta:* pořadí se přepočítá jen po zaplacení; při víc než pěti oblíbených rozhoduje pořadí v administraci.
@@ -309,7 +335,7 @@ Pravidlo *Celkem zamyká* platí stejně pro akční ceny i varianty (rozhodl Da
 **Hotovo, když:** Chování 1–8 funguje na běžící aplikaci tak, jak je popsané.
 
 *Agent vytáhl z návrhu ([docs/design/](design/README.md)) 22. 12. 2026. Nic z toho není rozhodnuté; Dan potvrdí, nebo škrtne. Co patří k jinému bodu, je zapsané tam jako „K potvrzení (z návrhu)“.*
-1. **Přetékání dlaždic:** co se nevejde, schová se na konec skupiny pod úzkou dlaždici se šipkou *+N*; rozvinutá skupina zůstane otevřená do zaplacení.
+1. **Přetékání dlaždic:** nahrazeno 27. 12. 2026 bodem *Tlačítka skupin nad dlaždicemi*.
 2. **Počet kusů na dlaždici:** dlaždice ukazuje, kolikrát je v rozpracované objednávce (*2×*).
 3. **Placení hotově:** rychlá tlačítka 100 / 200 / 500 / 1000 / 2000 a *Přesně*; když zákazník dal méně, ukáže se *Chybí* a *Zaplaceno* nejde. Po zaplacení zůstane *Poslední zákazník: vrátit X Kč*.
 4. **Oprava v hadovi:** po zvýšení ceny ukáže *Doplatit*. Vratka u QR objednávky se bere **z kasy** (zapíše se jako výběr).

@@ -10,6 +10,7 @@ import { aktualizuj, jeNovaVerze } from '../stav/offline';
 import type { Pokladna } from '../stav/pokladna';
 import { predejSoubor } from '../stav/soubor';
 import { Ikona } from './Ikony';
+import { MIMO_CENIK } from '../logika/objednavka';
 import { mistNaDlazdice } from './Kasa';
 
 const cislice = (v: string, delka: number): string => v.replace(/\D/g, '').slice(0, delka);
@@ -34,7 +35,7 @@ function Souhrn({ p }: { p: Pokladna }) {
   const [castka, setCastka] = useState<number | null>(null);
   const x = p.prehled;
   const nazvy = new Map(p.prodejeAkce.map((y) => [y.polozka, y.nazev]));
-  const nej = [...x.kusy.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, n]) => `${p.polozka(id)?.nazev ?? nazvy.get(id)} ${n}×`);
+  const nej = [...x.kusy.entries()].filter(([id]) => id !== MIMO_CENIK).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, n]) => `${p.polozka(id)?.nazev ?? nazvy.get(id)} ${n}×`);
   const zapis = (druh: 'vyber' | 'vklad') => () => {
     if (!castka) return;
     p.pohyb(druh, castka);
@@ -241,8 +242,8 @@ function OddilSortiment({ p, telefon, uzky, mist, smazPolozku }: { p: Pokladna; 
       <ImportSortimentu p={p} />
       <div class={moc ? 'varovani' : 'text'} role="status">
         {moc
-          ? `Oblíbených je ${oblibenych}, na tomhle displeji zůstane místo na ${vejdeSe}. Zbytek se schová pod šipku.`
-          : `Položky s hvězdičkou stojí na začátku skupiny a neschovají se pod šipku. Oblíbených: ${oblibenych}, vejde se ${vejdeSe}.`}
+          ? `Oblíbených je ${oblibenych}, na tomhle displeji zůstane místo na ${vejdeSe}. Zbytek bude jen pod tlačítkem skupiny.`
+          : `Položky s hvězdičkou stojí na začátku skupiny a jsou vidět i bez výběru skupiny. Oblíbených: ${oblibenych}, vejde se ${vejdeSe}.`}
       </div>
       {s.skupiny.map((g) => (
         <OddilSkupiny key={g.id} p={p} g={g} telefon={telefon} uzky={uzky} smazPolozku={smazPolozku} />
