@@ -78,7 +78,7 @@ Stav k 27. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 | Vyprodáno / Na skladě je přepínač; do exportu se nezapisuje ([V1, V3](../chovani.md)) | ✅ |
 | Vyprodanou dlaždici jde ťuknout, ale jen blikne „Vyprodáno“ a nic se nenamarkuje; šipka variant zmizí a nejde vydat ani zdarma ([V2](../chovani.md)) | ✅ |
 | Akční cena platí jen pro výchozí variantu, ostatní varianty mají svou cenu | 🎨 (řeší ❓ výš) |
-| Co se na displej nevejde, je dostupné přes tenká tlačítka skupin nad dlaždicemi; vybraná skupina se posouvá a zůstane do zaplacení | ✅ |
+| Co se na displej nevejde, je dostupné přes tenká tlačítka skupin nad dlaždicemi; vybraná skupina se posouvá a zůstane do zaplacení ([G1 až G6](../chovani.md)) | ✅ |
 | V administraci: pořadí položek šipkami nahoru / dolů, mazání položky s *Vrátit zpět*, přepínač *Vyprodáno / Na skladě* i tady | 🎨 |
 | Vrátit se po akci na původní ceny | ❓ |
 
@@ -96,7 +96,7 @@ Stav k 27. 12. 2026 (doplněno o chování z návrhu vzhledu v [docs/design/](..
 | Nápověda: otazník na hlavní obrazovce → dotaz (sám zmizí po 5 s, *Ne*) → část *U pultu*; v administraci část *Příprava akce* | ✅ |
 | Připojená klávesnice: PIN a částky jdou psát, *Enter* potvrdí, *Esc* zavře kartu; platbu potvrdí jen u hotovosti | ✅ |
 | Rychlé ťukání: každý prst se počítá zvlášť, i když se dotyky překryjí nebo prst ujede; animace nezdržují ([T1 až T3](../chovani.md)) | ✅ |
-| Dlaždice *Mimo ceník*: naťuká se jen cena (dar, spropitné); bez PINu, v evidenci vlastní skupina | ✅ |
+| Dlaždice *Mimo ceník*: naťuká se jen cena (dar, spropitné); bez PINu, v evidenci vlastní skupina ([M1 až M6](../chovani.md)) | ✅ |
 | Dlaždice ukazuje počet kusů v rozpracované objednávce (*2×*) | 🎨 |
 | Placení: rychlá tlačítka 100 / 200 / 500 / 1000 / 2000 a *Přesně*; při nedoplatku *Chybí* a *Zaplaceno* nejde | 🎨 |
 | Po zaplacení zůstane na obrazovce *Poslední zákazník: vrátit X Kč* | 🎨 |

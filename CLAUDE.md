@@ -8,7 +8,7 @@
 | diskuse o podobě aplikace | [docs/rozpracovano.md](docs/rozpracovano.md), slovník níž | kód: dokud není podoba domluvená, nic se nestaví |
 | stavba bodu 🟡 | bod v [docs/rozpracovano.md](docs/rozpracovano.md) a jeho řádek „Hotovo, když:“, pak `src/stav/pokladna.ts` | body bez štítku 🟡 |
 | podržení položky, klávesnice na obrazovce, otáčení tabletu | [docs/chovani.md](docs/chovani.md) (pravidla P a K) | chování iPadu neopravuj odhadem, ověří ho jen skutečný iPad |
-| ťukání, had, platba, zamykání PINem, vyprodáno, kasa, konec akce | [docs/chovani.md](docs/chovani.md) (pravidla T, H, Q, Z, V, C, N, U) | ověřená pravidla neměň bez Danova rozhodnutí |
+| ťukání, had, platba, zamykání PINem, vyprodáno, kasa, konec akce, tlačítka skupin, Mimo ceník | [docs/chovani.md](docs/chovani.md) (pravidla T, H, Q, Z, V, C, N, U, G, M) | ověřená pravidla neměň bez Danova rozhodnutí |
 | výpočty, evidence, export, import | `src/logika/` a `testy/` | názvy listů a sloupců exportu: čte je import i loňské soubory |
 | vzhled | `src/obrazovky/`, předloha je v [docs/design/](docs/design/README.md), zásady v [docs/prehled/design.md](docs/prehled/design.md) | zamítnuté směry (průsvitné sklo) znovu nenavrhuj |
 | provoz bez internetu, aktualizace | `src/stav/offline.ts`, `public/sw.js` | `sw.js` nemá sám nic stahovat ani vyměňovat |

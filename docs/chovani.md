@@ -76,7 +76,7 @@ Pravidla, která Dan ověřil (🟢), a proč jsou taková. Číslo pravidla se 
 *Ověřil Dan 23. 12. 2026 na Androidu. Kód: `markuj` a `proved` v `src/stav/pokladna.ts`, vzhled v `src/obrazovky/Dlazdice.tsx`.*
 
 - **V1. *Vyprodáno / Na skladě* je přepínač v kontextové nabídce pod PINem;** stejný je v administraci u položky.
-- **V2. Vyprodaná dlaždice má šedý pruh s nápisem *Vyprodáno* a ťuknutí nic nenamarkuje,** jen blikne „Vyprodáno“. Šipka variant zmizí a z kontextové nabídky zmizí *Přidat k objednávce* i *Položka zdarma*. *Proč i zdarma:* prostě už není (rozhodl Dan 27. 12. 2026; tuhle část zatím nevyzkoušel, je v [rozpracovano.md](rozpracovano.md)).
+- **V2. Vyprodaná dlaždice má šedý pruh s nápisem *Vyprodáno* a ťuknutí nic nenamarkuje,** jen blikne „Vyprodáno“. Šipka variant zmizí a z kontextové nabídky zmizí *Přidat k objednávce* i *Položka zdarma*. *Proč i zdarma:* prostě už není (rozhodl a ověřil Dan 27. 12. 2026). *Důsledek:* kus, který byl v rozpracované objednávce dřív, než se položka označila za vyprodanou, v ní zůstane.
 - **V3. Do exportu se vyprodání nezapisuje.**
 
 ## C. Peníze v kase
@@ -105,3 +105,25 @@ Pravidla, která Dan ověřil (🟢), a proč jsou taková. Číslo pravidla se 
 - **U4. Loňská data jde smazat jen s aktuálním exportem.** Aktuální je, když obsluha potvrdila, že soubor v tabletu má, a evidence se od té doby nezměnila. **Blokující kontrola** (`smazLonskou`), test se jmenuje BLOKUJÍCÍ. *Proč:* jinak by šly prodeje ztratit bez náhrady.
 - **U5. *Smazat loňská data* smaže prodeje a statistiku té akce.** Pak se pokladna zeptá, jestli smazat i sortiment; ano smaže položky a nechá skupiny. Dotaz na sortiment přijde, jen dokud nová akce nemá prodej (zvolil agent).
 - **U6. Další akce začíná tlačítkem *Začít novou akci* u uzavřené akce** (potvrdil Dan 27. 12. 2026). Sortiment zůstane, akční ceny a vyprodáno se zruší, název, PIN a počáteční stav kasy se zadají znovu. Stará akce se přesune do *Loňských dat* a připsat do ní už nejde.
+
+## G. Tlačítka skupin nad dlaždicemi
+
+*Ověřil Dan 27. 12. 2026. Kód: `src/logika/rozlozeni.ts`, `TlacitkaSkupin` v `src/obrazovky/Dlazdice.tsx`, `vyberSkupinu` v `src/stav/pokladna.ts`, testy `testy/rozlozeni.test.ts`.*
+
+- **G1. Když se sortiment nevejde celý, jsou nad dlaždicemi tenká tlačítka skupin v jejich barvách.** Když se vejde, tlačítka nejsou. *Proč:* rozhodl Dan po konzultaci se zkušeným číšníkem. Nahradila šipku *+N* na konci skupiny, dvě cesty k témuž by mátly.
+- **G2. Tlačítko mají všechny skupiny, které mají položky,** i když se nevejde jen jediná. *Proč:* tlačítka nemění místo podle toho, co se zrovna schovalo, a obsluha si je zapamatuje.
+- **G3. Ťuknutí ukáže jen položky té skupiny,** delší seznam se posouvá prstem. Vybraná skupina má na tlačítku křížek a druhé ťuknutí vrátí společné zobrazení i uprostřed objednávky.
+- **G4. Vybraná skupina vydrží do zaplacení, další objednávka začíná ve společném zobrazení.** Když obsluha objednávku jen vyprázdní, skupina zůstane vybraná.
+- **G5. Ve společném zobrazení má každá skupina aspoň jednu dlaždici, pak mají přednost oblíbené** a zbylá místa se rozdělí mezi skupiny rovnoměrně.
+- **G6. Na telefonu jsou tlačítka nad seznamem *Další položky*,** a to jen když se nevejde bez posouvání. První obrazovka s pěti položkami je nemá. *Proč:* ubrala by místo dlaždicím.
+
+## M. Mimo ceník
+
+*Ověřil Dan 27. 12. 2026. Kód: `radekMimoCenik` v `src/logika/objednavka.ts`, `otevriMimoCenik` v `src/stav/pokladna.ts`, testy `testy/mimocenik.test.ts`.*
+
+- **M1. Dlaždice *Mimo ceník* namarkuje věc, která v sortimentu není, zadává se jen cena.** Je na sponzorský dar, spropitné apod. *Proč:* rozhodl Dan po konzultaci se zkušeným číšníkem. *Příklad:* objednávka za 140 Kč, zákazník dá 200 a řekne „to je dobrý“ → *Mimo ceník* → 60 → součet 200 Kč, vrátit 0.
+- **M2. Druh (dar, spropitné, jiné) se nerozlišuje.** *Důsledek:* z exportu se nepozná, co z částky byly dary a co spropitné.
+- **M3. Nechce PIN.** *Proč:* spropitné přichází ve frontě a peníze do kasy přibývají, neubývají. Za 0 Kč namarkovat nejde.
+- **M4. Dlaždice je bílá a vždy poslední,** ve společném zobrazení i v každé skupině. V dlouhé skupině je až na konci posuvného seznamu, ve společném zobrazení je vidět vždy. Na telefonu je i na první obrazovce.
+- **M5. V evidenci má vlastní skupinu *Mimo ceník*,** i když se na ni ťuklo ve skupině *Jídlo*. *Proč:* dar by jinak zkreslil tržbu za jídlo.
+- **M6. Počítá se do tržby a při platbě hotově i do *V kase má být*.** Jde zaplatit QR a opravit v hadovi jako každá jiná položka. Do sortimentu, ceníku, importu ani mezi nejprodávanější ([N3](#n-počet-prodaných-kusů-v-administraci)) nepatří.
