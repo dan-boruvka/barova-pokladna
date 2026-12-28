@@ -156,7 +156,19 @@ describe('had', () => {
   });
   it('vratka u QR jde z kasy', () => {
     p.celkem(); p.zaplatQr(); p.zaplaceno(); p.zrusProdej(posledni());
-    expect(p.prehled).toMatchObject({ qr: 100, pohyby: -50, vKase: 1950 });
+    expect(p.prehled).toMatchObject({ trzba: 100, hotove: 0, qr: 150, opravyQr: -50, pohyby: 0, vKase: 1950 });
+  });
+  it('snížení a zvýšení ceny u QR nechá zaplacené QR beze změny, rozdíl jde přes kasu', () => {
+    p.celkem(); p.zaplatQr(); p.zaplaceno();
+    p.otevriCenu(posledni()); p.stiskni('3'); p.stiskni('0'); p.potvrdCastku();
+    expect(p.prehled).toMatchObject({ trzba: 130, qr: 150, opravyQr: -20, vKase: 1980 });
+    p.otevriCenu(posledni()); p.stiskni('6'); p.stiskni('0'); p.potvrdCastku();
+    expect(p.obraz.karta).toEqual({ typ: 'vysledek', vratit: -10 });
+    expect(p.prehled).toMatchObject({ trzba: 140, qr: 150, opravyQr: -10, vKase: 1990 });
+  });
+  it('výběr z kasy se s vratkou QR nemíchá', () => {
+    p.celkem(); p.zaplatQr(); p.zaplaceno(); p.zrusProdej(posledni()); p.pohyb('vyber', 500);
+    expect(p.prehled).toMatchObject({ qr: 150, opravyQr: -50, pohyby: -500, vKase: 1450 });
   });
   it('ťuknutí na cenu zruší celou objednávku a jen ji', () => {
     zaplat(); p.markuj('svarak'); p.markuj('svarak'); p.markuj('top'); zaplat();
@@ -173,7 +185,7 @@ describe('had', () => {
     p.otevriCenu(posledni()); p.stiskni('3'); p.stiskni('0'); p.potvrdCastku(); // 20 Kč už vráceno
     p.zrusObjednavku(p.prodeje[0].zakaznik);
     expect(p.obraz.karta).toEqual({ typ: 'vysledek', vratit: 130 });
-    expect(p.prehled).toMatchObject({ qr: 0, trzba: 0, vKase: 2000 - 150 });
+    expect(p.prehled).toMatchObject({ qr: 150, opravyQr: -150, trzba: 0, vKase: 2000 - 150 });
   });
   it('po uzavření akce objednávku zrušit nejde', () => {
     zaplat(); p.uzavri(); p.zrusObjednavku(p.prodeje[0].zakaznik);

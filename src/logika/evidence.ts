@@ -65,13 +65,22 @@ export function zrusObjednavku(kusy: Prodej[], cas: number): OpravaObjednavky {
 export const platne = (prodeje: Prodej[]): Prodej[] => prodeje.filter((p) => p.zruseno === undefined);
 const trzba = (prodeje: Prodej[]): number => prodeje.reduce((a, p) => a + p.cena, 0);
 
+/** Kolik zákazníci opravdu zaplatili QR kódem. Zrušení ani úprava ceny to nemění, rozdíl jde vždy přes kasu. */
+export const zaplacenoQr = (prodeje: Prodej[]): number =>
+  prodeje.filter((p) => p.platba === 'qr').reduce((a, p) => a + (p.upraveno?.puvodniCena ?? p.cena), 0);
+
 export interface Prehled {
+  /** Cena platných prodejů = hotove + qr + opravyQr. */
   trzba: number;
   hotove: number;
+  /** Zaplaceno QR, včetně kusů později zrušených (`zaplacenoQr`). */
   qr: number;
+  /** Vratky (záporné) a doplatky (kladné) k QR platbám, vyřízené přes kasu. */
+  opravyQr: number;
   zdarma: number;
+  /** Vklady − výběry, bez oprav QR plateb. */
   pohyby: number;
-  /** Počáteční stav + tržba hotově + vklady − výběry. */
+  /** Počáteční stav + tržba hotově + vklady − výběry − vratky z QR plateb. */
   vKase: number;
   /** Prodané kusy podle id položky, varianty dohromady. */
   kusy: Map<string, number>;
@@ -80,17 +89,19 @@ export interface Prehled {
 export function prehled(akce: Akce, prodeje: Prodej[]): Prehled {
   const p = platne(prodeje);
   const hotove = trzba(p.filter((x) => x.platba === 'hotovost'));
-  const qr = trzba(p.filter((x) => x.platba === 'qr'));
-  const pohyby = akce.pohyby.reduce((a, x) => a + x.castka, 0);
+  const soucet = (pohyby: Pohyb[]) => pohyby.reduce((a, x) => a + x.castka, 0);
+  const opravyQr = soucet(akce.pohyby.filter((x) => x.druh === 'oprava-qr'));
+  const pohyby = soucet(akce.pohyby.filter((x) => x.druh !== 'oprava-qr'));
   const kusy = new Map<string, number>();
   for (const x of p) kusy.set(x.polozka, (kusy.get(x.polozka) ?? 0) + 1);
   return {
-    trzba: hotove + qr,
+    trzba: trzba(p),
     hotove,
-    qr,
+    qr: zaplacenoQr(prodeje),
+    opravyQr,
     zdarma: p.filter((x) => x.zdarma).length,
     pohyby,
-    vKase: akce.pocatecniStav + hotove + pohyby,
+    vKase: akce.pocatecniStav + hotove + pohyby + opravyQr,
     kusy,
   };
 }

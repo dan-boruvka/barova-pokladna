@@ -26,6 +26,20 @@ Aplikace je **v tomhle repozitáři vedle dokumentace** a repozitář je veřejn
 
 ---
 
+### 🟠 ke kontrole — Vratka u QR platby nemění zaplacené QR
+
+**Hotovo, když:** Zákazník zaplatí 3 svařáky (150 Kč) QR kódem, obsluha jeden v hadovi zruší → v administraci je *Zaplaceno QR* dál 150 Kč, *Vratky a doplatky QR* −50 Kč, *Tržba celkem* 100 Kč a *V kase má být* je o 50 Kč nižší. Stejná čísla jsou v exportu na listech *Souhrn* a *Akce*.
+
+**Rozhodl Dan (28. 12. 2026):** co je jednou zaplacené QR, to se nemění, a vratky jdou vždy z pokladny. *Proč:* peníze na účtu zůstaly, takže součet QR musí sedět s výpisem z banky.
+**Chyba:** *Z toho QR* se počítalo jen z platných prodejů. Zrušení i snížení ceny ho proto snížilo, i když se peníze vrátily z kasy. *V kase má být* bylo správně.
+**Zvolil agent (Dan opraví):**
+- **Tržba celkem = hotově + zaplaceno QR + vratky a doplatky QR.** Tržba zůstává cenou toho, co se opravdu prodalo, zrušený kus v ní není.
+- **Vratky a doplatky QR jsou zvlášť,** dřív byly schované v řádku *Výběry a vklady*. V administraci se řádek ukáže, jen když nějaká oprava byla. Vratka je záporná, doplatek po zvýšení ceny kladný; doplácí se hotově do kasy.
+- **Export:** list *Souhrn* má nový sloupec *Vratky a doplatky QR Kč*, vztah výš platí v každém řádku. Položka, která se zaplatila QR a celá zrušila, má proto řádek s 0 kusy. Na listu *Akce* je *Zaplaceno QR Kč* místo *Z toho QR Kč*. Listy *Prodeje*, *Zrušené* a *Kasa* se nemění.
+- Uložené akce se přepočítají samy, data se nemění.
+*Kód:* `zaplacenoQr` a `prehled` v `src/logika/evidence.ts`, `secti` v `src/logika/export.ts`.
+*Po potvrzení upravit:* v [chovani.md](chovani.md) pravidla H2, H6, C1 a N3, v [prehled/funkce.md](prehled/funkce.md) oddíly 5, 8 a 10.
+
 ### 🟠 ke kontrole — Průběh akce: od sortimentu po export
 
 **Hotovo, když:** Barman na prázdném tabletu načte sortiment, nastaví PIN, prodá svařák a v administraci udělá export; soubor má v tabletu.

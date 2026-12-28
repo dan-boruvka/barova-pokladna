@@ -46,6 +46,25 @@ describe('export a import', () => {
     expect(zrusene.radky).toHaveLength(1);
     expect(souhrn.radky.filter((r) => r[0] === 'součet položky')).toHaveLength(1);
   });
+  it('zaplacené QR se zrušením ani úpravou ceny v exportu nezmění', () => {
+    const p = new Pokladna(ukazka(), [], async () => {});
+    p.markuj('svarak'); p.markuj('svarak'); p.markuj('top'); p.celkem(); p.zaplatQr(); p.zaplaceno();
+    p.markuj('svarak'); p.celkem(); p.zaplaceno();
+    p.otevriCenu(p.prodeje[0].id); p.stiskni('3'); p.stiskni('0'); p.potvrdCastku();
+    p.zrusProdej(p.prodeje[2].id);
+    const [souhrn, prodeje, zrusene, , akce] = listyExportu(p.stav.akce, p.prodejeAkce, p.stav.sortiment, 0);
+    // kusů, tržba, hotově, QR, vratky a doplatky QR
+    expect(souhrn.radky.map((r) => [r[0], r[2], ...r.slice(4, 9)])).toEqual([
+      ['položka', 'Svařák', 3, 130, 50, 100, -20],
+      ['součet skupiny', '', 3, 130, 50, 100, -20],
+      ['položka', 'Topinka', 0, 0, 0, 40, -40],
+      ['součet skupiny', '', 0, 0, 0, 40, -40],
+      ['celkem', '', 3, 130, 50, 140, -60],
+    ]);
+    const udaj = Object.fromEntries(akce.radky.map((r) => [r[0], r[1]]));
+    expect(udaj).toMatchObject({ 'Tržba celkem Kč': 130, 'Z toho hotově Kč': 50, 'Zaplaceno QR Kč': 140, 'Vratky a doplatky QR Kč': -60, 'Výběry a vklady Kč': 0, 'V kase má být Kč': 1990 });
+    expect([prodeje.radky.length, zrusene.radky.length]).toEqual([3, 1]);
+  });
   it('chybný soubor odmítne celý a řekne řádek', () => {
     expect(() => nactiSortiment(sesit(['Alko', 'Modrá', 'Grog', null, 50, 'ne'], ['Alko', 'Modrá', 'Pivo', null, 'abc', 'ne']))).toThrow('řádek 3');
     expect(() => nactiSortiment(sesit(['Alko', '', 'Grog', '', 50, ''], ['Alko', '', 'Grog', '', 60, '']))).toThrow('dvakrát');

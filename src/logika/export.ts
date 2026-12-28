@@ -1,5 +1,5 @@
 import { PALETA } from './barvy';
-import { platne, prehled } from './evidence';
+import { platne, prehled, zaplacenoQr } from './evidence';
 import type { Akce, Prodej, Sortiment } from './typy';
 import { zapisSesit, type Bunka, type List } from './xlsx';
 
@@ -26,17 +26,21 @@ interface Soucet {
   trzba: number;
   hotove: number;
   qr: number;
+  opravyQr: number;
   akcni: number;
   zdarma: number;
 }
 
-function secti(p: Prodej[]): Soucet {
+/** Zrušené kusy se počítají jen do zaplaceného QR a vratek, aby v každém řádku tržba = hotově + QR + vratky a doplatky. */
+function secti(vse: Prodej[]): Soucet {
+  const p = platne(vse);
   const trzba = (x: Prodej[]) => x.reduce((a, y) => a + y.cena, 0);
   return {
     kusu: p.length,
     trzba: trzba(p),
     hotove: trzba(p.filter((x) => x.platba === 'hotovost')),
-    qr: trzba(p.filter((x) => x.platba === 'qr')),
+    qr: zaplacenoQr(vse),
+    opravyQr: trzba(p.filter((x) => x.platba === 'qr')) - zaplacenoQr(vse),
     akcni: p.filter((x) => x.akcni).length,
     zdarma: p.filter((x) => x.zdarma).length,
   };
@@ -52,7 +56,7 @@ function listSouhrn(prodeje: Prodej[]): List {
   const radky: Bunka[][] = [];
   const pridej = (radek: string, skupina: string, polozka: string, varianta: string, p: Prodej[]) => {
     const s = secti(p);
-    radky.push([radek, skupina, polozka, varianta, s.kusu, s.trzba, s.hotove, s.qr, s.akcni, s.zdarma]);
+    radky.push([radek, skupina, polozka, varianta, s.kusu, s.trzba, s.hotove, s.qr, s.opravyQr, s.akcni, s.zdarma]);
   };
   for (const g of podle(prodeje, (p) => p.skupina)) {
     const skupina = g[g.length - 1].nazevSkupiny;
@@ -67,7 +71,7 @@ function listSouhrn(prodeje: Prodej[]): List {
   pridej('celkem', '', '', '', prodeje);
   return {
     nazev: 'Souhrn',
-    sloupce: ['Řádek', 'Skupina', 'Položka', 'Varianta', 'Kusů', 'Tržba Kč', 'Hotově Kč', 'QR Kč', 'Kusů za akční cenu', 'Kusů zdarma'].map((nazev, i) => ({ nazev, sirka: i < 4 ? 18 : i === 8 ? 19 : 12 })),
+    sloupce: ['Řádek', 'Skupina', 'Položka', 'Varianta', 'Kusů', 'Tržba Kč', 'Hotově Kč', 'QR Kč', 'Vratky a doplatky QR Kč', 'Kusů za akční cenu', 'Kusů zdarma'].map((nazev, i) => ({ nazev, sirka: i < 4 ? 18 : i === 8 ? 26 : i === 9 ? 19 : 12 })),
     radky,
   };
 }
@@ -103,7 +107,7 @@ export function listyExportu(akce: Akce, prodeje: Prodej[], sortiment: Sortiment
   const p = prehled(akce, prodeje);
   const druh = { vyber: 'výběr', vklad: 'vklad', 'oprava-qr': 'oprava QR platby z kasy' };
   return [
-    listSouhrn(platne(serazene)),
+    listSouhrn(serazene.filter((x) => x.zruseno === undefined || x.platba === 'qr')),
     listProdeju('Prodeje', platne(serazene)),
     listProdeju('Zrušené', serazene.filter((x) => x.zruseno !== undefined)),
     {
@@ -120,7 +124,8 @@ export function listyExportu(akce: Akce, prodeje: Prodej[], sortiment: Sortiment
         ['Akce uzavřena', ano(akce.uzavrena)],
         ['Tržba celkem Kč', p.trzba],
         ['Z toho hotově Kč', p.hotove],
-        ['Z toho QR Kč', p.qr],
+        ['Zaplaceno QR Kč', p.qr],
+        ['Vratky a doplatky QR Kč', p.opravyQr],
         ['Vydáno zdarma, kusů', p.zdarma],
         ['Počáteční stav kasy Kč', akce.pocatecniStav],
         ['Výběry a vklady Kč', p.pohyby],

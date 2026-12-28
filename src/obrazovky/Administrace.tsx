@@ -68,7 +68,8 @@ function Souhrn({ p }: { p: Pokladna }) {
           <tbody>
             {radek('Tržba celkem', kc(x.trzba))}
             {radek('Z toho hotově', kc(x.hotove))}
-            {radek('Z toho QR', kc(x.qr))}
+            {radek('Zaplaceno QR', kc(x.qr))}
+            {x.opravyQr !== 0 && radek('Vratky a doplatky QR', kc(x.opravyQr))}
             {radek('Vydáno zdarma', x.zdarma + ' ks')}
             {radek('Počáteční stav kasy', kc(p.stav.akce.pocatecniStav))}
             {radek('Výběry a vklady', kc(x.pohyby))}

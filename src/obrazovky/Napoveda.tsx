@@ -37,7 +37,7 @@ function UPultu() {
       </Blok>
       <Blok nadpis="Oprava po zaplacení">
         <p>Dole v řádku zaplacených ťukni na položku: zrušit, nebo upravit cenu. Ťuknutí na cenu zruší celou objednávku.</p>
-        <p>Pokladna řekne, kolik vrátit.</p>
+        <p>Pokladna řekne, kolik vrátit. Vrací se vždy z kasy, i když se platilo QR.</p>
       </Blok>
       <Blok nadpis="Podržení a PIN">
         <p>Podržená dlaždice nabídne na PIN akční cenu, variantu, oblíbenou, zdarma a vyprodáno. Nabídku zavře křížek.</p>
